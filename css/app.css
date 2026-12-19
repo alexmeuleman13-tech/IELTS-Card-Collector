@@ -3343,3 +3343,45 @@ body:has(#page-home.active) #appHeader .h213-home{
 #appHeader .h213-saved{
   display:none!important;
 }
+
+
+/* V3.1.0 — My Library uses a matching carved-wood/vine plaque */
+#appHeader .h213-library{
+  --h213-library-width:246px;
+  --h213-library-height:88px;
+  flex:0 0 var(--h213-library-width)!important;
+  width:var(--h213-library-width)!important;
+  min-width:var(--h213-library-width)!important;
+  max-width:var(--h213-library-width)!important;
+  height:var(--h213-library-height)!important;
+  min-height:var(--h213-library-height)!important;
+  max-height:var(--h213-library-height)!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent url("../assets/ui/my-library-button.png?v=310") center/100% 100% no-repeat!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#appHeader .h213-library img{display:none!important;}
+#appHeader .h213-library:hover{filter:brightness(1.08)!important;transform:translateY(-1px)!important;}
+#appHeader .h213-library:active{transform:translateY(1px)!important;}
+@media(max-width:680px){
+  #appHeader .h213-library{
+    --h213-library-width:clamp(220px,43vw,240px);
+    --h213-library-height:clamp(78px,15.5vw,86px);
+    flex:0 0 var(--h213-library-width)!important;
+    width:var(--h213-library-width)!important;
+    min-width:var(--h213-library-width)!important;
+    max-width:var(--h213-library-width)!important;
+    height:var(--h213-library-height)!important;
+    min-height:var(--h213-library-height)!important;
+    max-height:var(--h213-library-height)!important;
+  }
+}
+@media(max-width:390px){
+  #appHeader .h213-library{--h213-library-width:clamp(205px,57vw,225px);--h213-library-height:76px;}
+}
+@media(max-width:350px){
+  #appHeader .h213-library{--h213-library-width:200px;--h213-library-height:72px;}
+}
