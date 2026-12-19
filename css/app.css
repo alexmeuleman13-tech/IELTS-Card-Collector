@@ -3331,3 +3331,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #appHeader .h213-points.wallet .h213-points-value{
   top:46%!important;
 }
+
+
+/* V3.0.7 — hide the redundant Home control while already on the home screen */
+body:has(#page-home.active) #appHeader .h213-home{
+  display:none!important;
+}
