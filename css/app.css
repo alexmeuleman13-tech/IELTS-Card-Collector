@@ -2986,3 +2986,98 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
   @media(prefers-reduced-motion:reduce){.avatar-choice{transition:none;}}
 
+
+
+/* V3.0.1 — custom responsive PTS wallet component */
+#appHeader .h213-points.wallet{
+  --h213-width:172px!important;
+  --h213-height:62px!important;
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  box-sizing:border-box!important;
+  width:var(--h213-width)!important;
+  height:var(--h213-height)!important;
+  min-width:0!important;
+  padding:7px 13px 7px 9px!important;
+  overflow:hidden!important;
+  border:2px solid #c69a51!important;
+  border-radius:15px!important;
+  background:linear-gradient(180deg,#795331 0%,#50351f 48%,#382519 100%)!important;
+  box-shadow:inset 0 2px 0 rgba(255,231,174,.28),inset 0 -3px 0 rgba(24,13,7,.42),0 3px 7px rgba(26,16,9,.3)!important;
+  cursor:pointer!important;
+}
+#appHeader .h213-points.wallet:before{
+  content:"★"!important;
+  position:relative!important;
+  z-index:2!important;
+  flex:0 0 auto!important;
+  display:grid!important;
+  place-items:center!important;
+  width:39px!important;
+  height:39px!important;
+  border:2px solid #ffe3a0!important;
+  border-radius:50%!important;
+  color:#70491c!important;
+  font-family:Georgia,serif!important;
+  font-size:24px!important;
+  line-height:1!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45)!important;
+  background:radial-gradient(circle at 35% 28%,#fff0b7 0%,#eac36b 42%,#b47b2e 78%,#81501d 100%)!important;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.65),0 2px 4px rgba(0,0,0,.4)!important;
+}
+#appHeader .h213-points.wallet img{display:none!important;}
+#appHeader .h213-points.wallet .h213-points-value{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  top:auto!important;
+  width:auto!important;
+  height:auto!important;
+  flex:1 1 auto!important;
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  color:#fff0c9!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(15px,1.25vw,19px)!important;
+  font-weight:900!important;
+  line-height:1.1!important;
+  letter-spacing:.1px!important;
+  text-align:center!important;
+  text-shadow:0 2px 2px rgba(20,10,4,.9)!important;
+  white-space:nowrap!important;
+  pointer-events:none!important;
+}
+#appHeader .h213-points.wallet:hover{
+  filter:brightness(1.08)!important;
+  transform:translateY(-1px)!important;
+}
+#appHeader .h213-points.wallet:active{transform:translateY(1px)!important;}
+@media(max-width:680px){
+  #appHeader .h213-points.wallet{
+    --h213-width:calc(var(--h213-u)*2.8)!important;
+    --h213-height:var(--h213-u)!important;
+    gap:clamp(4px,1vw,7px)!important;
+    padding:4px 7px!important;
+    border-radius:11px!important;
+  }
+  #appHeader .h213-points.wallet:before{
+    width:calc(var(--h213-u)*.68)!important;
+    height:calc(var(--h213-u)*.68)!important;
+    font-size:clamp(15px,4.3vw,21px)!important;
+  }
+  #appHeader .h213-points.wallet .h213-points-value{
+    font-size:clamp(11px,3.1vw,15px)!important;
+    letter-spacing:-.25px!important;
+  }
+}
+@media(max-width:390px){
+  #appHeader .h213-points.wallet{--h213-width:calc(var(--h213-u)*2.55)!important;}
+}
+@media(max-width:350px){
+  #appHeader .h213-points.wallet{--h213-width:calc(var(--h213-u)*2.35)!important;}
+}
