@@ -3337,3 +3337,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 body:has(#page-home.active) #appHeader .h213-home{
   display:none!important;
 }
+
+
+/* V3.0.8 — remove the redundant Saved status control from the header */
+#appHeader .h213-saved{
+  display:none!important;
+}
