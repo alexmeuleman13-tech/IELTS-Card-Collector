@@ -1,0 +1,7 @@
+const TOPIC_BUTTON_ASSETS = {"Environment":"assets/images/asset_001.webp","Tourism & Travel":"assets/images/asset_002.webp","Education":"assets/images/asset_003.webp","Technology":"assets/images/asset_004.webp","Health & Lifestyle":"assets/images/asset_005.webp","Work & Careers":"assets/images/asset_006.webp","Society":"assets/images/asset_007.webp","Culture & Traditions":"assets/images/asset_008.webp","Crime & Law":"assets/images/asset_009.webp","Media & Communication":"assets/images/asset_010.webp","General Academic Vocabulary":"assets/images/asset_011.webp"};
+const BACK_BUTTON_ASSET = "assets/images/asset_012.webp";
+const categories = [
+ {name:'Environment',icon:'🌿',bg:'#e3f1e7'}, {name:'Tourism & Travel',icon:'🧳',bg:'#faeadb'}, {name:'Education',icon:'📚',bg:'#e4edfa'}, {name:'Technology',icon:'💻',bg:'#e9e5f8'}, {name:'Health & Lifestyle',icon:'🍎',bg:'#f8e5e9'}, {name:'Work & Careers',icon:'💼',bg:'#f5edda'}, {name:'Society',icon:'🏘️',bg:'#e8e8f5'}, {name:'Culture & Traditions',icon:'🎎',bg:'#f6e9dc'}, {name:'Crime & Law',icon:'⚖️',bg:'#e7eaf1'}, {name:'Media & Communication',icon:'📱',bg:'#e7eff5'}, {name:'General Academic Vocabulary',icon:'✏️',bg:'#eee8f5'}
+];
+const C = {};
+function add(cat, rows){ rows.forEach((r,i)=>{ const [word,pos,definition,example,collocations,difficulty,rarity,art] = r; C[word] = {id:word.toLowerCase().replace(/[^a-z0-9]+/g,'-'),word,category:cat,pos,definition,example,collocations,difficulty,rarity,art:art||categories.find(x=>x.name===cat).icon}; }); }

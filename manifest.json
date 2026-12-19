@@ -1,0 +1,79 @@
+{
+  "source": "ielts_card_collector_v2_55_no_wardrobe.html",
+  "stylesheets": [
+    "css/app.css"
+  ],
+  "scripts": [
+    {
+      "order": 1,
+      "file": "js/catalogue-config.js",
+      "id": null
+    },
+    {
+      "order": 2,
+      "file": "js/vocabulary-entries.js",
+      "id": null
+    },
+    {
+      "order": 3,
+      "file": "js/data.js",
+      "id": null
+    },
+    {
+      "order": 4,
+      "file": "js/core-state.js",
+      "id": null
+    },
+    {
+      "order": 5,
+      "file": "js/game-setup.js",
+      "id": null
+    },
+    {
+      "order": 6,
+      "file": "js/game-exercises.js",
+      "id": null
+    },
+    {
+      "order": 7,
+      "file": "js/lessons.js",
+      "id": null
+    },
+    {
+      "order": 8,
+      "file": "js/game-round.js",
+      "id": null
+    },
+    {
+      "order": 9,
+      "file": "js/collection-shop.js",
+      "id": null
+    },
+    {
+      "order": 10,
+      "file": "js/mobile-navigation.js",
+      "id": "v2-mobile-navigation"
+    },
+    {
+      "order": 11,
+      "file": "js/avatar-picker.js",
+      "id": "v223-avatar-picker-logic"
+    },
+    {
+      "order": 12,
+      "file": "js/persistent-back-navigation.js",
+      "id": "v2-42-persistent-back-navigation"
+    }
+  ],
+  "asset_directory": "assets/images",
+  "externalized_image_assets": 116,
+  "modularisation_v6": {
+    "change": "Extracted embedded word illustrations from game-round.js into separate WebP assets and js/word-illustrations.js",
+    "illustration_count": 30,
+    "categories": 3
+  },
+  "wordSearchModule": {
+    "file": "js/word-search.js",
+    "purpose": "Word Search board generation, pointer selection, validation and rendering"
+  }
+}

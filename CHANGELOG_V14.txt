@@ -1,0 +1,25 @@
+V14 — retired game-generation code cleanup
+
+Removed question-generation branches for discontinued modes:
+- Collocation
+- Definition Guessing
+- Odd One Out
+- Picture Guessing
+- Sentence Creation
+
+Removed the now-unused Sentence Creation renderer, submit handler, feedback/hint branches, and discontinued game icon-map entries.
+
+Dependencies checked and retained:
+- distractors() remains shared by Multiple Choice and Word Matching.
+- blankTerm() remains required by Gap Fill.
+- The generic input renderer and submitInput() remain required by Word Scramble and Gap Fill.
+- makeIncorrectVocabularySentence() remains required by Correct the Sentence.
+- Vocabulary collocations remain in the card data and collection/lesson UI; only the discontinued Collocation game path was removed.
+
+Validation performed:
+- All JavaScript files pass node --check.
+- All 7 active question generators were exercised with representative test data.
+- All 20 HTML script references resolve.
+- All 111 JavaScript image references resolve.
+
+This is static/code-level validation, not a full interactive browser playtest.
