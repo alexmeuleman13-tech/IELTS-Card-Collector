@@ -3142,3 +3142,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
   #appHeader .h213-points.wallet:after{right:6px!important;top:3px!important;font-size:9px!important;}
 }
+
+
+/* V3.0.3 — use the dedicated transparent panda-paw wallet artwork */
+#appHeader .h213-points.wallet{
+  --h213-width:190px!important;
+  --h213-height:64px!important;
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  width:var(--h213-width)!important;
+  height:var(--h213-height)!important;
+  min-width:0!important;
+  padding:0 13px 0 27%!important;
+  gap:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent url("../assets/ui/pts-wallet-frame.png?v=303") center/100% 100% no-repeat!important;
+  box-shadow:none!important;
+}
+#appHeader .h213-points.wallet:before,
+#appHeader .h213-points.wallet:after{content:none!important;display:none!important;}
+#appHeader .h213-points.wallet img{display:none!important;}
+#appHeader .h213-points.wallet .h213-points-value{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  top:auto!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  overflow:hidden!important;
+  color:#fff0cf!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(15px,1.3vw,19px)!important;
+  font-weight:900!important;
+  line-height:1.1!important;
+  letter-spacing:.2px!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  text-shadow:0 2px 2px #291307,0 0 4px rgba(0,0,0,.8)!important;
+  pointer-events:none!important;
+}
+#appHeader .h213-points.wallet:hover{
+  filter:brightness(1.08)!important;
+  transform:translateY(-1px)!important;
+}
+#appHeader .h213-points.wallet:active{transform:translateY(1px)!important;}
+@media(max-width:680px){
+  #appHeader .h213-points.wallet{
+    --h213-width:calc(var(--h213-u)*3.15)!important;
+    --h213-height:var(--h213-u)!important;
+    padding:0 7% 0 27%!important;
+  }
+  #appHeader .h213-points.wallet .h213-points-value{
+    font-size:clamp(11px,3vw,15px)!important;
+    letter-spacing:0!important;
+  }
+}
+@media(max-width:390px){
+  #appHeader .h213-points.wallet{--h213-width:calc(var(--h213-u)*2.9)!important;}
+}
+@media(max-width:350px){
+  #appHeader .h213-points.wallet{--h213-width:calc(var(--h213-u)*2.65)!important;}
+}
