@@ -3275,3 +3275,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     --h213-height:60px!important;
   }
 }
+
+
+/* V3.0.5 — give the PTS wallet more visual weight; leave other controls untouched */
+#appHeader .h213-points.wallet{
+  --h213-width:246px!important;
+  --h213-height:88px!important;
+  flex:0 0 var(--h213-width)!important;
+  width:var(--h213-width)!important;
+  min-width:var(--h213-width)!important;
+  max-width:var(--h213-width)!important;
+  height:var(--h213-height)!important;
+  min-height:var(--h213-height)!important;
+  max-height:var(--h213-height)!important;
+  background-size:100% 100%!important;
+}
+#appHeader .h213-points.wallet .h213-points-value{
+  left:30%!important;
+  right:13%!important;
+  font-size:clamp(17px,1.45vw,21px)!important;
+}
+@media(max-width:680px){
+  #appHeader .h213-points.wallet{
+    --h213-width:clamp(220px,43vw,240px)!important;
+    --h213-height:clamp(78px,15.5vw,86px)!important;
+    flex:0 0 var(--h213-width)!important;
+    width:var(--h213-width)!important;
+    min-width:var(--h213-width)!important;
+    max-width:var(--h213-width)!important;
+    height:var(--h213-height)!important;
+    min-height:var(--h213-height)!important;
+    max-height:var(--h213-height)!important;
+  }
+  #appHeader .h213-points.wallet .h213-points-value{
+    left:30%!important;
+    right:13%!important;
+    font-size:clamp(15px,3.8vw,18px)!important;
+  }
+}
+@media(max-width:390px){
+  #appHeader .h213-points.wallet{
+    --h213-width:clamp(205px,57vw,225px)!important;
+    --h213-height:76px!important;
+  }
+}
+@media(max-width:350px){
+  #appHeader .h213-points.wallet{
+    --h213-width:200px!important;
+    --h213-height:72px!important;
+  }
+}
