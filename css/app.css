@@ -3325,3 +3325,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     --h213-height:72px!important;
   }
 }
+
+
+/* V3.0.6 — lift the live points label slightly within the wooden plaque */
+#appHeader .h213-points.wallet .h213-points-value{
+  top:46%!important;
+}
