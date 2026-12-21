@@ -134,3 +134,18 @@
   document.querySelectorAll('.page, #gameCatalogPanel, #gameSetupPanel, #customSetupPanel, #topicPickerPanel, #lessonCatalog, #lessonWorkspace, #detailModal, #avatarPickerModal').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
   sync();
 })();
+
+/* Load the modular wardrobe without modifying the large, image-embedded index.html. */
+(function(){
+  if(document.querySelector('script[data-icc-wardrobe-loader]')) return;
+  const css=document.createElement('link');
+  css.rel='stylesheet';
+  css.href='css/wardrobe.css';
+  document.head.appendChild(css);
+  const script=document.createElement('script');
+  script.src='js/wardrobe/wardrobe.js';
+  script.defer=false;
+  script.dataset.iccWardrobeLoader='true';
+  document.body.appendChild(script);
+})();
+
