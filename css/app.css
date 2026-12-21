@@ -3547,3 +3547,16 @@ body:has(#page-home.active) #appHeader .h213-home{
   flex:0 0 47px;
   vertical-align:middle;
 }
+
+/* Jade balance counter: same plaque footprint and live-number placement as the coin counter. */
+#appHeader .h213-jade{
+  cursor:default!important;
+  pointer-events:none!important;
+}
+#appHeader .h213-jade .h213-jade-value{
+  color:#fff2d0!important;
+  text-shadow:0 1px 3px rgba(47,24,8,.9)!important;
+}
+@media(max-width:680px){
+  #appHeader .h213-controls{flex-wrap:wrap!important;row-gap:4px!important;}
+}
