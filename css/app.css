@@ -3527,3 +3527,23 @@ body:has(#page-home.active) #appHeader .h213-home{
     padding:8px 6% 8px 29%!important;
   }
 }
+
+/* Shared currency presentation: consistent coin size and amount typography across the game. */
+.currency-amount{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  white-space:nowrap;
+  vertical-align:middle;
+  font-size:25px!important;
+  line-height:1.15;
+  font-weight:900;
+}
+.currency-amount .currency-coin{
+  display:inline-block;
+  width:47px!important;
+  height:47px!important;
+  object-fit:contain;
+  flex:0 0 47px;
+  vertical-align:middle;
+}
