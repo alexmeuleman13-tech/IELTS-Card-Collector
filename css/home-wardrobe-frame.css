@@ -1,0 +1,32 @@
+/* Homepage wardrobe portrait frame. The frame overlays the existing 512x640 wardrobe layers. */
+.home-wardrobe-frame{
+  position:absolute;
+  right:4px;
+  top:-16px;
+  width:132px;
+  aspect-ratio:4/5;
+  z-index:2;
+  pointer-events:none;
+  filter:drop-shadow(0 7px 10px rgba(45,30,12,.22));
+}
+.home-wardrobe-frame>img{
+  position:absolute;
+  display:block;
+  max-width:none;
+  pointer-events:none;
+}
+.home-wardrobe-frame .home-wardrobe-bg{
+  inset:0;width:100%;height:100%;object-fit:fill;z-index:0;
+}
+.home-wardrobe-frame .home-wardrobe-body{
+  width:83%;height:83%;left:8.5%;top:8%;object-fit:fill;z-index:1;
+}
+.home-wardrobe-frame .home-wardrobe-head{
+  width:78.85%;height:78.85%;left:10.575%;top:9.45%;object-fit:fill;z-index:2;
+}
+.home-wardrobe-frame .home-wardrobe-frame-overlay{
+  inset:0;width:100%;height:100%;object-fit:fill;z-index:3;
+}
+@media(max-width:900px){.home-wardrobe-frame{width:116px;right:-3px;top:18px;}}
+@media(max-width:600px){.home-wardrobe-frame{width:108px;right:-4px;top:21px;}}
+@media(max-width:350px){.home-wardrobe-frame{width:92px;right:-3px;top:45px;}}

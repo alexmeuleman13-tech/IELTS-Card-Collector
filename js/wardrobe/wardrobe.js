@@ -30,6 +30,39 @@
     body.src=url(asset(o.asset)?.assetKey||o.asset);body.alt=o.name;
     head.src=url(asset(h.asset)?.assetKey||h.asset);head.alt=h.name;
   }
+
+  function ensureStylesheet(path){
+    if(document.querySelector('link[href="'+path+'"]'))return;
+    const link=document.createElement('link');link.rel='stylesheet';link.href=path;document.head.appendChild(link);
+  }
+  function ensureHomePreview(){
+    const existing=document.querySelector('.home-wardrobe-frame');
+    if(existing)return;
+    const mascot=document.querySelector('.home-welcome-mascot');
+    if(!mascot)return;
+    const stage=document.createElement('div');
+    stage.className='home-wardrobe-frame';
+    stage.setAttribute('role','img');
+    stage.setAttribute('aria-label','Your equipped Teacher Alex panda');
+    stage.innerHTML='<img class="home-wardrobe-bg" alt=""><img class="home-wardrobe-body" alt=""><img class="home-wardrobe-head" alt=""><img class="home-wardrobe-frame-overlay" src="assets/ui/wardrobe_portrait_frame.png" alt="">';
+    mascot.replaceWith(stage);
+  }
+  function renderHomePreview(){
+    const preview=document.querySelector('.home-wardrobe-frame');
+    if(!preview||!manifest)return;
+    const equipped=current();
+    const entries={
+      '.home-wardrobe-bg':getItem('background',equipped.background),
+      '.home-wardrobe-body':getItem('body',equipped.body),
+      '.home-wardrobe-head':getItem('head',equipped.head)
+    };
+    Object.entries(entries).forEach(([selector,item])=>{
+      const image=preview.querySelector(selector);
+      if(!image||!item)return;
+      image.src=url(asset(item.asset)?.assetKey||item.asset);
+      image.alt=item.name;
+    });
+  }
   function renderItems(){
     const list=modal.querySelector('.icc-wardrobe-items');
     modal.querySelectorAll('[data-category]').forEach(b=>{const active=b.dataset.category===category;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
@@ -53,6 +86,7 @@
     if(typeof state==='undefined')return;
     state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background};
     if(typeof window.save==='function')window.save();
+    renderHomePreview();
     closeWardrobe();window.showToast?.('Wardrobe saved');
   }
   function trapFocus(e){
@@ -62,9 +96,12 @@
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }
   async function init(){
+    ensureStylesheet('css/wardrobe.css');
+    ensureStylesheet('css/home-wardrobe-frame.css');
+    ensureHomePreview();
     const button=document.createElement('button');button.type='button';button.className='icc-wardrobe-open';button.textContent='✦ Customize panda';button.addEventListener('click',openWardrobe);
     const copy=document.querySelector('.h213-profile-copy');if(copy)copy.appendChild(button);
-    try{const response=await fetch(ROOT+'wardrobe-manifest.json');if(!response.ok)throw new Error('Manifest request failed');manifest=await response.json();}
+    try{const response=await fetch(ROOT+'wardrobe-manifest.json');if(!response.ok)throw new Error('Manifest request failed');manifest=await response.json();renderHomePreview();}
     catch(error){button.disabled=true;button.textContent='Wardrobe unavailable';console.error('IELTS Card Collector wardrobe:',error);}
   }
   window.IccWardrobe={open:openWardrobe,close:closeWardrobe};
