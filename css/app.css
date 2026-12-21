@@ -3492,3 +3492,24 @@ body:has(#page-home.active) #appHeader .h213-home{
 #page-shop .coin-icon svg{display:none!important;}
 #page-shop .currency-coin,
 #page-shop .shop-price img{width:36px!important;height:36px!important;object-fit:contain;}
+
+
+/* V3.2.4 — preserve the primary button artwork proportions in topic quick choices. */
+.topic-quick-option{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:4.2 / 1!important;
+  padding:10px 7% 10px 29%!important;
+  background-size:100% 100%!important;
+}
+.topic-quick-option strong,.topic-quick-option small{
+  max-width:100%!important;
+}
+@media(max-width:700px){
+  .topic-quick-option{
+    aspect-ratio:3.8 / 1!important;
+    min-height:0!important;
+    padding:8px 6% 8px 29%!important;
+  }
+}
