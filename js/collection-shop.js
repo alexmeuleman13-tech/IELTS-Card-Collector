@@ -63,13 +63,13 @@ function renderShop(){
  const balance=document.getElementById('shopPoints');
  if(balance){
   const pill=balance.closest('.pill');
-  if(pill)pill.innerHTML=`<img src="assets/currency/coin_icon.png" alt="" style="width:20px;height:20px;object-fit:contain"><b id="shopPoints">${formatGold(state.points)}</b>`;
+  if(pill)pill.innerHTML=`<img src="assets/currency/coin_icon.png?v=3" alt="" style="width:20px;height:20px;object-fit:contain"><b id="shopPoints">${formatGold(state.points)}</b>`;
  }
  const shop=document.getElementById('page-shop');
  if(shop){
   const eyebrow=shop.querySelector('.section-head .eyebrow');if(eyebrow)eyebrow.textContent='Your rewards';
   const intro=shop.querySelector('.section-head p');if(intro)intro.textContent='Use rewards from vocabulary games to expand your collection.';
-  shop.querySelectorAll('.shop-price').forEach(price=>{const amount=(price.textContent.match(/[0-9,]+/)||[''])[0];price.innerHTML=`<img src="assets/currency/coin_icon.png" alt="" style="width:24px;height:24px;object-fit:contain"> ${amount}`;price.style.display='flex';price.style.alignItems='center';price.style.gap='7px';});
+  shop.querySelectorAll('.shop-price').forEach(price=>{const amount=(price.textContent.match(/[0-9,]+/)||[''])[0];price.innerHTML=`<img src="assets/currency/coin_icon.png?v=3" alt="" style="width:24px;height:24px;object-fit:contain"> ${amount}`;price.style.display='flex';price.style.alignItems='center';price.style.gap='7px';});
  }
 }
 function buyCards(n,cost){
