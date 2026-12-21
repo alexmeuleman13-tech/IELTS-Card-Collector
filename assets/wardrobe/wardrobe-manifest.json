@@ -1,0 +1,1443 @@
+{
+  "version": "1.0.0-extraction",
+  "source": "ielts_card_collector_v2_55_wardrobe_v1_46_head_picker_icons_enlarged.html",
+  "stage": {
+    "width": 512,
+    "height": 640
+  },
+  "categories": {
+    "head": [
+      {
+        "id": "originalHead",
+        "name": "Original Head",
+        "description": "Teacher Alex’s familiar face",
+        "asset": "originalHead",
+        "thumbnail": "originalHeadThumb"
+      },
+      {
+        "id": "pirateHead",
+        "name": "Pirate Head",
+        "description": "Gold-trimmed tricorn, red bandana and a cheeky wink",
+        "asset": "pirateHead",
+        "thumbnail": "pirateHeadThumb"
+      },
+      {
+        "id": "mummyAngryHead",
+        "name": "Mummy Head",
+        "description": "Angry mummy expression with visible glasses and ears",
+        "asset": "mummyAngryHead",
+        "thumbnail": "mummyHeadThumb"
+      },
+      {
+        "id": "sailorHead",
+        "name": "Sailor Head",
+        "description": "White sailor cap with navy band and gold anchor",
+        "asset": "sailorHead",
+        "thumbnail": "sailorHeadThumb"
+      },
+      {
+        "id": "ninjaHead",
+        "name": "Ninja Head",
+        "description": "Winking expression, textured charcoal mask and red shuriken headband",
+        "asset": "ninjaHead",
+        "thumbnail": "ninjaHeadThumb"
+      },
+      {
+        "id": "knightHead",
+        "name": "Knight Head",
+        "description": "Determined expression, silver-and-gold helmet and blue plume",
+        "asset": "knightHead",
+        "thumbnail": "knightHeadThumb"
+      },
+      {
+        "id": "wizardHead",
+        "name": "Wizard Head",
+        "description": "Purple moon-and-star wizard hat, gold trim and confident expression",
+        "asset": "wizardHead",
+        "thumbnail": "wizardHeadThumb"
+      },
+      {
+        "id": "foxHead",
+        "name": "Fox Head",
+        "description": "Orange fox hood with pointed ears and sleepy, sarcastic expression",
+        "asset": "foxHead",
+        "thumbnail": "foxHeadThumb"
+      },
+      {
+        "id": "awardsHead",
+        "name": "Awards Head",
+        "description": "Gold dollar-sign sunglasses and a celebratory smile",
+        "asset": "awardsHead",
+        "thumbnail": "awardsHeadThumb"
+      },
+      {
+        "id": "steampunkHead",
+        "name": "Steampunk Head",
+        "description": "Leather top hat, brass goggles, gears and a red feather",
+        "asset": "steampunkHead",
+        "thumbnail": "steampunkHeadThumb"
+      },
+      {
+        "id": "futuristicHead",
+        "name": "Futuristic Head",
+        "description": "Silver cyber helmet, neon-blue earpieces and focused expression",
+        "asset": "futuristicHead",
+        "thumbnail": "futuristicHeadThumb"
+      },
+      {
+        "id": "princessHead",
+        "name": "Princess Head",
+        "description": "Royal gold tiara with pink gemstone, blossom ornaments and pearl earrings",
+        "asset": "princessHead",
+        "thumbnail": "princessHeadThumb"
+      },
+      {
+        "id": "catCollectorHead",
+        "name": "Cat Collector Head",
+        "description": "Calico cat hood with pointed ears, glasses and a sly expression",
+        "asset": "catCollectorHead",
+        "thumbnail": "catCollectorHeadThumb"
+      },
+      {
+        "id": "bunnyGardenHead",
+        "name": "Bunny Garden Head",
+        "description": "Cream bunny hood with pink ears, fluffy trim and cherry blossom decorations",
+        "asset": "bunnyGardenHead",
+        "thumbnail": "bunnyGardenHeadThumb"
+      },
+      {
+        "id": "policeHead",
+        "name": "Police Head",
+        "description": "Navy police cap with gold shield, panda ears, glasses and determined expression",
+        "asset": "policeHead",
+        "thumbnail": "policeHeadThumb"
+      },
+      {
+        "id": "basketballHead",
+        "name": "Basketball Head",
+        "description": "Red paw-print headband, silver glasses and Teacher Alex’s curled moustache",
+        "asset": "basketballHead",
+        "thumbnail": "basketballHeadThumb"
+      },
+      {
+        "id": "cowboyHead",
+        "name": "Cowboy Head",
+        "description": "Low-set leather cowboy hat, braided gold band, sheriff star and confident expression",
+        "asset": "cowboyHead",
+        "thumbnail": "cowboyHeadThumb"
+      }
+    ],
+    "body": [
+      {
+        "id": "originalBody",
+        "name": "Original Body",
+        "description": "Standard Teacher Alex outfit · handbook v1.3 aligned 512×640 body master",
+        "asset": "originalBody",
+        "thumbnail": "originalBodyThumb"
+      },
+      {
+        "id": "pirateBody",
+        "name": "Pirate Body",
+        "description": "Burgundy captain’s coat, gold trim and red sash",
+        "asset": "pirateBody",
+        "thumbnail": "pirateBodyThumb"
+      },
+      {
+        "id": "mummyBody",
+        "name": "Mummy Body",
+        "description": "Layered cream bandages and wrapped paws",
+        "asset": "mummyBody",
+        "thumbnail": "mummyBodyThumb"
+      },
+      {
+        "id": "sailorBody",
+        "name": "Sailor Body",
+        "description": "White naval uniform, red neckerchief and navy shorts",
+        "asset": "sailorBody",
+        "thumbnail": "sailorBodyThumb"
+      },
+      {
+        "id": "ninjaBody",
+        "name": "Ninja Body",
+        "description": "Charcoal gi, red sash, arm guards and katana",
+        "asset": "ninjaBody",
+        "thumbnail": "ninjaBodyThumb"
+      },
+      {
+        "id": "knightBody",
+        "name": "Knight Body",
+        "description": "Silver plate armour, royal-blue tabard and cape, gold details and side sword",
+        "asset": "knightBody",
+        "thumbnail": "knightBodyThumb"
+      },
+      {
+        "id": "wizardBody",
+        "name": "Wizard Body",
+        "description": "Purple wizard robes, gold ornament, amethyst clasp and spell pouch",
+        "asset": "wizardBody",
+        "thumbnail": "wizardBodyThumb"
+      },
+      {
+        "id": "foxBody",
+        "name": "Fox Body",
+        "description": "Orange fox jacket with cream trim, pockets and fluffy tail",
+        "asset": "foxBody",
+        "thumbnail": "foxBodyThumb"
+      },
+      {
+        "id": "awardsBody",
+        "name": "Awards Body",
+        "description": "Black tuxedo with gold trim, waistcoat, bow tie and pocket chain",
+        "asset": "awardsBody",
+        "thumbnail": "awardsBodyThumb"
+      },
+      {
+        "id": "steampunkBody",
+        "name": "Steampunk Body",
+        "description": "Victorian leather coat, burgundy waistcoat, brass gears and pocket watch",
+        "asset": "steampunkBody",
+        "thumbnail": "steampunkBodyThumb"
+      },
+      {
+        "id": "futuristicBody",
+        "name": "Futuristic Body",
+        "description": "Silver and navy powered armour with glowing blue panda reactor",
+        "asset": "futuristicBody",
+        "thumbnail": "futuristicBodyThumb"
+      },
+      {
+        "id": "princessBody",
+        "name": "Princess Body",
+        "description": "Pink royal ball gown with cream ruffles, gold embroidery and jeweled bow",
+        "asset": "princessBody",
+        "thumbnail": "princessBodyThumb"
+      },
+      {
+        "id": "catCollectorBody",
+        "name": "Cat Collector Body",
+        "description": "Paw-print collector jacket, burgundy bell scarf, cargo trousers and striped tail",
+        "asset": "catCollectorBody",
+        "thumbnail": "catCollectorBodyThumb"
+      },
+      {
+        "id": "bunnyGardenBody",
+        "name": "Bunny Garden Body",
+        "description": "Cream floral jacket, carrot bow, pink shorts, bunny pouch and flower boots",
+        "asset": "bunnyGardenBody",
+        "thumbnail": "bunnyGardenBodyThumb"
+      },
+      {
+        "id": "policeBody",
+        "name": "Police Body",
+        "description": "Navy police uniform with radio, gold badges, utility belt, handcuffs and boots",
+        "asset": "policeBody",
+        "thumbnail": "policeBodyThumb"
+      },
+      {
+        "id": "basketballBody",
+        "name": "Basketball Body",
+        "description": "Red number 23 jersey and shorts, paw-print wristbands and basketball sneakers",
+        "asset": "basketballBody",
+        "thumbnail": "basketballBodyThumb"
+      },
+      {
+        "id": "cowboyBody",
+        "name": "Cowboy Body",
+        "description": "Brown sheriff duster with fringe, red bandana, star badge, holster and decorated boots",
+        "asset": "cowboyBody",
+        "thumbnail": "cowboyBodyThumb"
+      }
+    ],
+    "background": [
+      {
+        "id": "bambooBackground",
+        "name": "Bamboo Grove",
+        "description": "Original leafy mountain setting",
+        "asset": "bambooBackground",
+        "thumbnail": "bambooBackgroundThumb"
+      },
+      {
+        "id": "sunsetBackground",
+        "name": "Bamboo at Dusk",
+        "description": "A warm evening bamboo setting",
+        "asset": "sunsetBackground",
+        "thumbnail": "sunsetBackgroundThumb"
+      },
+      {
+        "id": "pirateCoveBackground",
+        "name": "Pirate Cove",
+        "description": "A hidden cove with treasure and a pirate ship",
+        "asset": "pirateCoveBackground",
+        "thumbnail": "pirateCoveThumb"
+      },
+      {
+        "id": "desertBackground",
+        "name": "Desert Oasis",
+        "description": "Golden dunes, pyramids and a camel at sunset",
+        "asset": "desertBackground",
+        "thumbnail": "desertBackgroundThumb"
+      },
+      {
+        "id": "sailorBackground",
+        "name": "Ship Deck",
+        "description": "A wooden naval deck with portholes, life buoy and rigging",
+        "asset": "sailorBackground",
+        "thumbnail": "sailorBackgroundThumb"
+      },
+      {
+        "id": "ninjaHiddenVillageBackground",
+        "name": "Hidden Ninja Village",
+        "description": "Misty mountain village, moonlit pagoda, red bridge and lanterns",
+        "asset": "ninjaHiddenVillageBackground",
+        "thumbnail": "ninjaHiddenVillageThumb"
+      },
+      {
+        "id": "knightCastleBackground",
+        "name": "Royal Castle Courtyard",
+        "description": "Stone castle archway, blue-and-gold banners and medieval courtyard",
+        "asset": "knightCastleBackground",
+        "thumbnail": "knightCastleThumb"
+      },
+      {
+        "id": "wizardStudyBackground",
+        "name": "Mage’s Study",
+        "description": "Warm magical study with spellbooks, arched window and celestial details",
+        "asset": "wizardStudyBackground",
+        "thumbnail": "wizardStudyThumb"
+      },
+      {
+        "id": "foxEnchantedForestBackground",
+        "name": "Enchanted Forest",
+        "description": "Glowing woodland path, ancient tree, waterfall and magical mushrooms",
+        "asset": "foxEnchantedForestBackground",
+        "thumbnail": "foxEnchantedForestThumb"
+      },
+      {
+        "id": "awardsCeremonyBackground",
+        "name": "Awards Ceremony",
+        "description": "Purple-and-gold awards stage with spotlights, trophy and red carpet",
+        "asset": "awardsCeremonyBackground",
+        "thumbnail": "awardsCeremonyThumb"
+      },
+      {
+        "id": "steampunkCityBackground",
+        "name": "Steampunk City",
+        "description": "Victorian clocktower city with brass machinery, airships and sunset",
+        "asset": "steampunkCityBackground",
+        "thumbnail": "steampunkCityThumb"
+      },
+      {
+        "id": "futuristicCityBackground",
+        "name": "Cyberpunk City",
+        "description": "Neon metropolis rooftop with flying cars, holograms and a giant moon",
+        "asset": "futuristicCityBackground",
+        "thumbnail": "futuristicCityThumb"
+      },
+      {
+        "id": "princessCastleGardenBackground",
+        "name": "Princess Castle Garden",
+        "description": "Fairytale castle courtyard with cherry blossoms, royal banners and a stone terrace",
+        "asset": "princessCastleGardenBackground",
+        "thumbnail": "princessCastleGardenThumb"
+      },
+      {
+        "id": "catCollectorAlleyBackground",
+        "name": "Cat Collector Alley",
+        "description": "Rainy neon alley with paw-print signs, wet cobblestones and a sleeping calico cat",
+        "asset": "catCollectorAlleyBackground",
+        "thumbnail": "catCollectorAlleyThumb"
+      },
+      {
+        "id": "bunnyGardenBackground",
+        "name": "Bunny Garden",
+        "description": "Sunny cherry blossom woodland with a waterfall, stream and bunny signpost",
+        "asset": "bunnyGardenBackground",
+        "thumbnail": "bunnyGardenBackgroundThumb"
+      },
+      {
+        "id": "policeStationBackground",
+        "name": "Police Station – Rainy Night",
+        "description": "Gritty urban police station with rain-soaked streets and red-blue patrol lights",
+        "asset": "policeStationBackground",
+        "thumbnail": "policeStationBackgroundThumb"
+      },
+      {
+        "id": "basketballCourtBackground",
+        "name": "Basketball Court at Sunset",
+        "description": "Outdoor court at sunset with hoop, paw-print team banner and a basketball on the court",
+        "asset": "basketballCourtBackground",
+        "thumbnail": "basketballCourtThumb"
+      },
+      {
+        "id": "cowboyRanchBackground",
+        "name": "Sunset Ranch",
+        "description": "Western ranch at sunset with mesas, horse, barn, windmill and split-rail fence",
+        "asset": "cowboyRanchBackground",
+        "thumbnail": "cowboyRanchThumb"
+      }
+    ]
+  },
+  "defaults": {
+    "head": "cowboyHead",
+    "body": "originalBody",
+    "background": "cowboyRanchBackground"
+  },
+  "renderer": {
+    "body": {
+      "width": "83%",
+      "height": "83%",
+      "left": "8.5%",
+      "top": "8%"
+    },
+    "head": {
+      "width": "78.85%",
+      "height": "78.85%",
+      "left": "10.575%",
+      "top": "9.45%"
+    },
+    "note": "Preserve V1.46 per-head position exceptions; inspect original renderer CSS before porting.",
+    "referenceCss": "../../css/wardrobe-renderer-reference.css"
+  },
+  "assets": {
+    "originalHead": {
+      "file": "heads/originalHead.webp",
+      "assetKey": "originalHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 104556
+    },
+    "originalHeadThumb": {
+      "file": "thumbnails/originalHead-thumb.webp",
+      "assetKey": "originalHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 45874
+    },
+    "pirateHead": {
+      "file": "heads/pirateHead.webp",
+      "assetKey": "pirateHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 42552
+    },
+    "pirateHeadThumb": {
+      "file": "thumbnails/pirateHead-thumb.webp",
+      "assetKey": "pirateHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 20972
+    },
+    "mummyAngryHead": {
+      "file": "heads/mummyAngryHead.webp",
+      "assetKey": "mummyAngryHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 46766
+    },
+    "mummyHeadThumb": {
+      "file": "thumbnails/mummyAngryHead-thumb.webp",
+      "assetKey": "mummyHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 23006
+    },
+    "sailorHead": {
+      "file": "heads/sailorHead.png",
+      "assetKey": "sailorHead",
+      "format": "PNG",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 204743
+    },
+    "sailorHeadThumb": {
+      "file": "thumbnails/sailorHead-thumb.png",
+      "assetKey": "sailorHeadThumb",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 89963
+    },
+    "ninjaHead": {
+      "file": "heads/ninjaHead.webp",
+      "assetKey": "ninjaHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 145946
+    },
+    "ninjaHeadThumb": {
+      "file": "thumbnails/ninjaHead-thumb.webp",
+      "assetKey": "ninjaHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 56258
+    },
+    "knightHead": {
+      "file": "heads/knightHead.webp",
+      "assetKey": "knightHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 170548
+    },
+    "knightHeadThumb": {
+      "file": "thumbnails/knightHead-thumb.webp",
+      "assetKey": "knightHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 69696
+    },
+    "wizardHead": {
+      "file": "heads/wizardHead.webp",
+      "assetKey": "wizardHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 135448
+    },
+    "wizardHeadThumb": {
+      "file": "thumbnails/wizardHead-thumb.webp",
+      "assetKey": "wizardHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 58180
+    },
+    "foxHead": {
+      "file": "heads/foxHead.webp",
+      "assetKey": "foxHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 151650
+    },
+    "foxHeadThumb": {
+      "file": "thumbnails/foxHead-thumb.webp",
+      "assetKey": "foxHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 65172
+    },
+    "awardsHead": {
+      "file": "heads/awardsHead.webp",
+      "assetKey": "awardsHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 131202
+    },
+    "awardsHeadThumb": {
+      "file": "thumbnails/awardsHead-thumb.webp",
+      "assetKey": "awardsHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 56008
+    },
+    "steampunkHead": {
+      "file": "heads/steampunkHead.webp",
+      "assetKey": "steampunkHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 150896
+    },
+    "steampunkHeadThumb": {
+      "file": "thumbnails/steampunkHead-thumb.webp",
+      "assetKey": "steampunkHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 63456
+    },
+    "futuristicHead": {
+      "file": "heads/futuristicHead.webp",
+      "assetKey": "futuristicHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 143248
+    },
+    "futuristicHeadThumb": {
+      "file": "thumbnails/futuristicHead-thumb.webp",
+      "assetKey": "futuristicHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 62266
+    },
+    "princessHead": {
+      "file": "heads/princessHead.webp",
+      "assetKey": "princessHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 141024
+    },
+    "princessHeadThumb": {
+      "file": "thumbnails/princessHead-thumb.webp",
+      "assetKey": "princessHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 60472
+    },
+    "catCollectorHead": {
+      "file": "heads/catCollectorHead.webp",
+      "assetKey": "catCollectorHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 146522
+    },
+    "catCollectorHeadThumb": {
+      "file": "thumbnails/catCollectorHead-thumb.webp",
+      "assetKey": "catCollectorHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 63292
+    },
+    "bunnyGardenHead": {
+      "file": "heads/bunnyGardenHead.webp",
+      "assetKey": "bunnyGardenHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 192976
+    },
+    "bunnyGardenHeadThumb": {
+      "file": "thumbnails/bunnyGardenHead-thumb.webp",
+      "assetKey": "bunnyGardenHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 76110
+    },
+    "policeHead": {
+      "file": "heads/policeHead.webp",
+      "assetKey": "policeHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 131418
+    },
+    "policeHeadThumb": {
+      "file": "thumbnails/policeHead-thumb.webp",
+      "assetKey": "policeHeadThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 60078
+    },
+    "basketballHead": {
+      "file": "heads/basketballHead.webp",
+      "assetKey": "basketballHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 47710
+    },
+    "basketballHeadThumb": {
+      "file": "thumbnails/basketballHead-thumb.webp",
+      "assetKey": "basketballHeadThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 82926
+    },
+    "cowboyHead": {
+      "file": "heads/cowboyHead.webp",
+      "assetKey": "cowboyHead",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 42774
+    },
+    "cowboyHeadThumb": {
+      "file": "thumbnails/cowboyHead-thumb.webp",
+      "assetKey": "cowboyHeadThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 81916
+    },
+    "originalBody": {
+      "file": "bodies/originalBody.webp",
+      "assetKey": "originalBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 111440
+    },
+    "originalBodyThumb": {
+      "file": "thumbnails/originalBody-thumb.webp",
+      "assetKey": "originalBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 83984
+    },
+    "pirateBody": {
+      "file": "bodies/pirateBody.webp",
+      "assetKey": "pirateBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 40748
+    },
+    "pirateBodyThumb": {
+      "file": "thumbnails/pirateBody-thumb.webp",
+      "assetKey": "pirateBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 29956
+    },
+    "mummyBody": {
+      "file": "bodies/mummyBody.webp",
+      "assetKey": "mummyBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 36466
+    },
+    "mummyBodyThumb": {
+      "file": "thumbnails/mummyBody-thumb.webp",
+      "assetKey": "mummyBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 27248
+    },
+    "sailorBody": {
+      "file": "bodies/sailorBody.png",
+      "assetKey": "sailorBody",
+      "format": "PNG",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 171276
+    },
+    "sailorBodyThumb": {
+      "file": "thumbnails/sailorBody-thumb.webp",
+      "assetKey": "sailorBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 77744
+    },
+    "ninjaBody": {
+      "file": "bodies/ninjaBody.webp",
+      "assetKey": "ninjaBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 134416
+    },
+    "ninjaBodyThumb": {
+      "file": "thumbnails/ninjaBody-thumb.webp",
+      "assetKey": "ninjaBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 62446
+    },
+    "knightBody": {
+      "file": "bodies/knightBody.webp",
+      "assetKey": "knightBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 150736
+    },
+    "knightBodyThumb": {
+      "file": "thumbnails/knightBody-thumb.webp",
+      "assetKey": "knightBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 103492
+    },
+    "wizardBody": {
+      "file": "bodies/wizardBody.webp",
+      "assetKey": "wizardBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 148122
+    },
+    "wizardBodyThumb": {
+      "file": "thumbnails/wizardBody-thumb.webp",
+      "assetKey": "wizardBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 98718
+    },
+    "foxBody": {
+      "file": "bodies/foxBody.webp",
+      "assetKey": "foxBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 132304
+    },
+    "foxBodyThumb": {
+      "file": "thumbnails/foxBody-thumb.webp",
+      "assetKey": "foxBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 87408
+    },
+    "awardsBody": {
+      "file": "bodies/awardsBody.webp",
+      "assetKey": "awardsBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 113848
+    },
+    "awardsBodyThumb": {
+      "file": "thumbnails/awardsBody-thumb.webp",
+      "assetKey": "awardsBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 77838
+    },
+    "steampunkBody": {
+      "file": "bodies/steampunkBody.webp",
+      "assetKey": "steampunkBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 164648
+    },
+    "steampunkBodyThumb": {
+      "file": "thumbnails/steampunkBody-thumb.webp",
+      "assetKey": "steampunkBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 109188
+    },
+    "futuristicBody": {
+      "file": "bodies/futuristicBody.webp",
+      "assetKey": "futuristicBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 134274
+    },
+    "futuristicBodyThumb": {
+      "file": "thumbnails/futuristicBody-thumb.webp",
+      "assetKey": "futuristicBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 87752
+    },
+    "princessBody": {
+      "file": "bodies/princessBody.webp",
+      "assetKey": "princessBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 181288
+    },
+    "princessBodyThumb": {
+      "file": "thumbnails/princessBody-thumb.webp",
+      "assetKey": "princessBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 157126
+    },
+    "catCollectorBody": {
+      "file": "bodies/catCollectorBody.webp",
+      "assetKey": "catCollectorBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 157056
+    },
+    "catCollectorBodyThumb": {
+      "file": "thumbnails/catCollectorBody-thumb.webp",
+      "assetKey": "catCollectorBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 104202
+    },
+    "bunnyGardenBody": {
+      "file": "bodies/bunnyGardenBody.webp",
+      "assetKey": "bunnyGardenBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 171694
+    },
+    "bunnyGardenBodyThumb": {
+      "file": "thumbnails/bunnyGardenBody-thumb.webp",
+      "assetKey": "bunnyGardenBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 112800
+    },
+    "policeBody": {
+      "file": "bodies/policeBody.webp",
+      "assetKey": "policeBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 136854
+    },
+    "policeBodyThumb": {
+      "file": "thumbnails/policeBody-thumb.webp",
+      "assetKey": "policeBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 92860
+    },
+    "basketballBody": {
+      "file": "bodies/basketballBody.webp",
+      "assetKey": "basketballBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 51494
+    },
+    "basketballBodyThumb": {
+      "file": "thumbnails/basketballBody-thumb.webp",
+      "assetKey": "basketballBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 42378
+    },
+    "cowboyBody": {
+      "file": "bodies/cowboyBody.webp",
+      "assetKey": "cowboyBody",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 56106
+    },
+    "cowboyBodyThumb": {
+      "file": "thumbnails/cowboyBody-thumb.webp",
+      "assetKey": "cowboyBodyThumb",
+      "format": "WEBP",
+      "width": 424,
+      "height": 290,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 38328
+    },
+    "bambooBackground": {
+      "file": "backgrounds/bambooBackground.webp",
+      "assetKey": "bambooBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 72926
+    },
+    "bambooBackgroundThumb": {
+      "file": "thumbnails/bambooBackground-thumb.webp",
+      "assetKey": "bambooBackgroundThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 11202
+    },
+    "sunsetBackground": {
+      "file": "backgrounds/sunsetBackground.webp",
+      "assetKey": "sunsetBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 57446
+    },
+    "sunsetBackgroundThumb": {
+      "file": "thumbnails/sunsetBackground-thumb.webp",
+      "assetKey": "sunsetBackgroundThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 9006
+    },
+    "pirateCoveBackground": {
+      "file": "backgrounds/pirateCoveBackground.webp",
+      "assetKey": "pirateCoveBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 97630
+    },
+    "pirateCoveThumb": {
+      "file": "thumbnails/pirateCoveBackground-thumb.webp",
+      "assetKey": "pirateCoveThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 15540
+    },
+    "desertBackground": {
+      "file": "backgrounds/desertBackground.webp",
+      "assetKey": "desertBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 64806
+    },
+    "desertBackgroundThumb": {
+      "file": "thumbnails/desertBackground-thumb.webp",
+      "assetKey": "desertBackgroundThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 10010
+    },
+    "sailorBackground": {
+      "file": "backgrounds/sailorBackground.png",
+      "assetKey": "sailorBackground",
+      "format": "PNG",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 535554
+    },
+    "sailorBackgroundThumb": {
+      "file": "thumbnails/sailorBackground-thumb.png",
+      "assetKey": "sailorBackgroundThumb",
+      "format": "PNG",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 65279
+    },
+    "ninjaHiddenVillageBackground": {
+      "file": "backgrounds/ninjaHiddenVillageBackground.webp",
+      "assetKey": "ninjaHiddenVillageBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 121894
+    },
+    "ninjaHiddenVillageThumb": {
+      "file": "thumbnails/ninjaHiddenVillageBackground-thumb.webp",
+      "assetKey": "ninjaHiddenVillageThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 14800
+    },
+    "knightCastleBackground": {
+      "file": "backgrounds/knightCastleBackground.webp",
+      "assetKey": "knightCastleBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 122716
+    },
+    "knightCastleThumb": {
+      "file": "thumbnails/knightCastleBackground-thumb.webp",
+      "assetKey": "knightCastleThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 18194
+    },
+    "wizardStudyBackground": {
+      "file": "backgrounds/wizardStudyBackground.webp",
+      "assetKey": "wizardStudyBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 114648
+    },
+    "wizardStudyThumb": {
+      "file": "thumbnails/wizardStudyBackground-thumb.webp",
+      "assetKey": "wizardStudyThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 16750
+    },
+    "foxEnchantedForestBackground": {
+      "file": "backgrounds/foxEnchantedForestBackground.webp",
+      "assetKey": "foxEnchantedForestBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 144774
+    },
+    "foxEnchantedForestThumb": {
+      "file": "thumbnails/foxEnchantedForestBackground-thumb.webp",
+      "assetKey": "foxEnchantedForestThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 22194
+    },
+    "awardsCeremonyBackground": {
+      "file": "backgrounds/awardsCeremonyBackground.webp",
+      "assetKey": "awardsCeremonyBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 100992
+    },
+    "awardsCeremonyThumb": {
+      "file": "thumbnails/awardsCeremonyBackground-thumb.webp",
+      "assetKey": "awardsCeremonyThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 15718
+    },
+    "steampunkCityBackground": {
+      "file": "backgrounds/steampunkCityBackground.webp",
+      "assetKey": "steampunkCityBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 130334
+    },
+    "steampunkCityThumb": {
+      "file": "thumbnails/steampunkCityBackground-thumb.webp",
+      "assetKey": "steampunkCityThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 21876
+    },
+    "futuristicCityBackground": {
+      "file": "backgrounds/futuristicCityBackground.webp",
+      "assetKey": "futuristicCityBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 127384
+    },
+    "futuristicCityThumb": {
+      "file": "thumbnails/futuristicCityBackground-thumb.webp",
+      "assetKey": "futuristicCityThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 21640
+    },
+    "princessCastleGardenBackground": {
+      "file": "backgrounds/princessCastleGardenBackground.webp",
+      "assetKey": "princessCastleGardenBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 507324
+    },
+    "princessCastleGardenThumb": {
+      "file": "thumbnails/princessCastleGardenBackground-thumb.webp",
+      "assetKey": "princessCastleGardenThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 73596
+    },
+    "catCollectorAlleyBackground": {
+      "file": "backgrounds/catCollectorAlleyBackground.webp",
+      "assetKey": "catCollectorAlleyBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 519684
+    },
+    "catCollectorAlleyThumb": {
+      "file": "thumbnails/catCollectorAlleyBackground-thumb.webp",
+      "assetKey": "catCollectorAlleyThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 67046
+    },
+    "bunnyGardenBackground": {
+      "file": "backgrounds/bunnyGardenBackground.webp",
+      "assetKey": "bunnyGardenBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 571590
+    },
+    "bunnyGardenBackgroundThumb": {
+      "file": "thumbnails/bunnyGardenBackground-thumb.webp",
+      "assetKey": "bunnyGardenBackgroundThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 76276
+    },
+    "policeStationBackground": {
+      "file": "backgrounds/policeStationBackground.png",
+      "assetKey": "policeStationBackground",
+      "format": "PNG",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 618129
+    },
+    "policeStationBackgroundThumb": {
+      "file": "thumbnails/policeStationBackground-thumb.png",
+      "assetKey": "policeStationBackgroundThumb",
+      "format": "PNG",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 72259
+    },
+    "basketballCourtBackground": {
+      "file": "backgrounds/basketballCourtBackground.webp",
+      "assetKey": "basketballCourtBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 124042
+    },
+    "basketballCourtThumb": {
+      "file": "thumbnails/basketballCourtBackground-thumb.webp",
+      "assetKey": "basketballCourtThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 17304
+    },
+    "cowboyRanchBackground": {
+      "file": "backgrounds/cowboyRanchBackground.webp",
+      "assetKey": "cowboyRanchBackground",
+      "format": "WEBP",
+      "width": 512,
+      "height": 640,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 117980
+    },
+    "cowboyRanchThumb": {
+      "file": "thumbnails/cowboyRanchBackground-thumb.webp",
+      "assetKey": "cowboyRanchThumb",
+      "format": "WEBP",
+      "width": 256,
+      "height": 136,
+      "mode": "RGB",
+      "hasAlpha": false,
+      "bytes": 17634
+    }
+  }
+}
