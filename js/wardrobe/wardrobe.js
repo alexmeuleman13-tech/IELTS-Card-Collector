@@ -99,8 +99,9 @@
     ensureStylesheet('css/wardrobe.css');
     ensureStylesheet('css/home-wardrobe-frame.css');
     ensureHomePreview();
-    const button=document.createElement('button');button.type='button';button.className='icc-wardrobe-open';button.textContent='✦ Customize panda';button.addEventListener('click',openWardrobe);
-    const copy=document.querySelector('.h213-profile-copy');if(copy)copy.appendChild(button);
+    ensureStylesheet('css/wardrobe.css');
+    ensureStylesheet('css/home-wardrobe-frame.css');
+    ensureHomePreview();
     try{const response=await fetch(ROOT+'wardrobe-manifest.json');if(!response.ok)throw new Error('Manifest request failed');manifest=await response.json();renderHomePreview();}
     catch(error){button.disabled=true;button.textContent='Wardrobe unavailable';console.error('IELTS Card Collector wardrobe:',error);}
   }
