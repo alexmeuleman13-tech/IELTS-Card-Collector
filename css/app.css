@@ -3468,3 +3468,11 @@ body:has(#page-home.active) #appHeader .h213-home{
   #continueFromTopicButton.btn.primary{min-height:70px!important;}
 }
 @media(prefers-reduced-motion:reduce){.btn.primary,.topic-quick-option{transition:none!important;}}
+
+
+/* V3.2.2 — remove legacy bamboo side rails from buttons using the full primary artwork. */
+.btn.primary::before,.btn.primary::after,
+.topic-quick-option::before,.topic-quick-option::after{
+  display:none!important;
+  content:none!important;
+}
