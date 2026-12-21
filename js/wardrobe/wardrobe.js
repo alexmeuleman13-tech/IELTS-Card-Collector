@@ -36,16 +36,28 @@
     const link=document.createElement('link');link.rel='stylesheet';link.href=path;document.head.appendChild(link);
   }
   function ensureHomePreview(){
-    const existing=document.querySelector('.home-wardrobe-frame');
-    if(existing)return;
-    const mascot=document.querySelector('.home-welcome-mascot');
-    if(!mascot)return;
-    const stage=document.createElement('div');
-    stage.className='home-wardrobe-frame';
-    stage.setAttribute('role','img');
-    stage.setAttribute('aria-label','Your equipped Teacher Alex panda');
-    stage.innerHTML='<img class="home-wardrobe-bg" alt=""><img class="home-wardrobe-body" alt=""><img class="home-wardrobe-head" alt=""><img class="home-wardrobe-frame-overlay" src="assets/ui/wardrobe_portrait_frame.png" alt="">';
-    mascot.replaceWith(stage);
+    let stage=document.querySelector('.home-wardrobe-frame');
+    if(!stage){
+      const mascot=document.querySelector('.home-welcome-mascot');
+      if(mascot){
+        stage=document.createElement('div');
+        stage.className='home-wardrobe-frame';
+        stage.setAttribute('role','img');
+        stage.setAttribute('aria-label','Your equipped Teacher Alex panda');
+        stage.innerHTML='<img class="home-wardrobe-bg" alt=""><img class="home-wardrobe-body" alt=""><img class="home-wardrobe-head" alt=""><img class="home-wardrobe-frame-overlay" src="assets/ui/wardrobe_portrait_frame.png" alt="">';
+        mascot.replaceWith(stage);
+      }
+    }
+    const banner=document.querySelector('.home-welcome');
+    if(banner&&!banner.querySelector('.home-wardrobe-launch')){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='home-wardrobe-launch';
+      button.setAttribute('aria-label','Open wardrobe and customize panda');
+      button.innerHTML='<img src="assets/ui/home_wardrobe_button.png" alt="Wardrobe">';
+      button.addEventListener('click',openWardrobe);
+      banner.appendChild(button);
+    }
   }
   function renderHomePreview(){
     const preview=document.querySelector('.home-wardrobe-frame');
