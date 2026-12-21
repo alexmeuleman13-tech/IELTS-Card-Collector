@@ -3713,30 +3713,16 @@ body:has(#page-home.active) #appHeader .h213-home{
   }
 }
 
-/* V3.2.4 — one authoritative viewport-fixed header rule.
-   The header is moved to body by mobile-navigation.js, outside the scrolling app wrapper. */
+/* V3.2.5 — header remains in normal document flow and scrolls away with the page. */
 #appHeader.h213-header{
-  position:fixed!important;
-  top:0!important;
-  left:50%!important;
+  position:static!important;
+  top:auto!important;
+  left:auto!important;
   right:auto!important;
-  width:min(100%,1320px)!important;
-  max-width:1320px!important;
-  margin:0!important;
-  transform:translateX(-50%)!important;
-  z-index:10000!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 14px!important;
+  z-index:auto!important;
   align-self:auto!important;
-}
-
-/* Reserve space for the fixed header in the page's normal flow. */
-.app{padding-top:172px!important;}
-@media(max-width:820px){.app{padding-top:160px!important;}}
-@media(max-width:390px){.app{padding-top:166px!important;}}
-
-/* Focused lesson and question screens intentionally hide the global header. */
-body:has(#page-round.active) .app,
-body:has(#lessonWorkspace:not(.hidden)) .app{padding-top:18px!important;}
-@media(max-width:820px){
-  body:has(#page-round.active) .app,
-  body:has(#lessonWorkspace:not(.hidden)) .app{padding-top:12px!important;}
 }
