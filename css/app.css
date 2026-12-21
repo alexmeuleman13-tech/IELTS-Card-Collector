@@ -3434,7 +3434,7 @@ body:has(#page-home.active) #appHeader .h213-home{
 /* The paw is already part of the artwork, so remove the old separate green icon. */
 .topic-quick-option{
   position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  box-sizing:border-box!important;min-height:104px!important;padding:14px 4% 14px 50%!important;gap:0!important;
+  box-sizing:border-box!important;min-height:104px!important;gap:0!important;
   border:0!important;border-radius:0!important;color:#fff!important;
   background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
   box-shadow:none!important;text-align:left!important;
@@ -3472,7 +3472,7 @@ body:has(#page-home.active) #appHeader .h213-home{
     flex-basis:370px!important;padding:8px 11% 8px 17%!important;
     text-align:center!important;font-size:16px!important;line-height:1.15!important;
   }
-  .topic-quick-option{min-height:84px!important;padding:10px 6% 10px 41%!important;}
+  .topic-quick-option{min-height:84px!important;}
   .topic-quick-option strong{font-size:clamp(16px,3.2vw,20px)!important;}
   .topic-quick-option small{font-size:clamp(11px,2.3vw,14px)!important;}
   #continueFromTopicButton.btn.primary{
@@ -3508,13 +3508,13 @@ body:has(#page-home.active) #appHeader .h213-home{
 #page-shop .section-head>.pill{font-size:14px!important;gap:8px;align-items:center;}
 
 
-/* V3.2.4 — preserve the primary button artwork proportions in topic quick choices. */
+/* V3.2.5 — single source of truth for topic quick-button layout and label position. */
 .topic-quick-option{
   width:100%!important;
   height:auto!important;
   min-height:0!important;
   aspect-ratio:4.2 / 1!important;
-  padding:10px 7% 10px 29%!important;
+  padding:10px 5% 10px 44%!important;
   background-size:100% 100%!important;
 }
 .topic-quick-option strong,.topic-quick-option small{
