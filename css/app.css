@@ -3548,15 +3548,23 @@ body:has(#page-home.active) #appHeader .h213-home{
   vertical-align:middle;
 }
 
-/* Jade balance counter: same plaque footprint and live-number placement as the coin counter. */
+/* Jade balance counter: use the dedicated jade icon, not the paw/coin artwork. */
 #appHeader .h213-jade{
   cursor:default!important;
   pointer-events:none!important;
+  background:url("../assets/ui/pts-wallet-frame.png") center/100% 100% no-repeat!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+#appHeader .h213-jade:before{content:none!important;display:none!important;}
+#appHeader .h213-jade img{
+  display:block!important;position:absolute!important;
+  left:4%!important;top:50%!important;transform:translateY(-50%)!important;
+  width:23%!important;height:72%!important;object-fit:contain!important;
 }
 #appHeader .h213-jade .h213-jade-value{
-  color:#fff2d0!important;
-  text-shadow:0 1px 3px rgba(47,24,8,.9)!important;
-}
-@media(max-width:680px){
-  #appHeader .h213-controls{flex-wrap:wrap!important;row-gap:4px!important;}
+  position:absolute!important;left:29%!important;right:8%!important;top:50%!important;
+  transform:translateY(-50%)!important;width:auto!important;
+  color:#fff2d0!important;text-shadow:0 1px 3px rgba(47,24,8,.9)!important;
+  text-align:center!important;
 }
