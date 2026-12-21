@@ -62,3 +62,10 @@
   }
   apply(state.avatarId||'teacher');
 })();
+
+/* Load the wardrobe module after core state and the legacy profile avatar picker. */
+(function(){
+  const script=document.createElement('script');
+  script.src='js/wardrobe/wardrobe.js';
+  document.body.appendChild(script);
+})();
