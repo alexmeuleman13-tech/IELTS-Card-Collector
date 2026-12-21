@@ -3670,19 +3670,19 @@ body:has(#page-home.active) #appHeader .h213-home{
 }
 
 
-/* V3.2.7 — unify the three header plaques and their live balance/count typography. */
+/* V3.2.8 — match the shared 1600×600 (8:3) master artwork proportions. */
 #appHeader .h213-library,
 #appHeader .h213-points.wallet,
 #appHeader .h213-points.wallet.h213-jade{
   --h213-width:246px!important;
-  --h213-height:88px!important;
+  --h213-height:92px!important;
   flex:0 0 246px!important;
   width:246px!important;
   min-width:246px!important;
   max-width:246px!important;
-  height:88px!important;
-  min-height:88px!important;
-  max-height:88px!important;
+  height:92px!important;
+  min-height:92px!important;
+  max-height:92px!important;
   box-sizing:border-box!important;
 }
 #appHeader .h213-library .h213-count,
@@ -3696,12 +3696,12 @@ body:has(#page-home.active) #appHeader .h213-home{
   #appHeader .h213-library,
   #appHeader .h213-points.wallet,
   #appHeader .h213-points.wallet.h213-jade{
-    --h213-width:calc(var(--h213-u)*2.5)!important;
+    --h213-width:calc(var(--h213-u)*2.667)!important;
     --h213-height:var(--h213-u)!important;
-    flex:0 0 calc(var(--h213-u)*2.5)!important;
-    width:calc(var(--h213-u)*2.5)!important;
-    min-width:calc(var(--h213-u)*2.5)!important;
-    max-width:calc(var(--h213-u)*2.5)!important;
+    flex:0 0 calc(var(--h213-u)*2.667)!important;
+    width:calc(var(--h213-u)*2.667)!important;
+    min-width:calc(var(--h213-u)*2.667)!important;
+    max-width:calc(var(--h213-u)*2.667)!important;
     height:var(--h213-u)!important;
     min-height:var(--h213-u)!important;
     max-height:var(--h213-u)!important;
