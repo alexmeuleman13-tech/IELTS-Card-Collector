@@ -732,7 +732,7 @@ body:before{
 
 /* V2.16: use real illustration assets for every header component; keep live values in HTML. */
 #appHeader.header-asset-layout{
-  position:sticky!important;top:0!important;z-index:900!important;
+  z-index:900!important;
   display:flex!important;align-items:center!important;justify-content:space-between!important;
   gap:clamp(7px,1vw,14px)!important;width:100%!important;max-width:100%!important;
   min-width:0!important;margin:0 0 14px!important;padding:4px 0!important;
@@ -963,7 +963,7 @@ body:before{
 
 /* V2.25 — compact sticky navigation, full-screen study/play focus, and modal stacking. */
 #appHeader.h213-header{
-  position:sticky!important;top:0!important;z-index:1000!important;
+  z-index:1000!important;
   display:grid!important;
   grid-template-columns:minmax(205px,250px) minmax(225px,285px) max-content!important;
   align-items:center!important;justify-content:space-between!important;
@@ -1011,7 +1011,7 @@ body:has(#lessonWorkspace:not(.hidden)) #appHeader{display:none!important;}
 /* Phones: brand and all five controls share a single compact row whenever it fits. */
 @media(max-width:680px){
   #appHeader.h213-header{
-    position:sticky!important;top:0!important;display:grid!important;
+    display:grid!important;
     grid-template-columns:minmax(0,1fr) max-content!important;align-items:center!important;
     justify-items:stretch!important;gap:5px!important;width:100%!important;
     margin:0 0 8px!important;padding:2px 4px 4px!important;
@@ -1170,8 +1170,6 @@ body:has(#lessonWorkspace:not(.hidden)) #appHeader{display:none!important;}
     padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;
   }
   #appHeader.h213-header{
-    position:relative!important;
-    top:auto!important;
     display:flex!important;
     flex-direction:column!important;
     align-items:center!important;
@@ -2729,7 +2727,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Phone: keep the panda plaque and the illustrated control rail large enough to tap. */
 @media(max-width:680px){
-  .topbar.illustrated-topbar{position:relative!important;margin-bottom:12px!important;}
+   .topbar.illustrated-topbar{margin-bottom:12px!important;}
   .header-art-desktop{display:none!important;}
   .header-art-mobile-brand{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important;}
   .header-art-tools-wrap{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;margin-top:-1px!important;}
@@ -2789,7 +2787,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* V2.16 — illustration assets provide all decorative artwork; CSS only lays out controls. */
 #appHeader.h213-header{
-  position:sticky!important;top:0!important;z-index:1000!important;
+  z-index:1000!important;
   display:grid!important;grid-template-columns:minmax(270px,335px) minmax(250px,1fr) max-content!important;
   align-items:center!important;justify-content:stretch!important;gap:clamp(7px,.9vw,14px)!important;
   width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
@@ -2904,7 +2902,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:680px){
   html,body{overflow-x:clip!important;}
   #appHeader.h213-header{
-    position:sticky!important;top:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
     justify-items:center!important;gap:0!important;width:100%!important;margin:0 0 10px!important;padding:0 0 5px!important;
   }
   #appHeader .h213-brand{width:clamp(255px,82vw,330px)!important;max-width:100%!important;justify-self:center!important;}
@@ -3715,55 +3713,30 @@ body:has(#page-home.active) #appHeader .h213-home{
   }
 }
 
-
-/* V3.2.2 — keep the main header visible at the top while the page scrolls. */
-#appHeader.h213-header{
-  position:sticky!important;
-  top:0!important;
-  z-index:10000!important;
-  align-self:start!important;
-}
-@media(max-width:820px){
-  #appHeader.h213-header{
-    position:sticky!important;
-    top:0!important;
-    z-index:10000!important;
-  }
-}
-
-
-/* V3.2.3 — viewport-fixed header, independent of page/container scrolling. */
+/* V3.2.4 — one authoritative viewport-fixed header rule.
+   The header is moved to body by mobile-navigation.js, outside the scrolling app wrapper. */
 #appHeader.h213-header{
   position:fixed!important;
   top:0!important;
   left:50%!important;
   right:auto!important;
-  width:min(100%,1280px)!important;
-  max-width:1280px!important;
+  width:min(100%,1320px)!important;
+  max-width:1320px!important;
   margin:0!important;
   transform:translateX(-50%)!important;
   z-index:10000!important;
+  align-self:auto!important;
 }
 
-/* Reserve the header's space in normal document flow so page content never sits underneath it. */
-.app{
-  padding-top:172px!important;
-}
-@media(max-width:820px){
-  .app{padding-top:160px!important;}
-}
-@media(max-width:390px){
-  .app{padding-top:166px!important;}
-}
+/* Reserve space for the fixed header in the page's normal flow. */
+.app{padding-top:172px!important;}
+@media(max-width:820px){.app{padding-top:160px!important;}}
+@media(max-width:390px){.app{padding-top:166px!important;}}
 
 /* Focused lesson and question screens intentionally hide the global header. */
 body:has(#page-round.active) .app,
-body:has(#lessonWorkspace:not(.hidden)) .app{
-  padding-top:18px!important;
-}
+body:has(#lessonWorkspace:not(.hidden)) .app{padding-top:18px!important;}
 @media(max-width:820px){
   body:has(#page-round.active) .app,
-  body:has(#lessonWorkspace:not(.hidden)) .app{
-    padding-top:12px!important;
-  }
+  body:has(#lessonWorkspace:not(.hidden)) .app{padding-top:12px!important;}
 }
