@@ -3455,8 +3455,8 @@ body:has(#page-home.active) #appHeader .h213-home{
 
 #continueFromTopicButton.btn.primary{
   display:flex!important;
-  width:min(100%,540px)!important;max-width:540px!important;
-  aspect-ratio:4.4 / 1!important;
+  width:min(100%,600px)!important;max-width:600px!important;
+  aspect-ratio:4.0 / 1!important;
   height:auto!important;min-height:0!important;max-height:none!important;
   margin:0 auto!important;
   padding:8px 13% 8px 19%!important;
@@ -3476,8 +3476,8 @@ body:has(#page-home.active) #appHeader .h213-home{
   .topic-quick-option strong{font-size:clamp(16px,3.2vw,20px)!important;}
   .topic-quick-option small{font-size:clamp(11px,2.3vw,14px)!important;}
   #continueFromTopicButton.btn.primary{
-    width:min(100%,440px)!important;max-width:440px!important;
-    aspect-ratio:4.4 / 1!important;min-height:0!important;
+    width:min(100%,480px)!important;max-width:480px!important;
+    aspect-ratio:4.0 / 1!important;min-height:0!important;
     padding:6px 12% 6px 18%!important;font-size:clamp(17px,3.5vw,21px)!important;
   }
 }
