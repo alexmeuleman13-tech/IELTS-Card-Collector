@@ -69,7 +69,7 @@ function renderShop(){
  if(shop){
   const eyebrow=shop.querySelector('.section-head .eyebrow');if(eyebrow)eyebrow.textContent='Your rewards';
   const intro=shop.querySelector('.section-head p');if(intro)intro.textContent='Use rewards from vocabulary games to expand your collection.';
-  shop.querySelectorAll('.shop-price').forEach(price=>{const amount=(price.textContent.match(/[\\d,]+/)||[''])[0];price.innerHTML=`<img src="assets/currency/coin_icon.png" alt="" style="width:24px;height:24px;object-fit:contain"> ${amount}`;price.style.display='flex';price.style.alignItems='center';price.style.gap='7px';});
+  shop.querySelectorAll('.shop-price').forEach(price=>{const amount=(price.textContent.match(/[0-9,]+/)||[''])[0];price.innerHTML=`<img src="assets/currency/coin_icon.png" alt="" style="width:24px;height:24px;object-fit:contain"> ${amount}`;price.style.display='flex';price.style.alignItems='center';price.style.gap='7px';});
  }
 }
 function buyCards(n,cost){
