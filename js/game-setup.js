@@ -41,7 +41,7 @@ function renderGameSetup(){
  document.getElementById('selectedGameDescription').textContent='Your topics are set. Now choose the difficulty for your round.';
  syncGameTopicButton();updateSelectedGameReward();window.scrollTo({top:0,behavior:'smooth'});
 }
-function updateSelectedGameReward(){const difficulty=document.getElementById('difficulty')?.value||'Mixed';const reward=document.getElementById('selectedGameReward');if(reward)reward.textContent=`${pointsForQuestion(selectedGame,difficulty)} points per correct answer`;}
+function updateSelectedGameReward(){const difficulty=document.getElementById('difficulty')?.value||'Mixed';const reward=document.getElementById('selectedGameReward');if(reward)reward.innerHTML=`${coinAmount(pointsForQuestion(selectedGame,difficulty))} per correct answer`;}
 function syncGameTopicButton(){
  const label=document.getElementById('selectedTopicLabel');
  const button=document.getElementById('topicPickerLaunch');
@@ -143,7 +143,7 @@ function updateCustomPracticeSummary(){
  const count=customSelectedIds.length,mode=document.getElementById('customGameMode')?.value||'multiple',difficulty=document.getElementById('customDifficulty')?.value||'Mixed';
  const countEl=document.getElementById('customSelectedCount'),summary=document.getElementById('customPracticeSummary'),start=document.getElementById('customStartButton');
  if(countEl)countEl.textContent=`${count} / 10 selected`;
- if(summary){const reward=pointsForQuestion(mode,difficulty);summary.textContent=count<3?`Select ${3-count} more card${3-count===1?'':'s'} to begin.`:`${count} targeted words · ${reward} points per correct answer`;}
+ if(summary){const reward=pointsForQuestion(mode,difficulty);summary.innerHTML=count<3?`Select ${3-count} more card${3-count===1?'':'s'} to begin.`:`${count} targeted words · ${coinAmount(reward)} per correct answer`;}
  if(start)start.disabled=count<3||count>10||!state.owned.length;
 }
 function startCustomRound(){
