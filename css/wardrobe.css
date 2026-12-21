@@ -1,5 +1,5 @@
 /* IELTS Card Collector wardrobe module. All selectors are scoped to #icc-wardrobe or its modal. */
-.icc-wardrobe-open{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:6px 11px;border:1px solid rgba(226,190,112,.72);border-radius:999px;background:linear-gradient(180deg,#fff4d7,#e9c77d);color:#51371c;font:700 12px/1.2 inherit;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.14)}
+.icc-wardrobe-open{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:6px 11px;border:1px solid rgba(226,190,112,.72);border-radius:999px;background:linear-gradient(180deg,#fff4d7,#e9c77d);color:#51371c;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.14)}
 .icc-wardrobe-open:disabled{opacity:.55;cursor:wait}
 .icc-wardrobe-modal{display:none;position:fixed;inset:0;z-index:12000;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
 .icc-wardrobe-modal.show{display:flex}
@@ -23,7 +23,7 @@
 #icc-wardrobe .icc-wardrobe-tabs button{min-height:42px;padding:8px 5px;border:1px solid #cbb58e;border-radius:10px;background:#eee2c9;color:#634a2b;font-weight:800;font-size:12px;cursor:pointer}
 #icc-wardrobe .icc-wardrobe-tabs button.is-active{border-color:#795329;background:#795329;color:#fff4dc}
 #icc-wardrobe .icc-wardrobe-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;align-content:start;padding:2px 3px 8px}
-#icc-wardrobe .icc-wardrobe-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:7px 5px;border:2px solid #ddcfb5;border-radius:12px;background:#fffaf0;color:#46331f;font:700 11px/1.2 inherit;cursor:pointer}
+#icc-wardrobe .icc-wardrobe-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:7px 5px;border:2px solid #ddcfb5;border-radius:12px;background:#fffaf0;color:#46331f;font-family:inherit;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer}
 #icc-wardrobe .icc-wardrobe-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:7px;background:#eee5d5}
 #icc-wardrobe .icc-wardrobe-item span{width:100%;text-align:center;overflow-wrap:anywhere}
 #icc-wardrobe .icc-wardrobe-item.is-selected{border-color:#a8752d;background:#f7e7bd;box-shadow:0 0 0 2px rgba(168,117,45,.15)}
