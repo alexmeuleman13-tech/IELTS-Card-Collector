@@ -3482,9 +3482,13 @@ body:has(#page-home.active) #appHeader .h213-home{
 
 /* Force the approved coin artwork in the shop, including the original inline SVG placeholders. */
 #page-shop .coin-icon{
-  background-image:url("../assets/currency/coin_icon.png?v=3");
+  width:36px!important;
+  height:36px!important;
+  background-image:url("../assets/currency/coin_icon.png?v=4");
   background-position:center;
   background-repeat:no-repeat;
   background-size:contain;
 }
 #page-shop .coin-icon svg{display:none!important;}
+#page-shop .currency-coin,
+#page-shop .shop-price img{width:36px!important;height:36px!important;object-fit:contain;}
