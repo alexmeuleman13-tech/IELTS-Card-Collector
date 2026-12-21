@@ -1,12 +1,5 @@
 
 (function(){
-  // Keep the global game header outside the scrolling .app container.
-  // This prevents ancestor layout/scroll contexts from capturing fixed positioning.
-  const globalHeader = document.getElementById('appHeader');
-  if (globalHeader && globalHeader.parentElement?.classList.contains('app')) {
-    document.body.insertBefore(globalHeader, document.body.firstChild);
-  }
-
   const nav = document.getElementById('mobileBottomNav');
   if (!nav) return;
   nav.querySelectorAll('.mobile-tab').forEach(btn => {
