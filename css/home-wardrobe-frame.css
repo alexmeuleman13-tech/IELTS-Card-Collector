@@ -78,19 +78,42 @@
   .home-welcome-stage .home-wardrobe-launch{width:clamp(193px,24.2vw,270px);right:clamp(160px,calc(8px + 22vw),240px);}
 }
 @media(max-width:650px){
-  .home-welcome-stage>.home-welcome{padding-right:330px!important;}
-  .home-welcome-stage .home-wardrobe-frame{right:7px;height:100%;}
-  .home-welcome-stage .home-wardrobe-launch{width:209px;right:145px;}
+  /* Keep the welcome copy readable and give the portrait a compact, fixed mobile size. */
+  .home-welcome-stage>.home-welcome{
+    min-height:188px!important;
+    padding-right:165px!important;
+  }
+  .home-welcome-stage .home-wardrobe-frame{
+    right:7px;
+    top:8px;
+    height:172px;
+    transform:none;
+  }
+  /* On phones the wardrobe control sits below the banner copy, not over the character. */
+  .home-welcome-stage .home-wardrobe-launch{
+    position:relative;
+    top:auto;
+    right:auto;
+    transform:none;
+    width:160px;
+    margin:8px 0 0 12px;
+  }
 }
 @media(max-width:390px){
-  .home-welcome-stage>.home-welcome{padding-right:285px!important;}
-  .home-welcome-stage .home-wardrobe-frame{height:94%;}
-  .home-welcome-stage .home-wardrobe-launch{width:171px;right:130px;}
+  .home-welcome-stage>.home-welcome{
+    min-height:178px!important;
+    padding-right:150px!important;
+  }
+  .home-welcome-stage .home-wardrobe-frame{height:158px;top:10px;}
+  .home-welcome-stage .home-wardrobe-launch{width:145px;}
 }
 @media(max-width:350px){
-  .home-welcome-stage>.home-welcome{padding-right:235px!important;}
-  .home-welcome-stage .home-wardrobe-frame{height:88%;right:5px;}
-  .home-welcome-stage .home-wardrobe-launch{width:138px;right:105px;}
+  .home-welcome-stage>.home-welcome{
+    min-height:168px!important;
+    padding-right:138px!important;
+  }
+  .home-welcome-stage .home-wardrobe-frame{height:146px;right:5px;top:11px;}
+  .home-welcome-stage .home-wardrobe-launch{width:130px;margin-left:8px;}
 }
 
 /* Give the homepage action buttons a little more breathing room below the banner. */
