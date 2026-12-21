@@ -1,9 +1,10 @@
-/* Homepage wardrobe portrait frame. The frame overlays the existing 512x640 wardrobe layers. */
+/* Homepage wardrobe portrait frame. Keep the portrait close to the full welcome-banner height. */
 .home-wardrobe-frame{
   position:absolute;
-  right:4px;
-  top:-16px;
-  width:132px;
+  right:10px;
+  top:4%;
+  height:92%;
+  width:auto;
   aspect-ratio:4/5;
   z-index:2;
   pointer-events:none;
@@ -27,6 +28,18 @@
 .home-wardrobe-frame .home-wardrobe-frame-overlay{
   inset:0;width:100%;height:100%;object-fit:fill;z-index:3;
 }
-@media(max-width:900px){.home-wardrobe-frame{width:116px;right:-3px;top:18px;}}
-@media(max-width:600px){.home-wardrobe-frame{width:108px;right:-4px;top:21px;}}
-@media(max-width:350px){.home-wardrobe-frame{width:92px;right:-3px;top:45px;}}
+@media(max-width:900px){
+  .home-wardrobe-frame{right:8px;height:92%;top:4%;}
+}
+@media(max-width:650px){
+  .home-welcome{padding-right:170px;}
+  .home-wardrobe-frame{right:7px;height:88%;top:6%;}
+}
+@media(max-width:390px){
+  .home-welcome{padding-right:145px;}
+  .home-wardrobe-frame{height:84%;top:8%;}
+}
+@media(max-width:350px){
+  .home-welcome{padding-right:112px;}
+  .home-wardrobe-frame{height:78%;top:11%;right:5px;}
+}
