@@ -3614,3 +3614,27 @@ body:has(#page-home.active) #appHeader .h213-home{
     --h213-height:var(--h213-u)!important;
   }
 }
+
+
+/* V3.2.6 — replace the embedded My Library plaque with the external blank counter asset. */
+#appHeader .h213-library{
+  --h213-library-width:209px!important;
+  --h213-library-height:80px!important;
+  background:transparent url("../assets/ui/my-library-button.png?v=1") center/100% 100% no-repeat!important;
+}
+#appHeader .h213-library > img{opacity:0!important;}
+@media(max-width:680px){
+  #appHeader .h213-library{
+    --h213-library-width:clamp(188px,37vw,206px)!important;
+    --h213-library-height:clamp(72px,14.3vw,79px)!important;
+  }
+}
+@media(max-width:390px){
+  #appHeader .h213-library{
+    --h213-library-width:clamp(172px,48vw,188px)!important;
+    --h213-library-height:clamp(66px,18.4vw,72px)!important;
+  }
+}
+@media(max-width:350px){
+  #appHeader .h213-library{--h213-library-width:172px!important;--h213-library-height:66px!important;}
+}
