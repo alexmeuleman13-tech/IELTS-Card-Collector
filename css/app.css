@@ -3434,7 +3434,7 @@ body:has(#page-home.active) #appHeader .h213-home{
 /* The paw is already part of the artwork, so remove the old separate green icon. */
 .topic-quick-option{
   position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  box-sizing:border-box!important;min-height:104px!important;padding:14px 18px 14px 30%!important;gap:0!important;
+  box-sizing:border-box!important;min-height:104px!important;padding:14px 12% 14px 34%!important;gap:0!important;
   border:0!important;border-radius:0!important;color:#fff!important;
   background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
   box-shadow:none!important;text-align:left!important;
@@ -3443,8 +3443,8 @@ body:has(#page-home.active) #appHeader .h213-home{
 .topic-quick-option strong,.topic-quick-option small{
   color:#fff!important;text-shadow:0 2px 3px rgba(24,12,5,.95),0 0 5px rgba(24,12,5,.65)!important;
 }
-.topic-quick-option strong{font-size:clamp(14px,1.15vw,18px)!important;line-height:1.2!important;}
-.topic-quick-option small{font-size:clamp(10px,.85vw,13px)!important;line-height:1.25!important;opacity:1!important;}
+.topic-quick-option strong{font-size:clamp(20px,1.6vw,26px)!important;line-height:1.2!important;}
+.topic-quick-option small{font-size:clamp(13px,1vw,16px)!important;line-height:1.25!important;opacity:1!important;}
 .topic-quick-option.selected{
   outline:3px solid #e8c66f!important;outline-offset:-5px!important;filter:brightness(1.1)!important;
   background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
@@ -3472,9 +3472,9 @@ body:has(#page-home.active) #appHeader .h213-home{
     flex-basis:370px!important;padding:8px 11% 8px 17%!important;
     text-align:center!important;font-size:16px!important;line-height:1.15!important;
   }
-  .topic-quick-option{min-height:84px!important;padding:10px 10px 10px 29%!important;}
-  .topic-quick-option strong{font-size:13px!important;}
-  .topic-quick-option small{font-size:10px!important;}
+  .topic-quick-option{min-height:84px!important;padding:10px 8% 10px 32%!important;}
+  .topic-quick-option strong{font-size:clamp(16px,3.2vw,20px)!important;}
+  .topic-quick-option small{font-size:clamp(11px,2.3vw,14px)!important;}
   #continueFromTopicButton.btn.primary{
     width:min(100%,440px)!important;max-width:440px!important;
     aspect-ratio:4.4 / 1!important;min-height:0!important;
