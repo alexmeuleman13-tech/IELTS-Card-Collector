@@ -3434,7 +3434,7 @@ body:has(#page-home.active) #appHeader .h213-home{
 /* The paw is already part of the artwork, so remove the old separate green icon. */
 .topic-quick-option{
   position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  box-sizing:border-box!important;min-height:104px!important;padding:14px 12% 14px 34%!important;gap:0!important;
+  box-sizing:border-box!important;min-height:104px!important;padding:14px 10% 14px 39%!important;gap:0!important;
   border:0!important;border-radius:0!important;color:#fff!important;
   background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
   box-shadow:none!important;text-align:left!important;
@@ -3472,7 +3472,7 @@ body:has(#page-home.active) #appHeader .h213-home{
     flex-basis:370px!important;padding:8px 11% 8px 17%!important;
     text-align:center!important;font-size:16px!important;line-height:1.15!important;
   }
-  .topic-quick-option{min-height:84px!important;padding:10px 8% 10px 32%!important;}
+  .topic-quick-option{min-height:84px!important;padding:10px 7% 10px 36%!important;}
   .topic-quick-option strong{font-size:clamp(16px,3.2vw,20px)!important;}
   .topic-quick-option small{font-size:clamp(11px,2.3vw,14px)!important;}
   #continueFromTopicButton.btn.primary{
