@@ -99,12 +99,16 @@
     ensureStylesheet('css/wardrobe.css');
     ensureStylesheet('css/home-wardrobe-frame.css');
     ensureHomePreview();
-    ensureStylesheet('css/wardrobe.css');
-    ensureStylesheet('css/home-wardrobe-frame.css');
-    ensureHomePreview();
-    try{const response=await fetch(ROOT+'wardrobe-manifest.json');if(!response.ok)throw new Error('Manifest request failed');manifest=await response.json();renderHomePreview();}
-    catch(error){button.disabled=true;button.textContent='Wardrobe unavailable';console.error('IELTS Card Collector wardrobe:',error);}
+    try{
+      const response=await fetch(ROOT+'wardrobe-manifest.json');
+      if(!response.ok)throw new Error('Manifest request failed');
+      manifest=await response.json();
+      renderHomePreview();
+    }catch(error){
+      console.error('IELTS Card Collector wardrobe:',error);
+    }
   }
+
   window.IccWardrobe={open:openWardrobe,close:closeWardrobe};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
