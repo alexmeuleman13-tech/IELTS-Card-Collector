@@ -3493,16 +3493,19 @@ body:has(#page-home.active) #appHeader .h213-home{
 
 /* Force the approved coin artwork in the shop, including the original inline SVG placeholders. */
 #page-shop .coin-icon{
-  width:36px!important;
-  height:36px!important;
-  background-image:url("../assets/currency/coin_icon.png?v=4");
+  width:47px!important;
+  height:47px!important;
+  background-image:url("../assets/currency/coin_icon.png?v=5");
   background-position:center;
   background-repeat:no-repeat;
   background-size:contain;
 }
 #page-shop .coin-icon svg{display:none!important;}
 #page-shop .currency-coin,
-#page-shop .shop-price img{width:36px!important;height:36px!important;object-fit:contain;}
+#page-shop .shop-price img,
+#page-shop .section-head .pill img{width:47px!important;height:47px!important;object-fit:contain;}
+#page-shop .shop-price{font-size:25px!important;align-items:center;}
+#page-shop .section-head>.pill{font-size:14px!important;gap:8px;align-items:center;}
 
 
 /* V3.2.4 — preserve the primary button artwork proportions in topic quick choices. */
