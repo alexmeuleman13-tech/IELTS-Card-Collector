@@ -1652,7 +1652,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   body{background-attachment:scroll;background-position:center top;overscroll-behavior-y:contain;}
   .app{width:100%;max-width:none;margin:0;padding:8px 10px calc(var(--phone-nav-height) + 28px + var(--phone-safe-bottom));}
   .topbar{
-    position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:space-between;
+    z-index:900;display:flex;align-items:center;justify-content:space-between;
     gap:7px;min-height:58px;margin:0 0 12px;padding:6px 7px;
     border-radius:18px;background:rgba(255,247,226,.97);border:2px solid #9d6235;
     box-shadow:0 4px 0 rgba(91,57,31,.16),0 8px 18px rgba(43,69,43,.12);
@@ -1933,7 +1933,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .app{max-width:none;padding:8px 12px calc(70px + 20px + env(safe-area-inset-bottom));}
-  .topbar{position:sticky;top:0;z-index:900;min-height:52px;padding:5px 8px;margin-bottom:9px;}
+  .topbar{z-index:900;min-height:52px;padding:5px 8px;margin-bottom:9px;}
   .topbar .nav{display:none!important;}
   .topbar-tools>.quick-top-button:first-child{display:none;}
   .mobile-bottom-nav{display:grid;min-height:60px;bottom:calc(6px + env(safe-area-inset-bottom));}
@@ -2647,8 +2647,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Extracted original style block 37 */
 
 /* Header: the entire visual design is a standalone approved illustration asset. */
-.topbar.illustrated-topbar{
-  position:sticky!important;top:0!important;z-index:900!important;
+ .topbar.illustrated-topbar{
+  z-index:900!important;
   display:block!important;width:100%!important;min-width:0!important;
   margin:0 0 14px!important;padding:0!important;border:0!important;border-radius:0!important;
   background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
