@@ -53,11 +53,11 @@
 .home-welcome-stage .home-wardrobe-launch{
   position:absolute;
   z-index:6;
-  right:clamp(245px, calc(10px + 24vw), 330px);
+  right:clamp(215px, calc(10px + 24vw), 300px);
   top:50%;
   transform:translateY(-50%);
   display:block;
-  width:clamp(210px,24vw,330px);
+  width:clamp(231px,26.4vw,363px);
   margin:0;padding:0;border:0;background:transparent;box-shadow:none;
   cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent;
 }
@@ -75,20 +75,25 @@
 }
 @media(max-width:900px){
   .home-welcome-stage .home-wardrobe-frame{right:8px;height:100%;}
-  .home-welcome-stage .home-wardrobe-launch{width:clamp(175px,22vw,245px);right:clamp(180px,calc(8px + 22vw),270px);}
+  .home-welcome-stage .home-wardrobe-launch{width:clamp(193px,24.2vw,270px);right:clamp(160px,calc(8px + 22vw),240px);}
 }
 @media(max-width:650px){
   .home-welcome-stage>.home-welcome{padding-right:330px!important;}
   .home-welcome-stage .home-wardrobe-frame{right:7px;height:100%;}
-  .home-welcome-stage .home-wardrobe-launch{width:190px;right:165px;}
+  .home-welcome-stage .home-wardrobe-launch{width:209px;right:145px;}
 }
 @media(max-width:390px){
   .home-welcome-stage>.home-welcome{padding-right:285px!important;}
   .home-welcome-stage .home-wardrobe-frame{height:94%;}
-  .home-welcome-stage .home-wardrobe-launch{width:155px;right:145px;}
+  .home-welcome-stage .home-wardrobe-launch{width:171px;right:130px;}
 }
 @media(max-width:350px){
   .home-welcome-stage>.home-welcome{padding-right:235px!important;}
   .home-welcome-stage .home-wardrobe-frame{height:88%;right:5px;}
-  .home-welcome-stage .home-wardrobe-launch{width:125px;right:118px;}
+  .home-welcome-stage .home-wardrobe-launch{width:138px;right:105px;}
+}
+
+/* Give the homepage action buttons a little more breathing room below the banner. */
+#page-home>.home-actions{
+  margin-top:32px!important;
 }
