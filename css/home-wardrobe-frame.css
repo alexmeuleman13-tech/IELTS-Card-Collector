@@ -41,12 +41,12 @@
   object-fit:fill;
   z-index:2;
 }
-/* Enlarge only the frame overlay so its border sits outside the full portrait canvas. */
+/* Scale the frame independently so its inner opening matches the full portrait canvas. */
 .home-wardrobe-frame .home-wardrobe-frame-overlay{
-  left:-5%;
-  top:-5%;
-  width:110%;
-  height:110%;
+  left:-15%;
+  top:-19%;
+  width:130%;
+  height:138%;
   object-fit:fill;
   z-index:3;
 }
