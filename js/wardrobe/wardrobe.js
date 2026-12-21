@@ -23,6 +23,7 @@
   }
   function renderPreview(){
     const stage=modal.querySelector('.icc-wardrobe-stage');
+    stage.dataset.headId=draft.head;
     const bg=stage.querySelector('.icc-wardrobe-bg'),body=stage.querySelector('.icc-wardrobe-body'),head=stage.querySelector('.icc-wardrobe-head');
     const b=getItem('background',draft.background),o=getItem('body',draft.body),h=getItem('head',draft.head);
     bg.src=url(asset(b.asset)?.assetKey||b.asset);bg.alt=b.name;
