@@ -3385,3 +3385,22 @@ body:has(#page-home.active) #appHeader .h213-home{
 @media(max-width:350px){
   #appHeader .h213-library{--h213-library-width:200px;--h213-library-height:72px;}
 }
+
+
+/* V3.1.1 — balance the visible My Library plaque with the PTS wallet */
+#appHeader .h213-library{
+  --h213-library-width:226px!important;
+  --h213-library-height:80px!important;
+}
+@media(max-width:680px){
+  #appHeader .h213-library{
+    --h213-library-width:clamp(202px,39.5vw,220px)!important;
+    --h213-library-height:clamp(72px,14.3vw,79px)!important;
+  }
+}
+@media(max-width:390px){
+  #appHeader .h213-library{--h213-library-width:clamp(188px,52.5vw,207px)!important;--h213-library-height:70px!important;}
+}
+@media(max-width:350px){
+  #appHeader .h213-library{--h213-library-width:184px!important;--h213-library-height:66px!important;}
+}
