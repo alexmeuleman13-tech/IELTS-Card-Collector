@@ -1,4 +1,4 @@
-/* Homepage wardrobe portrait frame. Background is clipped to the frame opening. */
+/* Homepage wardrobe portrait: full-height wardrobe composition with a slightly oversized frame. */
 .home-wardrobe-frame{
   position:absolute;
   right:10px;
@@ -8,8 +8,8 @@
   aspect-ratio:4/5;
   z-index:2;
   pointer-events:none;
-  filter:drop-shadow(0 7px 10px rgba(45,30,12,.22));
   overflow:visible;
+  filter:drop-shadow(0 7px 10px rgba(45,30,12,.22));
 }
 .home-wardrobe-frame>img{
   position:absolute;
@@ -17,37 +17,51 @@
   max-width:none;
   pointer-events:none;
 }
-/* Fit the wardrobe scenery only inside the transparent portrait aperture. */
+/* The wardrobe background uses the complete 512x640 stage, not a cropped inset. */
 .home-wardrobe-frame .home-wardrobe-bg{
-  left:11.5%;
-  top:13%;
-  width:77%;
-  height:72%;
-  object-fit:cover;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:fill;
   z-index:0;
-  clip-path:polygon(8% 0,92% 0,100% 7%,100% 93%,92% 100%,8% 100%,0 93%,0 7%);
 }
 .home-wardrobe-frame .home-wardrobe-body{
-  width:83%;height:83%;left:8.5%;top:8%;object-fit:fill;z-index:1;
+  width:83%;
+  height:83%;
+  left:8.5%;
+  top:8%;
+  object-fit:fill;
+  z-index:1;
 }
 .home-wardrobe-frame .home-wardrobe-head{
-  width:78.85%;height:78.85%;left:10.575%;top:9.45%;object-fit:fill;z-index:2;
+  width:78.85%;
+  height:78.85%;
+  left:10.575%;
+  top:9.45%;
+  object-fit:fill;
+  z-index:2;
 }
+/* Enlarge only the frame overlay so its border sits outside the full portrait canvas. */
 .home-wardrobe-frame .home-wardrobe-frame-overlay{
-  inset:0;width:100%;height:100%;object-fit:fill;z-index:3;
+  left:-5%;
+  top:-5%;
+  width:110%;
+  height:110%;
+  object-fit:fill;
+  z-index:3;
 }
 @media(max-width:900px){
   .home-wardrobe-frame{right:8px;height:100%;top:0;}
 }
 @media(max-width:650px){
-  .home-welcome{padding-right:170px;}
+  .home-welcome{padding-right:180px;}
   .home-wardrobe-frame{right:7px;height:100%;top:0;}
 }
 @media(max-width:390px){
-  .home-welcome{padding-right:145px;}
+  .home-welcome{padding-right:155px;}
   .home-wardrobe-frame{height:94%;top:3%;}
 }
 @media(max-width:350px){
-  .home-welcome{padding-right:112px;}
+  .home-welcome{padding-right:122px;}
   .home-wardrobe-frame{height:88%;top:6%;right:5px;}
 }
