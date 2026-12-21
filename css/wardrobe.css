@@ -46,3 +46,4 @@ body.icc-wardrobe-open{overflow:hidden}
  #icc-wardrobe .icc-wardrobe-footer>div{width:100%}
  #icc-wardrobe .icc-wardrobe-footer button{flex:1}
 }
+#icc-wardrobe .icc-wardrobe-stage[data-head-id="bunnyGardenHead"] .icc-wardrobe-head{top:-0.3%;}
