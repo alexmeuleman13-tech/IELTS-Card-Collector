@@ -1,0 +1,52 @@
+/* IELTS Card Collector wardrobe module. All selectors are scoped to #icc-wardrobe or its modal. */
+.icc-wardrobe-open{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:6px 11px;border:1px solid rgba(226,190,112,.72);border-radius:999px;background:linear-gradient(180deg,#fff4d7,#e9c77d);color:#51371c;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.14)}
+.icc-wardrobe-open:disabled{opacity:.55;cursor:wait}
+.icc-wardrobe-modal{display:none;position:fixed;inset:0;z-index:12000;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.icc-wardrobe-modal.show{display:flex}
+.icc-wardrobe-scrim{position:absolute;inset:0;background:rgba(13,20,27,.78);backdrop-filter:blur(4px)}
+#icc-wardrobe{position:relative;display:flex;flex-direction:column;width:min(960px,100%);max-height:min(92dvh,900px);overflow:hidden;border:1px solid #b88b4d;border-radius:22px;background:#f7f0df;color:#352718;box-shadow:0 24px 80px rgba(0,0,0,.45);font-family:inherit}
+#icc-wardrobe *{box-sizing:border-box}
+#icc-wardrobe .icc-wardrobe-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:linear-gradient(120deg,#352719,#614526);color:#fff3d6}
+#icc-wardrobe .icc-wardrobe-kicker{margin:0 0 3px;font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.75}
+#icc-wardrobe h2{margin:0;font-size:clamp(20px,4vw,28px);line-height:1.1}
+#icc-wardrobe .icc-wardrobe-close{width:38px;height:38px;border:1px solid #b58c58;border-radius:50%;background:#fff2d4;color:#402b19;font-size:26px;line-height:1;cursor:pointer}
+#icc-wardrobe .icc-wardrobe-content{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.15fr);gap:18px;padding:18px;overflow:auto;min-height:0}
+#icc-wardrobe .icc-wardrobe-preview{display:flex;flex-direction:column;align-items:center;min-width:0}
+#icc-wardrobe .icc-wardrobe-stage{position:relative;width:min(100%,340px);aspect-ratio:4/5;overflow:hidden;border:5px solid #b98d4e;border-radius:16px;background:#ded0b2;box-shadow:0 5px 18px rgba(55,36,16,.2)}
+#icc-wardrobe .icc-wardrobe-stage img{position:absolute;display:block;max-width:none;object-fit:fill;pointer-events:none}
+#icc-wardrobe .icc-wardrobe-bg{inset:0;width:100%;height:100%;z-index:0}
+#icc-wardrobe .icc-wardrobe-body{width:83%;height:83%;left:8.5%;top:8%;z-index:1}
+#icc-wardrobe .icc-wardrobe-head{width:78.85%;height:78.85%;left:10.575%;top:9.45%;z-index:2}
+#icc-wardrobe .icc-wardrobe-preview-label{margin:9px 0 0;color:#80623c;font-size:10px;font-weight:800;letter-spacing:.14em}
+#icc-wardrobe .icc-wardrobe-picker{display:flex;flex-direction:column;min-width:0;min-height:300px}
+#icc-wardrobe .icc-wardrobe-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+#icc-wardrobe .icc-wardrobe-tabs button{min-height:42px;padding:8px 5px;border:1px solid #cbb58e;border-radius:10px;background:#eee2c9;color:#634a2b;font-weight:800;font-size:12px;cursor:pointer}
+#icc-wardrobe .icc-wardrobe-tabs button.is-active{border-color:#795329;background:#795329;color:#fff4dc}
+#icc-wardrobe .icc-wardrobe-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;align-content:start;padding:2px 3px 8px}
+#icc-wardrobe .icc-wardrobe-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:7px 5px;border:2px solid #ddcfb5;border-radius:12px;background:#fffaf0;color:#46331f;font-family:inherit;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer}
+#icc-wardrobe .icc-wardrobe-item img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:7px;background:#eee5d5}
+#icc-wardrobe .icc-wardrobe-item span{width:100%;text-align:center;overflow-wrap:anywhere}
+#icc-wardrobe .icc-wardrobe-item.is-selected{border-color:#a8752d;background:#f7e7bd;box-shadow:0 0 0 2px rgba(168,117,45,.15)}
+#icc-wardrobe .icc-wardrobe-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-top:1px solid #ddcfb5;background:#efe3cb;color:#755b39;font-size:12px}
+#icc-wardrobe .icc-wardrobe-footer>div{display:flex;gap:8px}
+#icc-wardrobe .icc-wardrobe-footer button{min-height:40px;padding:8px 15px;border-radius:10px;font-weight:800;cursor:pointer}
+#icc-wardrobe .icc-wardrobe-cancel{border:1px solid #bba987;background:#fffaf0;color:#5d4930}
+#icc-wardrobe .icc-wardrobe-apply{border:1px solid #62411e;background:linear-gradient(180deg,#8b6233,#68451f);color:#fff4dc}
+body.icc-wardrobe-open{overflow:hidden}
+@media(max-width:680px){
+ .icc-wardrobe-modal{padding:7px}
+ #icc-wardrobe{max-height:96dvh;border-radius:16px}
+ #icc-wardrobe .icc-wardrobe-header{padding:12px 14px}
+ #icc-wardrobe .icc-wardrobe-content{grid-template-columns:1fr;gap:12px;padding:12px;overflow:auto}
+ #icc-wardrobe .icc-wardrobe-stage{width:min(58vw,250px)}
+ #icc-wardrobe .icc-wardrobe-picker{min-height:240px}
+ #icc-wardrobe .icc-wardrobe-items{grid-template-columns:repeat(3,minmax(0,1fr));max-height:34vh}
+ #icc-wardrobe .icc-wardrobe-footer{padding:10px;flex-wrap:wrap}
+ #icc-wardrobe .icc-wardrobe-footer>span{display:none}
+ #icc-wardrobe .icc-wardrobe-footer>div{width:100%}
+ #icc-wardrobe .icc-wardrobe-footer button{flex:1}
+}
+#icc-wardrobe .icc-wardrobe-stage[data-head-id="bunnyGardenHead"] .icc-wardrobe-head{top:-0.3%;}
+
+/* The profile-copy container is intentionally non-interactive; re-enable the wardrobe control itself. */
+#appHeader .h213-profile-copy .icc-wardrobe-open{position:relative!important;z-index:5!important;pointer-events:auto!important;cursor:pointer!important;}
