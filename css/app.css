@@ -3404,3 +3404,61 @@ body:has(#page-home.active) #appHeader .h213-home{
 @media(max-width:350px){
   #appHeader .h213-library{--h213-library-width:184px!important;--h213-library-height:66px!important;}
 }
+
+
+/* V3.2.0 — reusable primary button artwork with live white text overlay.
+   Labels remain HTML for accessibility and can change without editing the image. */
+.btn.primary{
+  position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;min-height:76px!important;padding:12px 18px 12px 30%!important;
+  border:0!important;border-radius:0!important;color:#fff!important;
+  font-family:Georgia,"Times New Roman",serif!important;font-weight:900!important;
+  text-shadow:0 2px 3px rgba(24,12,5,.95),0 0 5px rgba(24,12,5,.65)!important;
+  background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.btn.primary::after{display:none!important;content:none!important;}
+.btn.primary:hover:not(:disabled){filter:brightness(1.08)!important;transform:translateY(-2px)!important;}
+.btn.primary:active:not(:disabled){filter:brightness(.96)!important;transform:translateY(1px)!important;box-shadow:none!important;}
+.btn.primary:disabled,.btn.primary[aria-disabled="true"]{filter:grayscale(.65) brightness(.8)!important;opacity:.68!important;}
+
+.shop-item .btn.primary{
+  width:100%!important;min-height:76px!important;padding-left:30%!important;padding-right:8%!important;
+  font-size:clamp(14px,1.2vw,17px)!important;line-height:1.15!important;
+}
+
+/* The paw is already part of the artwork, so remove the old separate green icon. */
+.topic-quick-option{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;min-height:104px!important;padding:14px 18px 14px 30%!important;gap:0!important;
+  border:0!important;border-radius:0!important;color:#fff!important;
+  background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
+  box-shadow:none!important;text-align:left!important;
+}
+.topic-quick-option .topic-quick-symbol{display:none!important;}
+.topic-quick-option strong,.topic-quick-option small{
+  color:#fff!important;text-shadow:0 2px 3px rgba(24,12,5,.95),0 0 5px rgba(24,12,5,.65)!important;
+}
+.topic-quick-option strong{font-size:clamp(14px,1.15vw,18px)!important;line-height:1.2!important;}
+.topic-quick-option small{font-size:clamp(10px,.85vw,13px)!important;line-height:1.25!important;opacity:1!important;}
+.topic-quick-option.selected{
+  outline:3px solid #e8c66f!important;outline-offset:-5px!important;filter:brightness(1.1)!important;
+  background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
+}
+.topic-quick-option:hover{filter:brightness(1.08)!important;transform:translateY(-2px)!important;}
+.topic-quick-option:active{transform:translateY(1px)!important;}
+.topic-quick-option:focus-visible{outline:3px solid #ffe4a0!important;outline-offset:2px!important;}
+
+#continueFromTopicButton.btn.primary{
+  width:100%!important;min-height:78px!important;padding-left:30%!important;padding-right:8%!important;
+  font-size:clamp(15px,1.35vw,19px)!important;line-height:1.2!important;
+}
+@media(max-width:700px){
+  .btn.primary{min-height:68px!important;padding-left:30%!important;padding-right:8%!important;font-size:14px!important;}
+  .shop-item .btn.primary{min-height:68px!important;}
+  .topic-quick-option{min-height:84px!important;padding:10px 10px 10px 29%!important;}
+  .topic-quick-option strong{font-size:13px!important;}
+  .topic-quick-option small{font-size:10px!important;}
+  #continueFromTopicButton.btn.primary{min-height:70px!important;}
+}
+@media(prefers-reduced-motion:reduce){.btn.primary,.topic-quick-option{transition:none!important;}}
