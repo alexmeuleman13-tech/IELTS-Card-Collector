@@ -3714,3 +3714,19 @@ body:has(#page-home.active) #appHeader .h213-home{
     font-weight:900!important;
   }
 }
+
+
+/* V3.2.2 — keep the main header visible at the top while the page scrolls. */
+#appHeader.h213-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:10000!important;
+  align-self:start!important;
+}
+@media(max-width:820px){
+  #appHeader.h213-header{
+    position:sticky!important;
+    top:0!important;
+    z-index:10000!important;
+  }
+}
