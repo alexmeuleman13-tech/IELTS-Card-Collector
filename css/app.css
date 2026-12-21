@@ -3579,7 +3579,7 @@ body:has(#page-home.active) #appHeader .h213-home{
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
-  background:transparent url("../assets/ui/jade_counter.png?v=2") center/100% 100% no-repeat!important;
+  background:transparent url("../assets/ui/jade_counter.png?v=3") center/100% 100% no-repeat!important;
   overflow:visible!important;
 }
 #appHeader .h213-points.wallet.h213-jade:before{
