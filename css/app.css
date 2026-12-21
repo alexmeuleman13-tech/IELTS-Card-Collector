@@ -3434,7 +3434,7 @@ body:has(#page-home.active) #appHeader .h213-home{
 /* The paw is already part of the artwork, so remove the old separate green icon. */
 .topic-quick-option{
   position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  box-sizing:border-box!important;min-height:104px!important;padding:14px 7% 14px 44%!important;gap:0!important;
+  box-sizing:border-box!important;min-height:104px!important;padding:14px 4% 14px 50%!important;gap:0!important;
   border:0!important;border-radius:0!important;color:#fff!important;
   background:transparent url("../assets/ui/primary_button.png?v=320") center/100% 100% no-repeat!important;
   box-shadow:none!important;text-align:left!important;
@@ -3524,7 +3524,7 @@ body:has(#page-home.active) #appHeader .h213-home{
   .topic-quick-option{
     aspect-ratio:3.8 / 1!important;
     min-height:0!important;
-    padding:8px 6% 8px 29%!important;
+    padding:8px 5% 8px 40%!important;
   }
 }
 
