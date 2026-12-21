@@ -1,14 +1,15 @@
-/* Homepage wardrobe portrait frame. Keep the portrait close to the full welcome-banner height. */
+/* Homepage wardrobe portrait frame. Background is clipped to the frame opening. */
 .home-wardrobe-frame{
   position:absolute;
   right:10px;
-  top:4%;
-  height:92%;
+  top:0;
+  height:100%;
   width:auto;
   aspect-ratio:4/5;
   z-index:2;
   pointer-events:none;
   filter:drop-shadow(0 7px 10px rgba(45,30,12,.22));
+  overflow:visible;
 }
 .home-wardrobe-frame>img{
   position:absolute;
@@ -16,8 +17,15 @@
   max-width:none;
   pointer-events:none;
 }
+/* Fit the wardrobe scenery only inside the transparent portrait aperture. */
 .home-wardrobe-frame .home-wardrobe-bg{
-  inset:0;width:100%;height:100%;object-fit:fill;z-index:0;
+  left:11.5%;
+  top:13%;
+  width:77%;
+  height:72%;
+  object-fit:cover;
+  z-index:0;
+  clip-path:polygon(8% 0,92% 0,100% 7%,100% 93%,92% 100%,8% 100%,0 93%,0 7%);
 }
 .home-wardrobe-frame .home-wardrobe-body{
   width:83%;height:83%;left:8.5%;top:8%;object-fit:fill;z-index:1;
@@ -29,17 +37,17 @@
   inset:0;width:100%;height:100%;object-fit:fill;z-index:3;
 }
 @media(max-width:900px){
-  .home-wardrobe-frame{right:8px;height:92%;top:4%;}
+  .home-wardrobe-frame{right:8px;height:100%;top:0;}
 }
 @media(max-width:650px){
   .home-welcome{padding-right:170px;}
-  .home-wardrobe-frame{right:7px;height:88%;top:6%;}
+  .home-wardrobe-frame{right:7px;height:100%;top:0;}
 }
 @media(max-width:390px){
   .home-welcome{padding-right:145px;}
-  .home-wardrobe-frame{height:84%;top:8%;}
+  .home-wardrobe-frame{height:94%;top:3%;}
 }
 @media(max-width:350px){
   .home-welcome{padding-right:112px;}
-  .home-wardrobe-frame{height:78%;top:11%;right:5px;}
+  .home-wardrobe-frame{height:88%;top:6%;right:5px;}
 }
