@@ -7,7 +7,7 @@
   function getItem(type,id){return (manifest?.categories?.[type]||[]).find(x=>x.id===id)||null;}
   function asset(id){return manifest?.assets?.[id]||null;}
   function url(id){const a=asset(id);return a?ROOT+a.file:'';}
-  function current(){const v=window.state?.equippedWardrobe||{};return {head:getItem('head',v.head)?.id||fallback.head,body:getItem('body',v.body)?.id||fallback.body,background:getItem('background',v.background)?.id||fallback.background};}
+  function current(){const v=(typeof state!=='undefined'&&state.equippedWardrobe)||{};return {head:getItem('head',v.head)?.id||fallback.head,body:getItem('body',v.body)?.id||fallback.body,background:getItem('background',v.background)?.id||fallback.background};}
   function ensureModal(){
     if(modal)return;
     modal=document.createElement('div');modal.id='iccWardrobeModal';modal.className='icc-wardrobe-modal';modal.setAttribute('aria-hidden','true');
@@ -49,8 +49,8 @@
     if(returnFocus?.focus)returnFocus.focus();
   }
   function apply(){
-    if(!window.state)return;
-    window.state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background};
+    if(typeof state==='undefined')return;
+    state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background};
     if(typeof window.save==='function')window.save();
     closeWardrobe();window.showToast?.('Wardrobe saved');
   }
