@@ -3479,3 +3479,12 @@ body:has(#page-home.active) #appHeader .h213-home{
   display:none!important;
   content:none!important;
 }
+
+/* Force the approved coin artwork in the shop, including the original inline SVG placeholders. */
+#page-shop .coin-icon{
+  background-image:url("../assets/currency/coin_icon.png?v=3");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:contain;
+}
+#page-shop .coin-icon svg{display:none!important;}
