@@ -3959,3 +3959,24 @@ body:has(#page-home.active) #appHeader .h213-home{
 @media(max-width:380px){
   #topicPickerPanel #continueFromTopicButton.topic-continue-button{right:8px!important;width:200px!important;}
 }
+
+
+/* V3.2.12 — create at least 20px more breathing room between fixed Back and Next. */
+.persistent-back-button{
+  width:clamp(214px,calc(22vw - 10px),254px)!important;
+}
+#topicPickerPanel #continueFromTopicButton.topic-continue-button{
+  width:clamp(214px,calc(22vw - 10px),254px)!important;
+}
+@media(max-width:820px){
+  .persistent-back-button{
+    width:clamp(190px,calc(52vw - 10px),214px)!important;
+  }
+  #topicPickerPanel #continueFromTopicButton.topic-continue-button{
+    width:clamp(190px,calc(52vw - 10px),214px)!important;
+  }
+}
+@media(max-width:380px){
+  .persistent-back-button{width:190px!important;}
+  #topicPickerPanel #continueFromTopicButton.topic-continue-button{width:190px!important;}
+}
