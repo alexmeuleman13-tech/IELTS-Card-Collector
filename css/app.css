@@ -3745,7 +3745,7 @@ body:has(#page-home.active) #appHeader .h213-home{
 }
 .profile-picker-tab{
   flex:1;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:9px;
-  background:transparent;color:#795a34;font:900 13px/1.2 inherit;cursor:pointer;
+  background:transparent;color:#795a34;font-family:inherit;font-size:13px;font-weight:900;line-height:1.2;cursor:pointer;
 }
 .profile-picker-tab.is-active{
   border-color:#b88a4b;background:linear-gradient(180deg,#fff7e5,#ecd8b4);
