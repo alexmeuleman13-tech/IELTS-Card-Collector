@@ -855,7 +855,7 @@ body:before{
 /* V2.20 — separate avatar, frame artwork and editable profile text. */
 #appHeader .h213-profile-brand{
   position:relative!important;display:block!important;isolation:isolate!important;
-  width:100%!important;max-width:360px!important;aspect-ratio:1875 / 839!important;
+  width:100%!important;max-width:360px!important;aspect-ratio:1632 / 720!important;
   height:auto!important;min-height:0!important;overflow:visible!important;
   margin:0!important;padding:0!important;justify-self:start!important;
 }
@@ -1194,7 +1194,7 @@ body:has(#lessonWorkspace:not(.hidden)) #appHeader{display:none!important;}
     flex:0 0 auto!important;
     width:clamp(235px,70vw,280px)!important;
     max-width:100%!important;
-    aspect-ratio:1875 / 839!important;
+    aspect-ratio:1632 / 720!important;
     height:auto!important;
     min-height:0!important;
     margin:0 auto!important;
