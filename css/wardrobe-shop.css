@@ -9,9 +9,12 @@
 .wardrobe-shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
 .wardrobe-shop-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:12px;border:1px solid #d2bd96;border-radius:14px;background:rgba(255,252,243,.96);box-shadow:0 3px 10px rgba(59,38,17,.1)}
 .wardrobe-shop-card.is-owned{border-color:#71935d;background:#f3f8eb}
-.wardrobe-shop-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-.wardrobe-shop-preview{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:5px;border-radius:9px;background:linear-gradient(145deg,#eadfc7,#faf4e6)}
-.wardrobe-shop-preview img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.18);transform-origin:center}
+/* One complete layered scene, using the same artwork and anchors as the wardrobe preview. */
+.wardrobe-shop-composite{position:relative;width:min(100%,190px);aspect-ratio:4/5;margin:0 auto 12px;overflow:hidden;border:1px solid #d2bd96;border-radius:12px;background:#eadfc7;box-shadow:inset 0 1px 5px rgba(58,38,17,.12)}
+.wardrobe-shop-composite img{position:absolute;display:block;max-width:none;object-fit:fill;pointer-events:none}
+.wardrobe-shop-composite-bg{inset:0;width:100%;height:100%;z-index:0}
+.wardrobe-shop-composite-body{width:83%;height:83%;left:8.5%;top:8%;z-index:1}
+.wardrobe-shop-composite-head{width:78.85%;height:78.85%;left:10.575%;top:9.45%;z-index:2}
 .wardrobe-shop-card h4{margin:0 0 5px;color:#513719;font-size:16px}
 .wardrobe-shop-card p{flex:1;margin:0 0 10px;color:#776044;font-size:12px;line-height:1.4}
 /* Match the existing card-shop price row: 47px currency image and 25px text. */
