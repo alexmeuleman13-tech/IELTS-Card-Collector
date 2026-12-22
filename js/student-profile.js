@@ -34,7 +34,7 @@
   let previousFocus=null;
 
   function applyName(value){
-    const clean=String(value||'').replace(/\\s+/g,' ').trim().slice(0,24);
+    const clean=String(value||'').replace(/\s+/g,' ').trim().slice(0,24);
     nameNode.textContent=clean;
     nameNode.title='Click to change your name';
     nameNode.setAttribute('aria-label','Student name: '+clean+'. Click to change.');
