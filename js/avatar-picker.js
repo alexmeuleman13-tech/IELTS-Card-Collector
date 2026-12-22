@@ -22,8 +22,8 @@
     avatarPanelWrap.id='profileAvatarPanel';
     avatarPanelWrap.setAttribute('role','tabpanel');
     avatarPanelWrap.setAttribute('aria-labelledby','profileAvatarTab');
-    avatarOptions.parentNode.insertBefore(tabs,avatarOptions);
-    avatarOptions.parentNode.insertBefore(avatarPanelWrap,avatarOptions);
+    avatarPanel.parentNode.insertBefore(tabs,avatarOptions);
+    avatarPanel.parentNode.insertBefore(avatarPanelWrap,avatarOptions);
     avatarPanelWrap.appendChild(avatarOptions);
     framePanel=document.createElement('div');
     framePanel.className='profile-picker-panel profile-frame-options';
