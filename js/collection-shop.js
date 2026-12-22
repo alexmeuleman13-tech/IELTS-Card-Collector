@@ -89,7 +89,7 @@ function renderWardrobeShop(){
  if(!api){host.innerHTML='<div class="wardrobe-shop-loading">Loading wardrobe sets…</div>';return;}
  const sets=api.getSets();
  const groups=[
-  {key:'coins',title:'Coin wardrobe sets',description:'Unlock a complete theme for 300 Coins.',icon:'assets/currency/coin_icon.png'},
+  {key:'coins',title:'Coin wardrobe sets',description:'Unlock a complete theme.',icon:'assets/currency/coin_icon.png'},
   {key:'jade',title:'Jade wardrobe sets',description:'Unlock a premium theme for 5 Jade.',icon:'assets/currency/jade_icon.png'}
  ];
  host.innerHTML=groups.map(group=>{
@@ -105,8 +105,8 @@ function renderWardrobeShop(){
       <img class="wardrobe-shop-composite-head" loading="lazy" src="${set.preview.head}" alt="">
      </div>
      <h4>${set.name}</h4><p>${set.description}</p>
-     <div class="wardrobe-shop-price"><img src="${group.icon}" alt=""> <strong>${set.price}</strong> <span>${group.key==='jade'?'Jade':'Coins'}</span></div>
-     <button type="button" class="wardrobe-shop-buy" ${owned?'disabled':''} onclick="purchaseWardrobeSet('${set.id}')">${owned?'Unlocked':(group.key==='jade'?'Unlock for 5 Jade':'Unlock for 300 Coins')}</button>
+     <div class="wardrobe-shop-price"><img src="${group.icon}" alt=""> <strong>${set.price}</strong>${group.key==='jade'?'<span>Jade</span>':''}</div>
+     <button type="button" class="wardrobe-shop-buy" ${owned?'disabled':''} onclick="purchaseWardrobeSet('${set.id}')">${owned?'Unlocked':(group.key==='jade'?'Unlock for 5 Jade':'Unlock for 300')}</button>
     </article>`;
    }).join('')}</div>
   </section>`;
