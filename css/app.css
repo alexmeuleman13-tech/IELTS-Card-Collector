@@ -3777,3 +3777,25 @@ body:has(#page-home.active) #appHeader .h213-home{
   .profile-frame-options{gap:8px;}
   .profile-frame-choice{padding:7px;border-radius:12px;}
 }
+
+
+/* Mobile profile banner typography — enlarge both lines and lift them clear of the lower bamboo divider. */
+@media(max-width:680px){
+  #appHeader .h213-profile-copy{
+    top:45%!important;
+    gap:5px!important;
+  }
+  #appHeader .h213-profile-name{
+    font-size:clamp(17px,5.1vw,22px)!important;
+    line-height:1.08!important;
+  }
+  #appHeader .h213-profile-subtitle{
+    font-size:clamp(8px,2.25vw,10px)!important;
+    letter-spacing:.7px!important;
+    line-height:1.08!important;
+  }
+}
+@media(max-width:360px){
+  #appHeader .h213-profile-name{font-size:17px!important;}
+  #appHeader .h213-profile-subtitle{font-size:8px!important;}
+}
