@@ -1,5 +1,6 @@
 /* Student profile: keep the learner name separate from game progress. */
 (function(){
+  if(!document.querySelector('link[href^="css/student-profile.css"]')){const style=document.createElement('link');style.rel='stylesheet';style.href='css/student-profile.css?v=1';document.head.appendChild(style);}
   const STORAGE_KEY='ieltsCardCollectorStudentNameV1';
   const nameNode=document.getElementById('playerDisplayName');
   if(!nameNode)return;
