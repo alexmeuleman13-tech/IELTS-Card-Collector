@@ -17,7 +17,7 @@
 #studentNameModal p{margin:0 0 18px;color:#745a3d;font-size:13px;line-height:1.55}
 #studentNameModal input{
   display:block;width:100%;min-height:48px;padding:12px 14px;border:2px solid #d8bd8b;
-  border-radius:12px;background:#fff;color:#3e3024;font:700 16px inherit;text-align:center;
+  border-radius:12px;background:#fff;color:#3e3024;font:700 16px Arial,sans-serif;text-align:center;
   outline:none;box-sizing:border-box;
 }
 #studentNameModal input:focus{border-color:#9a6b2e;box-shadow:0 0 0 3px #d8bd8b66}
