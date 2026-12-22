@@ -31,7 +31,7 @@
 .lesson-category-body>small{display:block;font-size:10px;color:var(--muted)}
 .lesson-mini-track{height:6px;border-radius:99px;background:#f0ecf3;overflow:hidden;margin:9px 0 11px}
 .lesson-mini-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b9a7d4,#8ebca0)}
-.lesson-resume{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f5eff9;border:1px solid #e7ddef;border-radius:16px;padding:14px 16px;margin-top:12px}
+.lesson-resume{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(245,239,249,.68);border:1px solid rgba(231,221,239,.68);border-radius:16px;padding:14px 16px;margin-top:12px}
 .lesson-resume p{margin:4px 0 0;font-size:11px;color:var(--muted)}
 .lesson-stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 13px}
 .lesson-word-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px;box-shadow:var(--shadow)}
