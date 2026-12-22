@@ -167,7 +167,7 @@
       [library,coins,jade].filter(Boolean).forEach(node=>{if(node.parentElement!==homeCounterTray||node!==homeCounterTray.lastElementChild)homeCounterTray.appendChild(node);});
     }else{
       if(homeCounterTray.parentElement)homeCounterTray.remove();
-      let before=settings||null;
+      let before=controls.querySelector(".h213-settings")||null;
       [jade,coins,library].filter(Boolean).forEach(node=>{
         if(node.parentElement!==controls||node.nextElementSibling!==before)controls.insertBefore(node,before);
         before=node;
