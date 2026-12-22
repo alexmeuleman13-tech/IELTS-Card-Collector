@@ -99,7 +99,11 @@ function renderWardrobeShop(){
    <div class="wardrobe-shop-grid">${items.map(set=>{
     const owned=api.isOwned(set.id);
     return `<article class="wardrobe-shop-card ${owned?'is-owned':''}">
-     <div class="wardrobe-shop-previews">${set.previews.map(src=>`<div class="wardrobe-shop-preview"><img loading="lazy" src="${src}" alt=""></div>`).join('')}</div>
+     <div class="wardrobe-shop-composite" role="img" aria-label="${set.name} character and background preview">
+      <img class="wardrobe-shop-composite-bg" loading="lazy" src="${set.preview.background}" alt="">
+      <img class="wardrobe-shop-composite-body" loading="lazy" src="${set.preview.body}" alt="">
+      <img class="wardrobe-shop-composite-head" loading="lazy" src="${set.preview.head}" alt="">
+     </div>
      <h4>${set.name}</h4><p>${set.description}</p>
      <div class="wardrobe-shop-price"><img src="${group.icon}" alt=""> <strong>${set.price}</strong> <span>${group.key==='jade'?'Jade':'Coins'}</span></div>
      <button type="button" class="wardrobe-shop-buy" ${owned?'disabled':''} onclick="purchaseWardrobeSet('${set.id}')">${owned?'Unlocked':(group.key==='jade'?'Unlock for 5 Jade':'Unlock for 300 Coins')}</button>
