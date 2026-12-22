@@ -3736,3 +3736,44 @@ body:has(#page-home.active) #appHeader .h213-home{
   object-fit:contain!important;
   flex:0 0 47px!important;
 }
+
+
+/* Profile customisation tabs: avatar and decorative banner frame. */
+.profile-picker-tabs{
+  display:flex;gap:8px;margin:0 0 14px;padding:5px;
+  border:1px solid #d7c29d;border-radius:13px;background:rgba(117,79,38,.09);
+}
+.profile-picker-tab{
+  flex:1;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#795a34;font:900 13px/1.2 inherit;cursor:pointer;
+}
+.profile-picker-tab.is-active{
+  border-color:#b88a4b;background:linear-gradient(180deg,#fff7e5,#ecd8b4);
+  color:#543419;box-shadow:0 2px 5px rgba(74,48,19,.13);
+}
+.profile-picker-panel[hidden]{display:none!important;}
+.profile-frame-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.profile-frame-choice{
+  position:relative;display:flex;min-width:0;flex-direction:column;align-items:center;gap:8px;
+  padding:10px;border:2px solid #d4bd94;border-radius:15px;background:rgba(255,255,255,.62);
+  color:#51351d;cursor:pointer;text-align:center;
+  transition:border-color .15s ease,background .15s ease,transform .15s ease;
+}
+.profile-frame-choice:hover{transform:translateY(-2px);border-color:#ba8a45;background:#fffdf6;}
+.profile-frame-choice[aria-pressed="true"]{
+  border-color:#5f873f;background:#f1f6e7;box-shadow:0 0 0 2px rgba(95,135,63,.16);
+}
+.profile-frame-preview{
+  display:grid;place-items:center;width:100%;aspect-ratio:1632/720;overflow:hidden;
+  border:1px solid rgba(140,99,46,.35);border-radius:8px;background:rgba(88,59,30,.08);
+}
+.profile-frame-preview img{display:block;width:100%;height:100%;object-fit:contain;}
+.profile-frame-name{font-size:clamp(12px,2.8vw,14px);font-weight:900;line-height:1.2;}
+.profile-frame-choice .avatar-choice-selected{top:7px;right:7px;}
+@media(max-width:420px){
+  .profile-picker-tabs{margin-bottom:10px;}
+  .profile-frame-options{gap:8px;}
+  .profile-frame-choice{padding:7px;border-radius:12px;}
+}
