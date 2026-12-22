@@ -141,7 +141,10 @@
     background-repeat: no-repeat !important;
   }
   #page-home .mobile-home-counters .h213-library {
-    background-image: url("../assets/ui/my-library-button.png?v=4") !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: transparent url("../assets/ui/my-library-button.png?v=5") center / 100% 100% no-repeat !important;
+    background-color: transparent !important;
   }
   #page-home .mobile-home-counters .h213-points.wallet:not(.h213-jade) {
     background-image: url("../assets/ui/pts-wallet-frame.png?v=4") !important;
