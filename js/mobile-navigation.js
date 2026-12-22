@@ -3,6 +3,18 @@
   // Load the wardrobe preview and redesigned home skin only on phone-sized screens.
   const mobileHomeMode=window.matchMedia&&window.matchMedia('(max-width:680px)').matches;
   if(mobileHomeMode){
+    // Remove the original header Settings control from the mobile DOM entirely.
+    // The desktop header is unaffected because this script branch only runs
+    // when the viewport is 680px wide or narrower.
+    const removeMobileSettings=()=>{
+      document.querySelectorAll('#appHeader .h213-controls .h213-settings').forEach(button=>button.remove());
+    };
+    removeMobileSettings();
+    const header=document.getElementById('appHeader');
+    if(header&&window.MutationObserver){
+      const settingsObserver=new MutationObserver(removeMobileSettings);
+      settingsObserver.observe(header,{childList:true,subtree:true});
+    }
     if(!document.querySelector('link[data-mobile-home-redesign]')){
       const style=document.createElement('link');
       style.rel='stylesheet';
