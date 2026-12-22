@@ -5,6 +5,53 @@
   const modal=document.getElementById('avatarPickerModal');
   const player=document.getElementById('playerAvatar');
   const defaultSrc=player ? player.getAttribute('src') : '';
+  const frameOptions={
+    teacher:{name:'Classic Bamboo',src:'assets/title%20cards/teacher_alex_profile_frame_blank.png?v=1'},
+    dragon:{name:'Dragon Fantasy',src:'assets/title%20cards/dragon_fantasy_profile_frame.png?v=1'}
+  };
+  let framePanel=null;
+  const avatarPanel=modal ? modal.querySelector('.avatar-picker-options') : null;
+  if(modal&&avatarPanel){
+    const tabs=document.createElement('div');
+    tabs.className='profile-picker-tabs';
+    tabs.setAttribute('role','tablist');
+    tabs.setAttribute('aria-label','Profile customisation');
+    tabs.innerHTML='<button class="profile-picker-tab is-active" id="profileAvatarTab" type="button" role="tab" aria-selected="true" aria-controls="profileAvatarPanel">Avatar</button><button class="profile-picker-tab" id="profileFrameTab" type="button" role="tab" aria-selected="false" aria-controls="profileFramePanel">Frame</button>';
+    const avatarPanelWrap=document.createElement('div');
+    avatarPanelWrap.className='profile-picker-panel';
+    avatarPanelWrap.id='profileAvatarPanel';
+    avatarPanelWrap.setAttribute('role','tabpanel');
+    avatarPanelWrap.setAttribute('aria-labelledby','profileAvatarTab');
+    avatarOptions.parentNode.insertBefore(tabs,avatarOptions);
+    avatarOptions.parentNode.insertBefore(avatarPanelWrap,avatarOptions);
+    avatarPanelWrap.appendChild(avatarOptions);
+    framePanel=document.createElement('div');
+    framePanel.className='profile-picker-panel profile-frame-options';
+    framePanel.id='profileFramePanel';
+    framePanel.setAttribute('role','tabpanel');
+    framePanel.setAttribute('aria-labelledby','profileFrameTab');
+    framePanel.hidden=true;
+    framePanel.innerHTML=Object.entries(frameOptions).map(([id,frame])=>'<button class="profile-frame-choice" type="button" data-profile-frame="'+id+'" aria-pressed="false"><span class="profile-frame-preview"><img src="'+frame.src+'" alt=""></span><span class="profile-frame-name">'+frame.name+'</span><span class="avatar-choice-selected" aria-hidden="true">✓</span></button>').join('');
+    avatarPanelWrap.parentNode.insertBefore(framePanel,avatarPanelWrap.nextSibling);
+    const avatarTab=tabs.querySelector('#profileAvatarTab');
+    const frameTab=tabs.querySelector('#profileFrameTab');
+    function showTab(which){
+      const showFrames=which==='frame';
+      avatarPanelWrap.hidden=showFrames;
+      framePanel.hidden=!showFrames;
+      avatarTab.classList.toggle('is-active',!showFrames);
+      frameTab.classList.toggle('is-active',showFrames);
+      avatarTab.setAttribute('aria-selected',String(!showFrames));
+      frameTab.setAttribute('aria-selected',String(showFrames));
+      (showFrames?framePanel:avatarPanelWrap).querySelector('button')?.focus();
+    }
+    avatarTab.addEventListener('click',()=>showTab('avatar'));
+    frameTab.addEventListener('click',()=>showTab('frame'));
+    framePanel.addEventListener('click',event=>{
+      const button=event.target.closest('[data-profile-frame]');
+      if(button)window.selectProfileFrame(button.dataset.profileFrame);
+    });
+  }
   const options={
     teacher:{name:'Teacher Alex',src:defaultSrc,choiceImage:document.getElementById('avatarChoiceTeacher')},
     cowboy:{name:'Cowboy Panda',src:document.getElementById('avatarChoiceCowboy').getAttribute('src'),choiceImage:document.getElementById('avatarChoiceCowboy')},
@@ -26,11 +73,25 @@
     });
     return key;
   }
+  function applyFrame(id){
+    const key=frameOptions[id]?id:'teacher';
+    const frame=frameOptions[key];
+    if(profileFrame){profileFrame.src=frame.src;profileFrame.dataset.frameId=key;}
+    if(framePanel)framePanel.querySelectorAll('[data-profile-frame]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.profileFrame===key)));
+    return key;
+  }
   window.applySelectedAvatar=apply;
+  window.selectProfileFrame=function(id){
+    if(!frameOptions[id])return;
+    state.profileFrameId=applyFrame(id);
+    save();
+    showToast(frameOptions[id].name+' frame selected');
+  };
   window.openAvatarPicker=function(){
     if(!modal)return;
     lastFocus=document.activeElement;
     apply(state.avatarId||'teacher');
+    applyFrame(state.profileFrameId||'teacher');
     modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('avatar-picker-open');
     const selected=modal.querySelector('.avatar-choice[aria-pressed="true"]')||modal.querySelector('.avatar-choice');
     if(selected)selected.focus();
@@ -63,6 +124,7 @@
     });
   }
   apply(state.avatarId||'teacher');
+  applyFrame(state.profileFrameId||'teacher');
 })();
 
 /* Load the wardrobe module after core state and the legacy profile avatar picker. */
