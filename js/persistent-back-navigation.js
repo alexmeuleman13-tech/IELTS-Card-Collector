@@ -2,6 +2,18 @@
 (function(){
   const button = document.getElementById('persistentBackButton');
   if (!button) return;
+  // One shared floating Next control for question rounds and lesson progression.
+  let nextButton = document.getElementById('persistentNextButton');
+  if (!nextButton) {
+    nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.id = 'persistentNextButton';
+    nextButton.className = 'persistent-next-button';
+    nextButton.setAttribute('aria-label','Next');
+    nextButton.title = 'Continue';
+    nextButton.innerHTML = '<img src="assets/ui/next_button.png" alt="" aria-hidden="true" draggable="false">';
+    document.body.appendChild(nextButton);
+  }
   const history = [];
   let suppressHistory = false;
   const hidden = el => !el || el.classList.contains('hidden');
@@ -24,6 +36,30 @@
   function modalOpen(){
     return !!document.querySelector('.detail-modal.show, .avatar-picker-overlay.show, #avatarPickerModal.show');
   }
+  function nextAction(){
+    const route=currentRoute();
+    if(route==='round' && typeof round!=='undefined' && round){
+      if(round.game==='matching'||round.game==='wordsearch')return null; // These modes advance automatically.
+      if(round.answer===null||round.answer===undefined)return null;
+      return {label:round.index>=round.questions.length-1?'Finish round':'Next question',run:()=>window.nextQuestion()};
+    }
+    if(route==='lessons:workspace' && typeof lessonSession!=='undefined' && lessonSession){
+      const pending=lessonSession.pending;
+      if(pending&&(pending.ok||pending.revealed))return {label:lessonSession.step===0?'Next exercise':lessonSession.step===1?'Complete word':'Next word',run:()=>window.advanceLessonStep()};
+      if(lessonSession.step===2)return {label:'Next word',run:()=>window.nextLessonWord()};
+    }
+    return null;
+  }
+  function syncNext(){
+    const route=currentRoute(),action=nextAction(),visible=!!action&&!modalOpen();
+    nextButton.classList.toggle('is-visible',visible);
+    nextButton.classList.toggle('is-disabled',!visible);
+    nextButton.setAttribute('aria-hidden',visible?'false':'true');
+    nextButton.setAttribute('aria-label',action?.label||'Next');
+    nextButton.title=action?.label||'Next';
+    nextButton.disabled=!visible;
+    nextButton.tabIndex=visible?0:-1;
+  }
   function sync(){
     const route = currentRoute();
     const visible = route !== 'home' && !modalOpen();
@@ -31,6 +67,7 @@
     document.body.classList.toggle('has-persistent-back', visible);
     button.setAttribute('aria-hidden', visible ? 'false' : 'true');
     button.tabIndex = visible ? 0 : -1;
+    syncNext();
   }
   function pushTransition(before, after){
     if (!suppressHistory && before && after && before !== after) {
@@ -122,6 +159,12 @@
     restore(target);
   }
   button.addEventListener('click',back);
+  nextButton.addEventListener('click',()=>{
+    const action=nextAction();
+    if(!action||nextButton.disabled)return;
+    action.run();
+    sync();
+  });
   document.addEventListener('keydown',event=>{
     if ((event.key === 'Escape' || event.key === 'Backspace') && !modalOpen() && currentRoute() !== 'home') {
       const tag = document.activeElement && document.activeElement.tagName;
@@ -131,7 +174,7 @@
     }
   });
   const observer = new MutationObserver(sync);
-  document.querySelectorAll('.page, #gameCatalogPanel, #gameSetupPanel, #customSetupPanel, #topicPickerPanel, #lessonCatalog, #lessonWorkspace, #detailModal, #avatarPickerModal').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
+  document.querySelectorAll('.page, #gameCatalogPanel, #gameSetupPanel, #customSetupPanel, #topicPickerPanel, #lessonCatalog, #lessonWorkspace, #roundArea, #detailModal, #avatarPickerModal').forEach(el=>observer.observe(el,{attributes:true,childList:true,subtree:true,attributeFilter:['class','disabled']}));
   sync();
 })();
 
