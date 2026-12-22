@@ -22,7 +22,7 @@ function updateTopicPickerContinue(){
  const count=document.getElementById('gameTopicSelectionCount');
  const summary=document.getElementById('gameTopicSelectionSummary');
  const button=document.getElementById('continueFromTopicButton');
- const valid=topicSelectionMode==='all'||topicSelectionMode==='random'||names.length>0;
+ const valid=(topicSelectionMode==='all'||topicSelectionMode==='random'||names.length>0);
  if(count)count.textContent=topicSelectionMode==='all'?'All 11 selected':topicSelectionMode==='random'?'Random category':`${names.length} / 11 selected`;
  if(summary){
   if(topicSelectionMode==='all')summary.textContent='Words can come from all 11 categories.';
@@ -30,7 +30,7 @@ function updateTopicPickerContinue(){
   else if(names.length===0)summary.textContent='Select at least one topic to continue.';
   else summary.textContent=`Word pool: ${names.join(' · ')}`;
  }
- if(button)button.disabled=!valid;
+ if(button){button.disabled=!valid;button.textContent='Next →';button.setAttribute('aria-label',valid?'Next: continue to game settings':'Select at least one topic to continue');}
 }
 function renderGameSetup(){
  const catalog=document.getElementById('gameCatalogPanel'),setup=document.getElementById('gameSetupPanel'),custom=document.getElementById('customSetupPanel'),picker=document.getElementById('topicPickerPanel');
@@ -104,8 +104,8 @@ function continueFromTopicPicker(){
 function selectGame(id){
  if(!games.some(g=>g.id===id)){showToast('That game mode is no longer available. Please choose another game.');return;}
  selectedGame=id;
- // Start with all topics selected; students can narrow the word pool before choosing difficulty.
- if(!['all','random','custom'].includes(topicSelectionMode)){topicSelectionMode='all';selectedGameTopics=categories.map(c=>c.name);}
+ // Require an explicit word-pool choice before allowing the student to continue.
+ topicSelectionMode='custom';selectedGameTopics=[];
  topicPickerReturn='catalog';
  const back=document.getElementById('topicPickerBackButton');if(back)back.setAttribute('aria-label','Back to games');
  const catalog=document.getElementById('gameCatalogPanel'),setup=document.getElementById('gameSetupPanel'),custom=document.getElementById('customSetupPanel'),picker=document.getElementById('topicPickerPanel');
