@@ -3904,3 +3904,75 @@ body:has(#page-home.active) #appHeader .h213-home{
     outline-offset:2px!important;
   }
 }
+
+
+/* Keep topic-picker Back and Next together on one navigation row. */
+@media(max-width:700px){
+  #topicPickerPanel .topic-picker-heading{
+    display:block!important;
+  }
+  #topicPickerPanel .topic-picker-nav{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    width:100%!important;
+    margin:4px 0 12px!important;
+  }
+  #topicPickerPanel .topic-picker-nav .art-back-button{
+    flex:0 1 46%!important;
+    width:46%!important;
+    min-width:0!important;
+    min-height:48px!important;
+  }
+  #topicPickerPanel .topic-picker-nav .art-back-button img{
+    width:100%!important;
+    max-height:58px!important;
+  }
+  #topicPickerPanel #continueFromTopicButton.topic-continue-button{
+    position:relative!important;
+    inset:auto!important;
+    flex:0 1 46%!important;
+    width:46%!important;
+    min-width:0!important;
+    min-height:48px!important;
+    height:58px!important;
+    margin:0!important;
+    padding:0 12px 2px 28px!important;
+  }
+  #topicPickerPanel{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;}
+}
+
+
+/* Mobile topic choice: show selection on the artwork, not as a large rectangular frame. */
+@media(max-width:700px){
+  #topicPickerPanel .topic-quick-option.selected{
+    outline:none!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    filter:none!important;
+  }
+  #topicPickerPanel .topic-quick-option.selected .topic-quick-mobile-art{
+    filter:drop-shadow(0 0 3px rgba(255,220,132,.95))
+           drop-shadow(0 0 7px rgba(245,190,75,.65))!important;
+  }
+  #topicPickerPanel .topic-quick-option.selected::after{
+    content:'✓'!important;
+    position:absolute!important;
+    top:5%!important;
+    right:5%!important;
+    display:grid!important;
+    place-items:center!important;
+    width:25px!important;
+    height:25px!important;
+    border:2px solid #ffe8a6!important;
+    border-radius:50%!important;
+    background:#496b3d!important;
+    color:#fff4d5!important;
+    font:bold 16px/1 system-ui!important;
+    box-shadow:0 2px 6px rgba(0,0,0,.55)!important;
+    pointer-events:none!important;
+  }
+}
