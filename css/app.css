@@ -3726,3 +3726,13 @@ body:has(#page-home.active) #appHeader .h213-home{
   z-index:auto!important;
   align-self:auto!important;
 }
+
+
+/* Match Jade currency artwork to the established 47px Coin icon size. */
+#page-shop .wardrobe-shop-heading-icon,
+#page-shop .wardrobe-shop-price img{
+  width:47px!important;
+  height:47px!important;
+  object-fit:contain!important;
+  flex:0 0 47px!important;
+}
