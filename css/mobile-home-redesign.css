@@ -300,4 +300,24 @@
     left: 34% !important;
     right: 8% !important;
   }
+
+  /* Reduce the mobile dashboard artwork by 10% while keeping it centred
+     in each column and preserving the existing leftward wardrobe offset. */
+  #page-home .home-welcome-stage .home-wardrobe-frame {
+    width: 90% !important;
+    max-width: 90% !important;
+    max-height: 234px !important;
+    justify-self: center !important;
+  }
+  #page-home .mobile-home-counters {
+    align-items: center !important;
+  }
+  #page-home .mobile-home-counters > button.h213-control {
+    width: 90% !important;
+    min-width: 90% !important;
+    max-width: 90% !important;
+    height: clamp(61px, 15.3vw, 77px) !important;
+    min-height: clamp(61px, 15.3vw, 77px) !important;
+    max-height: clamp(61px, 15.3vw, 77px) !important;
+  }
 }
