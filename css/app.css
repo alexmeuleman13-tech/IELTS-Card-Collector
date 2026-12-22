@@ -3906,49 +3906,6 @@ body:has(#page-home.active) #appHeader .h213-home{
 }
 
 
-/* Keep topic-picker Back and Next together on one navigation row. */
-@media(max-width:700px){
-  #topicPickerPanel .topic-picker-heading{
-    display:block!important;
-  }
-  #topicPickerPanel .topic-picker-nav{
-    display:flex!important;
-    align-items:center!important;
-    justify-content:space-between!important;
-    gap:10px!important;
-    width:100%!important;
-    margin:4px 0 12px!important;
-  }
-  #topicPickerPanel .topic-picker-nav .art-back-button{
-    flex:0 1 46%!important;
-    width:46%!important;
-    min-width:0!important;
-    min-height:48px!important;
-  }
-  #topicPickerPanel .topic-picker-nav .art-back-button img{
-    width:100%!important;
-    max-height:58px!important;
-  }
-  #topicPickerPanel #continueFromTopicButton.topic-continue-button{
-    position:relative!important;
-    inset:auto!important;
-    flex:0 1 46%!important;
-    width:46%!important;
-    min-width:0!important;
-    min-height:0!important;
-    height:auto!important;
-    aspect-ratio:2.4 / 1!important;
-    margin:0!important;
-    padding:0!important;
-    background-size:100% 100%!important;
-    color:transparent!important;
-    font-size:0!important;
-    text-shadow:none!important;
-  }
-  #topicPickerPanel{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;}
-}
-
-
 /* Mobile topic choice: show selection on the artwork, not as a large rectangular frame. */
 @media(max-width:700px){
   #topicPickerPanel .topic-quick-option.selected{
@@ -3983,77 +3940,14 @@ body:has(#page-home.active) #appHeader .h213-home{
 }
 
 
-/* V3.2.9 — pin topic-picker Back and Next to opposite bottom corners on every viewport. */
-#topicPickerPanel #topicPickerBackButton.art-back-button,
+/* V3.2.11 — Next is topic-picker-specific; Back uses the app-wide persistent control. */
 #topicPickerPanel #continueFromTopicButton.topic-continue-button{
-  position:fixed!important;
-  z-index:1300!important;
-  bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
-  top:auto!important;
-  transform:none!important;
-  margin:0!important;
-}
-#topicPickerPanel #topicPickerBackButton.art-back-button{
-  left:max(14px,calc((100vw - 420px)/2 + 14px))!important;
-  right:auto!important;
-  display:flex!important;
-  width:clamp(142px,42vw,188px)!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-}
-#topicPickerPanel #topicPickerBackButton.art-back-button img{
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  max-height:none!important;
-  object-fit:contain!important;
-}
-#topicPickerPanel #continueFromTopicButton.topic-continue-button{
-  left:auto!important;
-  right:max(14px,calc((100vw - 420px)/2 + 14px))!important;
-  width:clamp(142px,42vw,188px)!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  aspect-ratio:2.4 / 1!important;
-  padding:0!important;
-  background-size:100% 100%!important;
-  color:transparent!important;
-  font-size:0!important;
-  text-shadow:none!important;
-}
-#topicPickerPanel{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;}
-
-
-/* V3.2.10 — topic-picker Next mirrors the app's existing persistent Back control. */
-#topicPickerPanel #topicPickerBackButton{
-  display:none!important;
-  position:absolute!important;
-}
-#topicPickerPanel #continueFromTopicButton.topic-continue-button{
-  position:fixed!important;
-  z-index:1800!important;
-  top:auto!important;
-  left:auto!important;
-  right:16px!important;
-  bottom:18px!important;
-  transform:none!important;
-  display:block!important;
-  width:clamp(224px,22vw,264px)!important;
-  aspect-ratio:2025 / 776!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background-size:100% 100%!important;
-  color:transparent!important;
-  font-size:0!important;
-  text-shadow:none!important;
-  box-shadow:none!important;
+  position:fixed!important;z-index:1800!important;top:auto!important;left:auto!important;
+  right:16px!important;bottom:18px!important;transform:none!important;display:block!important;
+  width:clamp(224px,22vw,264px)!important;aspect-ratio:2025 / 776!important;
+  min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;
+  padding:0!important;border:0!important;border-radius:0!important;background-size:100% 100%!important;
+  color:transparent!important;font-size:0!important;text-shadow:none!important;box-shadow:none!important;
 }
 @media(max-width:820px){
   #topicPickerPanel #continueFromTopicButton.topic-continue-button{
@@ -4063,8 +3957,5 @@ body:has(#page-home.active) #appHeader .h213-home{
   }
 }
 @media(max-width:380px){
-  #topicPickerPanel #continueFromTopicButton.topic-continue-button{
-    right:8px!important;
-    width:200px!important;
-  }
+  #topicPickerPanel #continueFromTopicButton.topic-continue-button{right:8px!important;width:200px!important;}
 }
