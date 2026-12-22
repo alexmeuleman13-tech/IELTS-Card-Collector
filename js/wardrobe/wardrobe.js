@@ -165,7 +165,7 @@
     const mobile=window.matchMedia&&window.matchMedia('(max-width:680px)').matches;
     if(mobile){
       if(homeCounterTray.parentElement!==wrapper)wrapper.appendChild(homeCounterTray);
-      [library,coins,jade,settings].filter(Boolean).forEach(node=>{if(node.parentElement!==homeCounterTray||node!==homeCounterTray.lastElementChild)homeCounterTray.appendChild(node);});
+      [settings,library,coins,jade].filter(Boolean).forEach(node=>{if(node.parentElement!==homeCounterTray||node!==homeCounterTray.lastElementChild)homeCounterTray.appendChild(node);});
     }else{
       if(settings&&settings.parentElement!==controls)controls.appendChild(settings);
       if(homeCounterTray.parentElement)homeCounterTray.remove();
