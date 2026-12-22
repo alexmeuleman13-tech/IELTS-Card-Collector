@@ -69,3 +69,11 @@
   script.src='js/wardrobe/wardrobe.js';
   document.body.appendChild(script);
 })();
+
+
+/* Load the remembered student name after the profile banner exists. */
+(function(){
+  const script=document.createElement('script');
+  script.src='js/student-profile.js?v=1';
+  document.body.appendChild(script);
+})();
