@@ -71,7 +71,45 @@ function renderShop(){
   const intro=shop.querySelector('.section-head p');if(intro)intro.textContent='Use rewards from vocabulary games to expand your collection.';
   shop.querySelectorAll('.shop-price').forEach(price=>{const amount=(price.textContent.match(/[0-9,]+/)||[''])[0];price.innerHTML=`<img src="assets/currency/coin_icon.png?v=5" alt="" style="width:47px;height:47px;object-fit:contain"> ${amount}`;price.style.display='flex';price.style.alignItems='center';price.style.gap='7px';});
  }
+  renderWardrobeShop();
 }
+function ensureWardrobeShopHost(){
+ const shop=document.getElementById('page-shop');if(!shop)return null;
+ let host=document.getElementById('wardrobeShopSections');
+ if(!host){
+  host=document.createElement('div');host.id='wardrobeShopSections';
+  const grid=shop.querySelector('.shop-grid');
+  if(grid)grid.insertAdjacentElement('afterend',host);else shop.appendChild(host);
+ }
+ return host;
+}
+function renderWardrobeShop(){
+ const host=ensureWardrobeShopHost();if(!host)return;
+ const api=window.IccWardrobeShop;
+ if(!api){host.innerHTML='<div class="wardrobe-shop-loading">Loading wardrobe sets…</div>';return;}
+ const sets=api.getSets();
+ const groups=[
+  {key:'coins',title:'Coin wardrobe sets',description:'Unlock a complete theme for 300 Coins.',icon:'assets/currency/coin_icon.png'},
+  {key:'jade',title:'Jade wardrobe sets',description:'Unlock a premium theme for 5 Jade.',icon:'assets/currency/jade_icon.png'}
+ ];
+ host.innerHTML=groups.map(group=>{
+  const items=sets.filter(set=>set.currency===group.key);
+  return `<section class="wardrobe-shop-section wardrobe-shop-${group.key}">
+   <div class="wardrobe-shop-heading"><div><span class="wardrobe-shop-kicker">PANDA WARDROBE</span><h3>${group.title}</h3><p>${group.description}</p></div><img src="${group.icon}" alt="" class="wardrobe-shop-heading-icon"></div>
+   <div class="wardrobe-shop-grid">${items.map(set=>{
+    const owned=api.isOwned(set.id);
+    return `<article class="wardrobe-shop-card ${owned?'is-owned':''}">
+     <div class="wardrobe-shop-previews">${set.previews.map(src=>`<div class="wardrobe-shop-preview"><img loading="lazy" src="${src}" alt=""></div>`).join('')}</div>
+     <h4>${set.name}</h4><p>${set.description}</p>
+     <div class="wardrobe-shop-price"><img src="${group.icon}" alt=""> <strong>${set.price}</strong> <span>${group.key==='jade'?'Jade':'Coins'}</span></div>
+     <button type="button" class="wardrobe-shop-buy" ${owned?'disabled':''} onclick="purchaseWardrobeSet('${set.id}')">${owned?'Unlocked':(group.key==='jade'?'Unlock for 5 Jade':'Unlock for 300 Coins')}</button>
+    </article>`;
+   }).join('')}</div>
+  </section>`;
+ }).join('');
+}
+window.renderWardrobeShop=renderWardrobeShop;
+window.addEventListener('icc-wardrobe-ready',renderWardrobeShop);
 function buyCards(n,cost){
  state.points=clampGold(state.points);
  if(state.points<cost){showToast('Your balance is too low. Play a few more rounds!');return;}
