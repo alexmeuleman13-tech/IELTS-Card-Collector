@@ -25,3 +25,12 @@
  .jade-quest-balance strong{font-size:19px}
  .jade-quest-progress{font-size:11px}
 }
+
+
+/* Keep every Jade currency icon the same 47px size as Coin icons. */
+.jade-quest-balance img,
+.jade-quest-reward img{
+  width:47px!important;
+  height:47px!important;
+  object-fit:contain!important;
+}
