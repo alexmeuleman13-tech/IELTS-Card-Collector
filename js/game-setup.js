@@ -52,14 +52,10 @@ function syncGameTopicButton(){
  button.setAttribute('aria-label',`Selected topics: ${label.textContent}. Change topics`);
 }
 function placeTopicPickerNavigation(){
- const panel=document.getElementById('topicPickerPanel');
- const back=document.getElementById('topicPickerBackButton');
  const next=document.getElementById('continueFromTopicButton');
- if(!panel||!back||!next)return;
- // Keep both navigation controls as direct children of the picker so fixed
- // positioning is not constrained by the heading or its layout.
- if(back.parentElement!==panel)panel.appendChild(back);
- if(next.parentElement!==panel)panel.appendChild(next);
+ if(!next)return;
+ // Back is handled by the app-wide persistent Back control. Keep this
+ // topic-specific Back plaque in the markup only for its existing callbacks.
  next.textContent='';
  next.setAttribute('aria-label','Next: continue to game settings');
 }
