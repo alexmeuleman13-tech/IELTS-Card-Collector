@@ -18,13 +18,13 @@
     if(!document.querySelector('link[data-mobile-home-redesign]')){
       const style=document.createElement('link');
       style.rel='stylesheet';
-      style.href='css/mobile-home-redesign.css?v=12';
+      style.href='css/mobile-home-redesign.css?v=13';
       style.dataset.mobileHomeRedesign='true';
       document.head.appendChild(style);
     }
     if(!document.querySelector('script[data-mobile-wardrobe-home]')){
       const wardrobeScript=document.createElement('script');
-      wardrobeScript.src='js/wardrobe/wardrobe.js?v=6';
+      wardrobeScript.src='js/wardrobe/wardrobe.js?v=7';
       wardrobeScript.dataset.mobileWardrobeHome='true';
       wardrobeScript.async=false;
       document.body.appendChild(wardrobeScript);
