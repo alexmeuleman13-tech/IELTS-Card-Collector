@@ -8,7 +8,8 @@
   const frameOptions={
     teacher:{name:'Classic Bamboo',src:'assets/title%20cards/teacher_alex_profile_frame_blank.png?v=1'},
     dragon:{name:'Dragon Fantasy',src:'assets/title%20cards/dragon_fantasy_profile_frame.png?v=1'},
-    ocean:{name:'Ocean Theme',src:'assets/title%20cards/ocean_profile_frame.png?v=1'}
+    ocean:{name:'Ocean Theme',src:'assets/title%20cards/ocean_profile_frame.png?v=1'},
+    scifi:{name:'Sci-Fi Theme',src:'assets/title%20cards/scifi_profile_frame.png?v=1'}
   };
   let framePanel=null;
   const avatarPanel=modal ? modal.querySelector('.avatar-picker-options') : null;
