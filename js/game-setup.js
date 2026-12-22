@@ -61,6 +61,14 @@ function renderGameTopicButtons(){
  document.querySelectorAll('.topic-quick-option').forEach(b=>{
   const active=(b.dataset.topic==='All topics'&&topicSelectionMode==='all')||(b.dataset.topic==='Random Topic'&&topicSelectionMode==='random');
   b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));
+  b.querySelector('.topic-quick-mobile-art')?.remove();
+  const mobileArt=document.createElement('img');
+  mobileArt.className='topic-quick-mobile-art';
+  mobileArt.alt='';
+  mobileArt.setAttribute('aria-hidden','true');
+  mobileArt.loading='lazy';
+  mobileArt.src=b.dataset.topic==='All topics'?'assets/mobile/ui/all_topics_mobile.png':'assets/mobile/ui/random_topic_mobile.png';
+  b.prepend(mobileArt);
  });
  updateTopicPickerContinue();
 }
