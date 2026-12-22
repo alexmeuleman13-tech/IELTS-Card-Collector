@@ -1,0 +1,33 @@
+/* IELTS Card Collector — wardrobe shop sections */
+#wardrobeShopSections{display:grid;gap:20px;margin-top:22px}
+.wardrobe-shop-section{padding:17px;border:1px solid rgba(146,111,62,.42);border-radius:18px;background:linear-gradient(145deg,rgba(255,248,226,.97),rgba(237,222,188,.94));box-shadow:0 7px 20px rgba(56,35,13,.12);color:#46321d}
+.wardrobe-shop-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.wardrobe-shop-heading h3{margin:2px 0 4px;font-size:clamp(20px,2.2vw,27px);color:#56391d}
+.wardrobe-shop-heading p{margin:0;color:#785d38;font-size:13px}
+.wardrobe-shop-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:#94713d}
+.wardrobe-shop-heading-icon{width:54px;height:54px;object-fit:contain;flex:0 0 54px}
+.wardrobe-shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+.wardrobe-shop-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:12px;border:1px solid #d2bd96;border-radius:14px;background:rgba(255,252,243,.96);box-shadow:0 3px 10px rgba(59,38,17,.1)}
+.wardrobe-shop-card.is-owned{border-color:#71935d;background:#f3f8eb}
+.wardrobe-shop-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.wardrobe-shop-preview{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:5px;border-radius:9px;background:linear-gradient(145deg,#eadfc7,#faf4e6)}
+.wardrobe-shop-preview img{display:block;width:100%;height:100%;object-fit:contain}
+.wardrobe-shop-card h4{margin:0 0 5px;color:#513719;font-size:16px}
+.wardrobe-shop-card p{flex:1;margin:0 0 10px;color:#776044;font-size:12px;line-height:1.4}
+.wardrobe-shop-price{display:flex;align-items:center;gap:7px;margin:0 0 9px;color:#513719;font-size:14px}
+.wardrobe-shop-price img{width:29px;height:29px;object-fit:contain}
+.wardrobe-shop-price strong{font-size:19px}
+.wardrobe-shop-buy{min-height:42px;padding:9px 12px;border:1px solid #68451f;border-radius:9px;background:linear-gradient(180deg,#8c6538,#68451f);color:#fff4dc;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.wardrobe-shop-buy:hover:not(:disabled){filter:brightness(1.08)}
+.wardrobe-shop-buy:disabled{border-color:#6f8b56;background:linear-gradient(180deg,#9ab27e,#6f8b56);color:#fff;cursor:default}
+.wardrobe-shop-loading{margin-top:18px;padding:16px;border-radius:12px;background:#f7f0df;color:#735a36}
+@media(max-width:480px){
+ #wardrobeShopSections{gap:14px;margin-top:16px}
+ .wardrobe-shop-section{padding:12px}
+ .wardrobe-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .wardrobe-shop-card{padding:9px}
+ .wardrobe-shop-card h4{font-size:14px}
+ .wardrobe-shop-card p{font-size:11px}
+ .wardrobe-shop-buy{font-size:12px;padding:8px 6px}
+ .wardrobe-shop-heading-icon{width:43px;height:43px;flex-basis:43px}
+}
