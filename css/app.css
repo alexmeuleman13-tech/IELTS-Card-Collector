@@ -3969,14 +3969,11 @@ body:has(#page-home.active) #appHeader .h213-home{
   width:clamp(214px,calc(22vw - 10px),254px)!important;
 }
 @media(max-width:820px){
+  /* Match widths to the viewport so the two fixed buttons cannot crowd together. */
   .persistent-back-button{
-    width:clamp(190px,calc(52vw - 10px),214px)!important;
+    width:min(180px,calc((100vw - 56px)/2))!important;
   }
   #topicPickerPanel #continueFromTopicButton.topic-continue-button{
-    width:clamp(190px,calc(52vw - 10px),214px)!important;
+    width:min(180px,calc((100vw - 56px)/2))!important;
   }
-}
-@media(max-width:380px){
-  .persistent-back-button{width:190px!important;}
-  #topicPickerPanel #continueFromTopicButton.topic-continue-button{width:190px!important;}
 }
