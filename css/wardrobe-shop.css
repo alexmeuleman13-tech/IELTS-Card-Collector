@@ -14,9 +14,10 @@
 .wardrobe-shop-preview img{display:block;width:100%;height:100%;object-fit:contain}
 .wardrobe-shop-card h4{margin:0 0 5px;color:#513719;font-size:16px}
 .wardrobe-shop-card p{flex:1;margin:0 0 10px;color:#776044;font-size:12px;line-height:1.4}
-.wardrobe-shop-price{display:flex;align-items:center;gap:7px;margin:0 0 9px;color:#513719;font-size:14px}
-.wardrobe-shop-price img{width:29px;height:29px;object-fit:contain}
-.wardrobe-shop-price strong{font-size:19px}
+/* Match the existing card-shop price row: 47px currency image and 25px text. */
+.wardrobe-shop-price{display:flex;align-items:center;gap:7px;margin:13px 0;color:#b18442;font-size:25px!important;font-weight:900!important}
+.wardrobe-shop-price img{width:47px!important;height:47px!important;flex:0 0 47px;object-fit:contain}
+.wardrobe-shop-price strong{font-size:25px!important;font-weight:900!important}
 .wardrobe-shop-buy{min-height:42px;padding:9px 12px;border:1px solid #68451f;border-radius:9px;background:linear-gradient(180deg,#8c6538,#68451f);color:#fff4dc;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .wardrobe-shop-buy:hover:not(:disabled){filter:brightness(1.08)}
 .wardrobe-shop-buy:disabled{border-color:#6f8b56;background:linear-gradient(180deg,#9ab27e,#6f8b56);color:#fff;cursor:default}
