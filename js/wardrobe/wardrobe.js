@@ -51,8 +51,8 @@
     return chosen;
   }
   function previewFor(type,id){
-    const item=getItem(type,id),thumb=item&&asset(item.thumbnail);
-    return thumb?ROOT+thumb.file:'';
+    const item=getItem(type,id),image=item&&asset(item.asset);
+    return image?ROOT+image.file:'';
   }
   function reconcileOwnership(){
     if(typeof state==='undefined')return;
@@ -208,7 +208,7 @@
 
   window.IccWardrobe={open:openWardrobe,close:closeWardrobe};
   window.IccWardrobeShop={
-    getSets:()=>SHOP_SETS.map(set=>({...set,previews:[previewFor('head',set.head),previewFor('body',set.body),previewFor('background',set.background)]})),
+    getSets:()=>SHOP_SETS.map(set=>({...set,preview:{head:previewFor('head',set.head),body:previewFor('body',set.body),background:previewFor('background',set.background)}})),
     isOwned:id=>ownedSetIds().includes(id),
     purchase:purchaseSet
   };
