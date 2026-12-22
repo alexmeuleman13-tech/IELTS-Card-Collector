@@ -12,7 +12,7 @@
     }
     if(!document.querySelector('script[data-mobile-wardrobe-home]')){
       const wardrobeScript=document.createElement('script');
-      wardrobeScript.src='js/wardrobe/wardrobe.js?v=2';
+      wardrobeScript.src='js/wardrobe/wardrobe.js?v=3';
       wardrobeScript.dataset.mobileWardrobeHome='true';
       wardrobeScript.async=false;
       document.body.appendChild(wardrobeScript);
