@@ -44,6 +44,8 @@
     display: none !important;
   }
   #appHeader .h213-settings { display: none !important; }
+  /* Hide the actual Settings control wherever older code may have moved it. */
+  #page-home .h213-settings { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 
   /* The wardrobe preview and resource counters form one compact dashboard row. */
   #page-home .home-welcome-stage {
