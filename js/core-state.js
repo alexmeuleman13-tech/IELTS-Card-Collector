@@ -170,7 +170,7 @@ function renderJadeQuestSection(){
  <div class="quest-grid jade-quest-grid">${group.items.map(item=>{
   const done=claims.has(item.id),value=Math.min(item.value,item.goal),pct=Math.min(100,Math.round(value/item.goal*100)),ready=item.value>=item.goal;
   return `<article class="quest-card jade-quest-card ${done?'complete':''}">
-   <div class="quest-card-top"><span class="quest-type">JADE CHALLENGE</span><span class="quest-reward jade-quest-reward"><img src="assets/currency/jade_icon.png" alt=""> +${item.reward} Jade</span></div>
+   <div class="quest-card-top"><span class="quest-type">JADE CHALLENGE</span><span class="quest-reward jade-quest-reward"><img src="assets/currency/jade_icon.png" alt=""> <strong>+${item.reward}</strong></span></div>
    <h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.desc)}</p>
    <div class="quest-track"><span style="width:${pct}%"></span></div>
    <div class="quest-card-bottom"><span>${done?'Completed':value+' / '+item.goal}</span><b>${done?'✓ Jade received':ready?'Ready to claim':'In progress'}</b></div>
