@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const ROOT='assets/wardrobe/';
-  let manifest=null, modal=null, draft=null, category='head', returnFocus=null, homeCounterTray=null, homeSettingsTray=null, homeLayoutObserver=null;
+  let manifest=null, modal=null, draft=null, category='head', returnFocus=null, homeCounterTray=null, homeLayoutObserver=null;
   const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground'};
   const SHOP_SETS=[
     {id:'pirateAdventure',name:'Pirate Adventure',currency:'coins',price:300,head:'pirateHead',body:'pirateBody',background:'pirateCoveBackground',description:'Captain’s coat, pirate hat and a hidden treasure cove.'},
@@ -144,11 +144,6 @@
       homeCounterTray.className='mobile-home-counters';
       homeCounterTray.setAttribute('aria-label','Your resources');
     }
-    if(!homeSettingsTray){
-      homeSettingsTray=document.createElement('div');
-      homeSettingsTray.className='mobile-home-settings';
-      homeSettingsTray.setAttribute('aria-label','Settings');
-    }
     syncHomeCounters(wrapper);
     if(!window.__iccHomeCounterLayoutBound){
       window.__iccHomeCounterLayoutBound=true;
@@ -166,16 +161,11 @@
     const library=document.getElementById('headerCardCount')?.closest('button');
     const coins=document.getElementById('walletPoints')?.closest('button');
     const jade=document.getElementById('jadeBalance')?.closest('button');
-    const settings=controls.querySelector('.h213-settings')||homeSettingsTray.querySelector('.h213-settings');
     const mobile=window.matchMedia&&window.matchMedia('(max-width:680px)').matches;
     if(mobile){
-      if(homeSettingsTray.parentElement!==wrapper)wrapper.appendChild(homeSettingsTray);
       if(homeCounterTray.parentElement!==wrapper)wrapper.appendChild(homeCounterTray);
-      if(settings&&settings.parentElement!==homeSettingsTray)homeSettingsTray.appendChild(settings);
       [library,coins,jade].filter(Boolean).forEach(node=>{if(node.parentElement!==homeCounterTray||node!==homeCounterTray.lastElementChild)homeCounterTray.appendChild(node);});
     }else{
-      if(settings&&settings.parentElement!==controls)controls.appendChild(settings);
-      if(homeSettingsTray.parentElement)homeSettingsTray.remove();
       if(homeCounterTray.parentElement)homeCounterTray.remove();
       let before=settings||null;
       [jade,coins,library].filter(Boolean).forEach(node=>{
