@@ -34,3 +34,29 @@
   height:47px!important;
   object-fit:contain!important;
 }
+
+
+/* Jade reward pills use the same clear icon + large amount treatment as Coins. */
+.jade-quest-reward{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  padding:4px 12px!important;
+  min-height:55px;
+  white-space:nowrap!important;
+}
+.jade-quest-reward img{
+  display:block!important;
+  width:47px!important;
+  height:47px!important;
+  flex:0 0 47px!important;
+  object-fit:contain!important;
+}
+.jade-quest-reward strong{
+  display:inline-block!important;
+  font-size:25px!important;
+  line-height:1!important;
+  font-weight:900!important;
+  color:#74551e!important;
+}
