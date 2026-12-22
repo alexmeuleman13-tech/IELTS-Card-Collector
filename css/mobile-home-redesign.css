@@ -6,7 +6,7 @@
     position: relative !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     width: 100% !important;
     max-width: 100% !important;
     min-height: 0 !important;
@@ -20,10 +20,10 @@
     overflow: visible !important;
   }
   #appHeader .h213-profile-brand {
-    width: min(100%, 360px) !important;
-    max-width: 100% !important;
-    flex: 1 1 auto !important;
-    margin: 0 !important;
+    width: min(80%, 288px) !important;
+    max-width: 80% !important;
+    flex: 0 0 80% !important;
+    margin: 0 auto !important;
   }
   #appHeader .h213-controls {
     position: absolute !important;
