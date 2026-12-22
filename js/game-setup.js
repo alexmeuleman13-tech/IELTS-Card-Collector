@@ -83,7 +83,7 @@ function renderGameTopicButtons(){
 }
 function openTopicPicker(){
  topicPickerReturn='setup';
- const back=document.getElementById('topicPickerBackButton');if(back)back.setAttribute('aria-label','Back to settings');
+ 
  const setup=document.getElementById('gameSetupPanel'),picker=document.getElementById('topicPickerPanel');
  if(setup)setup.classList.add('hidden');if(picker)picker.classList.remove('hidden');
  renderGameTopicButtons();window.scrollTo({top:0,behavior:'smooth'});
@@ -124,7 +124,7 @@ function selectGame(id){
  // Require an explicit word-pool choice before allowing the student to continue.
  topicSelectionMode='custom';selectedGameTopics=[];
  topicPickerReturn='catalog';
- const back=document.getElementById('topicPickerBackButton');if(back)back.setAttribute('aria-label','Back to games');
+ 
  const catalog=document.getElementById('gameCatalogPanel'),setup=document.getElementById('gameSetupPanel'),custom=document.getElementById('customSetupPanel'),picker=document.getElementById('topicPickerPanel');
  if(catalog)catalog.classList.add('hidden');if(setup)setup.classList.add('hidden');if(custom)custom.classList.add('hidden');if(picker)picker.classList.remove('hidden');
  const g=games.find(x=>x.id===selectedGame)||games[0];
@@ -134,7 +134,7 @@ function selectGame(id){
  renderGameTopicButtons();syncGameTopicButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 function backToGameCatalog(){renderGameCatalog();window.scrollTo({top:0,behavior:'smooth'});}
-function backToTopicPicker(){topicPickerReturn='setup';const back=document.getElementById('topicPickerBackButton');if(back)back.setAttribute('aria-label','Back to settings');const picker=document.getElementById('topicPickerPanel'),setup=document.getElementById('gameSetupPanel');if(setup)setup.classList.add('hidden');if(picker)picker.classList.remove('hidden');renderGameTopicButtons();window.scrollTo({top:0,behavior:'smooth'});}
+function backToTopicPicker(){topicPickerReturn='setup';const picker=document.getElementById('topicPickerPanel'),setup=document.getElementById('gameSetupPanel');if(setup)setup.classList.add('hidden');if(picker)picker.classList.remove('hidden');renderGameTopicButtons();window.scrollTo({top:0,behavior:'smooth'});}
 function quickGame(id){showPage('games');selectGame(id);}
 function openCustomPractice(){customSelectedIds=customSelectedIds.filter(id=>state.owned.includes(id));renderCustomPractice();}
 function renderCustomPractice(){
