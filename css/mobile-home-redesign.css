@@ -72,7 +72,7 @@
     right: auto !important;
     bottom: auto !important;
     left: auto !important;
-    transform: none !important;
+    transform: translateX(-10px) !important;
     width: 100% !important;
     height: auto !important;
     max-height: 260px !important;
@@ -87,7 +87,7 @@
     right: auto !important;
     bottom: auto !important;
     left: auto !important;
-    transform: none !important;
+    transform: translateX(-10px) !important;
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
