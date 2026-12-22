@@ -22,9 +22,9 @@
     avatarPanelWrap.id='profileAvatarPanel';
     avatarPanelWrap.setAttribute('role','tabpanel');
     avatarPanelWrap.setAttribute('aria-labelledby','profileAvatarTab');
-    avatarPanel.parentNode.insertBefore(tabs,avatarOptions);
-    avatarPanel.parentNode.insertBefore(avatarPanelWrap,avatarOptions);
-    avatarPanelWrap.appendChild(avatarOptions);
+    avatarPanel.parentNode.insertBefore(tabs,avatarPanel);
+    avatarPanel.parentNode.insertBefore(avatarPanelWrap,avatarPanel);
+    avatarPanelWrap.appendChild(avatarPanel);
     framePanel=document.createElement('div');
     framePanel.className='profile-picker-panel profile-frame-options';
     framePanel.id='profileFramePanel';
