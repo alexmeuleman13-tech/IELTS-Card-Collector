@@ -52,20 +52,16 @@ function syncGameTopicButton(){
  button.setAttribute('aria-label',`Selected topics: ${label.textContent}. Change topics`);
 }
 function placeTopicPickerNavigation(){
- const heading=document.querySelector('#topicPickerPanel .topic-picker-heading');
+ const panel=document.getElementById('topicPickerPanel');
  const back=document.getElementById('topicPickerBackButton');
  const next=document.getElementById('continueFromTopicButton');
- if(!heading||!back||!next)return;
+ if(!panel||!back||!next)return;
+ // Keep both navigation controls as direct children of the picker so fixed
+ // positioning is not constrained by the heading or its layout.
+ if(back.parentElement!==panel)panel.appendChild(back);
+ if(next.parentElement!==panel)panel.appendChild(next);
  next.textContent='';
  next.setAttribute('aria-label','Next: continue to game settings');
- let nav=heading.querySelector('.topic-picker-nav');
- if(!nav){
-  nav=document.createElement('div');
-  nav.className='topic-picker-nav';
-  heading.insertBefore(nav,heading.firstChild);
- }
- if(back.parentElement!==nav)nav.appendChild(back);
- if(next.parentElement!==nav)nav.appendChild(next);
 }
 function renderGameTopicButtons(){
  placeTopicPickerNavigation();
