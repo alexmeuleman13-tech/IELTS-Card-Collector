@@ -3838,7 +3838,7 @@ body:has(#page-home.active) #appHeader .h213-home{
   padding:0 18px 2px 42px!important;
   border:0!important;
   border-radius:0!important;
-  background:transparent url("../assets/ui/primary_button.png") center/100% 100% no-repeat!important;
+  background:transparent url("../assets/ui/next_button.png") center/100% 100% no-repeat!important;
   box-shadow:none!important;
   color:#fff0c9!important;
   font-family:Georgia,"Times New Roman",serif!important;
@@ -3935,10 +3935,15 @@ body:has(#page-home.active) #appHeader .h213-home{
     flex:0 1 46%!important;
     width:46%!important;
     min-width:0!important;
-    min-height:48px!important;
-    height:58px!important;
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:2.4 / 1!important;
     margin:0!important;
-    padding:0 12px 2px 28px!important;
+    padding:0!important;
+    background-size:100% 100%!important;
+    color:transparent!important;
+    font-size:0!important;
+    text-shadow:none!important;
   }
   #topicPickerPanel{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;}
 }
