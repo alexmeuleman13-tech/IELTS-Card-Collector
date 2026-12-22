@@ -176,6 +176,39 @@
     background-size: 100% 100% !important;
     background-repeat: no-repeat !important;
   }
+  /* Final settings override: the generic 8:3 counter rule must never stretch Settings. */
+  #page-home .mobile-home-counters button.h213-control.h213-settings {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 auto 1px !important;
+    padding: 0 !important;
+    border: 3px solid #e2ad43 !important;
+    border-radius: 12px !important;
+    background: radial-gradient(circle at 35% 25%, #91bd43 0%, #4e8d24 55%, #24531b 100%) !important;
+    box-shadow: inset 0 0 0 2px rgba(255,226,135,.55), 0 2px 5px rgba(25,12,4,.65) !important;
+    overflow: hidden !important;
+    line-height: 1 !important;
+    font-size: 27px !important;
+  }
+  #page-home .mobile-home-counters button.h213-control.h213-settings img {
+    display: none !important;
+  }
+  #page-home .mobile-home-counters button.h213-control.h213-settings::before {
+    content: "⚙" !important;
+    display: block !important;
+    color: #ffe49a !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+  }
   #page-home .mobile-home-counters .h213-library {
     -webkit-appearance: none !important;
     appearance: none !important;
