@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const ROOT='assets/wardrobe/';
-  let manifest=null, modal=null, draft=null, category='head', returnFocus=null;
+  let manifest=null, modal=null, draft=null, category='head', returnFocus=null, homeCounterTray=null, homeLayoutObserver=null;
   const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground'};
   const SHOP_SETS=[
     {id:'pirateAdventure',name:'Pirate Adventure',currency:'coins',price:300,head:'pirateHead',body:'pirateBody',background:'pirateCoveBackground',description:'Captain’s coat, pirate hat and a hidden treasure cove.'},
@@ -138,6 +138,37 @@
       button.innerHTML='<img src="assets/ui/home_wardrobe_button.png" alt="Wardrobe">';
       button.addEventListener('click',openWardrobe);
       wrapper.appendChild(button);
+    }
+    if(!homeCounterTray){
+      homeCounterTray=document.createElement('div');
+      homeCounterTray.className='mobile-home-counters';
+      homeCounterTray.setAttribute('aria-label','Your resources');
+    }
+    syncHomeCounters(wrapper);
+    if(!window.__iccHomeCounterLayoutBound){
+      window.__iccHomeCounterLayoutBound=true;
+      window.addEventListener('resize',()=>syncHomeCounters(wrapper),{passive:true});
+      const controls=document.querySelector('.h213-controls');
+      if(controls&&window.MutationObserver){
+        homeLayoutObserver=new MutationObserver(()=>syncHomeCounters(wrapper));
+        homeLayoutObserver.observe(controls,{childList:true});
+      }
+    }
+  }
+  function syncHomeCounters(wrapper){
+    const controls=document.querySelector('.h213-controls');
+    if(!controls||!homeCounterTray||!wrapper)return;
+    const library=document.getElementById('headerCardCount')?.closest('button');
+    const coins=document.getElementById('walletPoints')?.closest('button');
+    const jade=document.getElementById('jadeBalance')?.closest('button');
+    const mobile=window.matchMedia&&window.matchMedia('(max-width:680px)').matches;
+    if(mobile){
+      if(homeCounterTray.parentElement!==wrapper)wrapper.appendChild(homeCounterTray);
+      [library,coins,jade].filter(Boolean).forEach(node=>{if(node.parentElement!==homeCounterTray)homeCounterTray.appendChild(node);});
+    }else{
+      if(homeCounterTray.parentElement)homeCounterTray.remove();
+      const settings=controls.querySelector('.h213-settings');
+      [library,coins,jade].filter(Boolean).forEach(node=>{if(node.parentElement!==controls||node.nextElementSibling!==settings)controls.insertBefore(node,settings||null);});
     }
   }
   function renderHomePreview(){
