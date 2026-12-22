@@ -143,7 +143,7 @@ function renderJadeQuestSection(){
   {title:'Lesson completion',items:categories.map(cat=>{
    const count=cards.filter(card=>card.category===cat.name).length,progress=state.lessonProgress?.[cat.name]||{};
    const value=progress.completed?count:(progress.completedWords||[]).length;
-   return {id:'jade:lesson:'+cat.name,title:cat.name+' lesson',desc:'Complete every lesson word in '+cat.name+'.',reward:2,value,goal:Math.max(1,count)};
+   return {id:'jade:lesson:'+cat.name,title:cat.name+' lesson',desc:'Complete the '+cat.name+' lesson for the first time.',reward:2,value,goal:Math.max(1,count)};
   })},
   {title:'Game and topic wins',items:categories.flatMap(cat=>games.map(game=>({
    id:'jade:game:'+game.id+':'+cat.name,title:game.name+' · '+cat.name,
