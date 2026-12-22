@@ -3904,3 +3904,41 @@ body:has(#page-home.active) #appHeader .h213-home{
     outline-offset:2px!important;
   }
 }
+
+
+/* Keep topic-picker Back and Next together on one navigation row. */
+@media(max-width:700px){
+  #topicPickerPanel .topic-picker-heading{
+    display:block!important;
+  }
+  #topicPickerPanel .topic-picker-nav{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    width:100%!important;
+    margin:4px 0 12px!important;
+  }
+  #topicPickerPanel .topic-picker-nav .art-back-button{
+    flex:0 1 46%!important;
+    width:46%!important;
+    min-width:0!important;
+    min-height:48px!important;
+  }
+  #topicPickerPanel .topic-picker-nav .art-back-button img{
+    width:100%!important;
+    max-height:58px!important;
+  }
+  #topicPickerPanel #continueFromTopicButton.topic-continue-button{
+    position:relative!important;
+    inset:auto!important;
+    flex:0 1 46%!important;
+    width:46%!important;
+    min-width:0!important;
+    min-height:48px!important;
+    height:58px!important;
+    margin:0!important;
+    padding:0 12px 2px 28px!important;
+  }
+  #topicPickerPanel{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;}
+}
