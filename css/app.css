@@ -3981,3 +3981,46 @@ body:has(#page-home.active) #appHeader .h213-home{
     pointer-events:none!important;
   }
 }
+
+
+/* V3.2.9 — pin topic-picker Back and Next to opposite bottom corners on every viewport. */
+#topicPickerPanel #topicPickerBackButton.art-back-button,
+#topicPickerPanel #continueFromTopicButton.topic-continue-button{
+  position:fixed!important;
+  z-index:1300!important;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  top:auto!important;
+  transform:none!important;
+  margin:0!important;
+}
+#topicPickerPanel #topicPickerBackButton.art-back-button{
+  left:max(14px,calc((100vw - 420px)/2 + 14px))!important;
+  right:auto!important;
+  display:flex!important;
+  width:clamp(142px,42vw,188px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+}
+#topicPickerPanel #topicPickerBackButton.art-back-button img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+}
+#topicPickerPanel #continueFromTopicButton.topic-continue-button{
+  left:auto!important;
+  right:max(14px,calc((100vw - 420px)/2 + 14px))!important;
+  width:clamp(142px,42vw,188px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:2.4 / 1!important;
+  padding:0!important;
+  background-size:100% 100%!important;
+  color:transparent!important;
+  font-size:0!important;
+  text-shadow:none!important;
+}
+#topicPickerPanel{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;}
