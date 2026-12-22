@@ -299,4 +299,111 @@
     content: none !important;
     display: none !important;
   }
+
+  /* Resource buttons are moved outside #appHeader on mobile. Reapply their
+     full dimensions and live-value positioning here because the desktop
+     artwork rules are intentionally scoped to #appHeader. */
+  #page-home .mobile-home-counters {
+    grid-area: counters !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    align-self: center !important;
+    gap: clamp(5px, 1.8vw, 10px) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  #page-home .mobile-home-counters > button.h213-control {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    position: relative !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: clamp(68px, 17vw, 86px) !important;
+    min-height: clamp(68px, 17vw, 86px) !important;
+    max-height: clamp(68px, 17vw, 86px) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    overflow: visible !important;
+    line-height: 1 !important;
+    color: transparent !important;
+  }
+  #page-home .mobile-home-counters > button.h213-library {
+    background-image: url("../assets/ui/my-library-button.png?v=6") !important;
+  }
+  #page-home .mobile-home-counters > button.h213-points.wallet:not(.h213-jade) {
+    background-image: url("../assets/ui/pts-wallet-frame.png?v=5") !important;
+  }
+  #page-home .mobile-home-counters > button.h213-points.wallet.h213-jade {
+    background-image: url("../assets/ui/jade_counter.png?v=5") !important;
+  }
+  #page-home .mobile-home-counters > button.h213-control > img {
+    display: none !important;
+  }
+  #page-home .mobile-home-counters .h213-live,
+  #page-home .mobile-home-counters .h213-jade-value {
+    position: absolute !important;
+    top: 50% !important;
+    left: 29% !important;
+    right: 8% !important;
+    transform: translateY(-50%) !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fff0c9 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(15px, 4.3vw, 20px) !important;
+    font-weight: 900 !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    text-shadow: 0 2px 2px rgba(20, 10, 4, .9) !important;
+    white-space: nowrap !important;
+    pointer-events: none !important;
+  }
+  #page-home .mobile-home-counters .h213-count {
+    left: 34% !important;
+    right: 8% !important;
+  }
+  #page-home .mobile-home-settings {
+    grid-area: settings !important;
+    align-self: center !important;
+    justify-content: center !important;
+    min-height: 52px !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+  #page-home .mobile-home-settings > button.h213-settings {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
 }
