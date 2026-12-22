@@ -2,21 +2,95 @@
   'use strict';
   const ROOT='assets/wardrobe/';
   let manifest=null, modal=null, draft=null, category='head', returnFocus=null;
-  const fallback={head:'cowboyHead',body:'originalBody',background:'cowboyRanchBackground'};
+  const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground'};
+  const SHOP_SETS=[
+    {id:'pirateAdventure',name:'Pirate Adventure',currency:'coins',price:300,head:'pirateHead',body:'pirateBody',background:'pirateCoveBackground',description:'Captain’s coat, pirate hat and a hidden treasure cove.'},
+    {id:'mummy',name:'Mummy',currency:'coins',price:300,head:'mummyAngryHead',body:'mummyBody',background:'desertBackground',description:'Ancient bandages, a fierce expression and a desert oasis.'},
+    {id:'sailor',name:'Sailor',currency:'coins',price:300,head:'sailorHead',body:'sailorBody',background:'sailorBackground',description:'A classic naval uniform aboard the ship deck.'},
+    {id:'ninja',name:'Ninja',currency:'coins',price:300,head:'ninjaHead',body:'ninjaBody',background:'ninjaHiddenVillageBackground',description:'A stealthy ninja outfit in a hidden mountain village.'},
+    {id:'policeOfficer',name:'Police Officer',currency:'coins',price:300,head:'policeHead',body:'policeBody',background:'policeStationBackground',description:'Police uniform and cap on a rainy city night.'},
+    {id:'cowboy',name:'Cowboy',currency:'coins',price:300,head:'cowboyHead',body:'cowboyBody',background:'cowboyRanchBackground',description:'A sheriff’s duster and cowboy hat at the sunset ranch.'},
+    {id:'royalKnight',name:'Royal Knight',currency:'jade',price:5,head:'knightHead',body:'knightBody',background:'knightCastleBackground',description:'Silver armour and royal-blue details in the castle courtyard.'},
+    {id:'wizard',name:'Wizard',currency:'jade',price:5,head:'wizardHead',body:'wizardBody',background:'wizardStudyBackground',description:'Mystic robes and a moonlit mage’s study.'},
+    {id:'enchantedFox',name:'Enchanted Fox',currency:'jade',price:5,head:'foxHead',body:'foxBody',background:'foxEnchantedForestBackground',description:'A fox-inspired outfit in an enchanted forest.'},
+    {id:'awardsChampion',name:'Awards Champion',currency:'jade',price:5,head:'awardsHead',body:'awardsBody',background:'awardsCeremonyBackground',description:'A celebration-ready suit on the awards stage.'},
+    {id:'steampunk',name:'Steampunk',currency:'jade',price:5,head:'steampunkHead',body:'steampunkBody',background:'steampunkCityBackground',description:'Victorian style and brass details in the clockwork city.'},
+    {id:'cyberWarrior',name:'Cyber Warrior',currency:'jade',price:5,head:'futuristicHead',body:'futuristicBody',background:'futuristicCityBackground',description:'Powered armour in a neon cyberpunk city.'},
+    {id:'princess',name:'Princess',currency:'jade',price:5,head:'princessHead',body:'princessBody',background:'princessCastleGardenBackground',description:'A royal gown and a blossom-filled castle garden.'},
+    {id:'catCollector',name:'Cat Collector',currency:'jade',price:5,head:'catCollectorHead',body:'catCollectorBody',background:'catCollectorAlleyBackground',description:'A collector’s outfit in a rainy, paw-print alley.'},
+    {id:'bunnyGarden',name:'Bunny Garden',currency:'jade',price:5,head:'bunnyGardenHead',body:'bunnyGardenBody',background:'bunnyGardenBackground',description:'A floral bunny outfit in a sunny cherry-blossom garden.'},
+    {id:'basketballStar',name:'Basketball Star',currency:'jade',price:5,head:'basketballHead',body:'basketballBody',background:'basketballCourtBackground',description:'The number 23 uniform on the court at sunset.'}
+  ];
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getItem(type,id){return (manifest?.categories?.[type]||[]).find(x=>x.id===id)||null;}
   function asset(id){return manifest?.assets?.[id]||null;}
   function url(id){const a=asset(id);return a?ROOT+a.file:'';}
-  function current(){const v=(typeof state!=='undefined'&&state.equippedWardrobe)||{};return {head:getItem('head',v.head)?.id||fallback.head,body:getItem('body',v.body)?.id||fallback.body,background:getItem('background',v.background)?.id||fallback.background};}
+  function ownedSetIds(){
+    if(typeof state==='undefined')return ['classic'];
+    if(!Array.isArray(state.wardrobeOwned))state.wardrobeOwned=['classic'];
+    if(!state.wardrobeOwned.includes('classic'))state.wardrobeOwned.unshift('classic');
+    return state.wardrobeOwned;
+  }
+  function itemSet(type,id){
+    if((type==='head'&&id==='originalHead')||(type==='body'&&id==='originalBody')||
+       (type==='background'&&(id==='bambooBackground'||id==='sunsetBackground')))return 'classic';
+    const set=SHOP_SETS.find(s=>s[type]===id);
+    return set?set.id:null;
+  }
+  function isItemOwned(type,id){
+    const owner=itemSet(type,id);
+    return !!owner&&ownedSetIds().includes(owner);
+  }
+  function current(){
+    const v=(typeof state!=='undefined'&&state.equippedWardrobe)||{};
+    const chosen={};
+    Object.keys(fallback).forEach(type=>{
+      const item=getItem(type,v[type]);
+      chosen[type]=item&&isItemOwned(type,item.id)?item.id:fallback[type];
+    });
+    return chosen;
+  }
+  function previewFor(type,id){
+    const item=getItem(type,id),thumb=item&&asset(item.thumbnail);
+    return thumb?ROOT+thumb.file:'';
+  }
+  function reconcileOwnership(){
+    if(typeof state==='undefined')return;
+    const valid=new Set(['classic',...SHOP_SETS.map(s=>s.id)]);
+    const previous=JSON.stringify({owned:state.wardrobeOwned,equipped:state.equippedWardrobe});
+    state.wardrobeOwned=[...new Set(['classic',...(Array.isArray(state.wardrobeOwned)?state.wardrobeOwned:[]).filter(id=>valid.has(id))])];
+    state.equippedWardrobe=current();
+    const next=JSON.stringify({owned:state.wardrobeOwned,equipped:state.equippedWardrobe});
+    if(previous!==next&&typeof window.save==='function')window.save();
+  }
+  function purchaseSet(id){
+    const set=SHOP_SETS.find(s=>s.id===id);
+    if(!set||typeof state==='undefined')return false;
+    const owned=ownedSetIds();
+    if(owned.includes(set.id)){window.showToast?.('This wardrobe set is already unlocked.');return false;}
+    const balance=set.currency==='jade'?Math.max(0,Math.floor(Number(state.jade)||0)):Math.max(0,Math.floor(Number(state.points)||0));
+    if(balance<set.price){
+      window.showToast?.(set.currency==='jade'?'You need 5 Jade to unlock this set.':'You need 300 Coins to unlock this set.');
+      return false;
+    }
+    if(set.currency==='jade')state.jade=balance-set.price;
+    else state.points=balance-set.price;
+    state.wardrobeOwned.push(set.id);
+    if(typeof window.save==='function')window.save();
+    window.showToast?.(set.name+' set unlocked!');
+    if(modal&&modal.classList.contains('show'))renderItems();
+    renderHomePreview();
+    return true;
+  }
   function ensureModal(){
     if(modal)return;
     modal=document.createElement('div');modal.id='iccWardrobeModal';modal.className='icc-wardrobe-modal';modal.setAttribute('aria-hidden','true');
-    modal.innerHTML='<div class="icc-wardrobe-scrim" data-close="true"></div><section id="icc-wardrobe" class="icc-wardrobe-panel" role="dialog" aria-modal="true" aria-labelledby="iccWardrobeTitle"><header class="icc-wardrobe-header"><div><p class="icc-wardrobe-kicker">YOUR CHARACTER</p><h2 id="iccWardrobeTitle">Panda Wardrobe</h2></div><button type="button" class="icc-wardrobe-close" data-close="true" aria-label="Close wardrobe">×</button></header><div class="icc-wardrobe-content"><div class="icc-wardrobe-preview"><div class="icc-wardrobe-stage"><img class="icc-wardrobe-bg" alt=""><img class="icc-wardrobe-body" alt=""><img class="icc-wardrobe-head" alt=""></div><p class="icc-wardrobe-preview-label">CHARACTER PREVIEW</p></div><div class="icc-wardrobe-picker"><nav class="icc-wardrobe-tabs" aria-label="Wardrobe categories"><button type="button" data-category="head">Heads</button><button type="button" data-category="body">Outfits</button><button type="button" data-category="background">Backgrounds</button></nav><div class="icc-wardrobe-items" role="group" aria-label="Choose an item"></div></div></div><footer class="icc-wardrobe-footer"><span>All wardrobe items are available.</span><div><button type="button" class="icc-wardrobe-cancel" data-close="true">Cancel</button><button type="button" class="icc-wardrobe-apply">Apply changes</button></div></footer></section>';
+    modal.innerHTML='<div class="icc-wardrobe-scrim" data-close="true"></div><section id="icc-wardrobe" class="icc-wardrobe-panel" role="dialog" aria-modal="true" aria-labelledby="iccWardrobeTitle"><header class="icc-wardrobe-header"><div><p class="icc-wardrobe-kicker">YOUR CHARACTER</p><h2 id="iccWardrobeTitle">Panda Wardrobe</h2></div><button type="button" class="icc-wardrobe-close" data-close="true" aria-label="Close wardrobe">×</button></header><div class="icc-wardrobe-content"><div class="icc-wardrobe-preview"><div class="icc-wardrobe-stage"><img class="icc-wardrobe-bg" alt=""><img class="icc-wardrobe-body" alt=""><img class="icc-wardrobe-head" alt=""></div><p class="icc-wardrobe-preview-label">CHARACTER PREVIEW</p></div><div class="icc-wardrobe-picker"><nav class="icc-wardrobe-tabs" aria-label="Wardrobe categories"><button type="button" data-category="head">Heads</button><button type="button" data-category="body">Outfits</button><button type="button" data-category="background">Backgrounds</button></nav><div class="icc-wardrobe-items" role="group" aria-label="Choose an item"></div></div></div><footer class="icc-wardrobe-footer"><span>Only unlocked wardrobe items are shown.</span><div><button type="button" class="icc-wardrobe-cancel" data-close="true">Cancel</button><button type="button" class="icc-wardrobe-apply">Apply changes</button></div></footer></section>';
     document.body.appendChild(modal);
     modal.addEventListener('click',e=>{
       const close=e.target.closest('[data-close]');if(close){closeWardrobe();return;}
       const tab=e.target.closest('[data-category]');if(tab){category=tab.dataset.category;renderItems();return;}
-      const item=e.target.closest('[data-item-id]');if(item){draft[category]=item.dataset.itemId;renderItems();renderPreview();}
+      const item=e.target.closest('[data-item-id]');if(item){const id=item.dataset.itemId;if(!isItemOwned(category,id))return;draft[category]=id;renderItems();renderPreview();}
     });
     modal.querySelector('.icc-wardrobe-apply').addEventListener('click',apply);
     modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeWardrobe();}if(e.key==='Tab')trapFocus(e);});
@@ -85,7 +159,7 @@
   function renderItems(){
     const list=modal.querySelector('.icc-wardrobe-items');
     modal.querySelectorAll('[data-category]').forEach(b=>{const active=b.dataset.category===category;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
-    list.innerHTML=(manifest.categories[category]||[]).map(item=>{
+    list.innerHTML=(manifest.categories[category]||[]).filter(item=>isItemOwned(category,item.id)).map(item=>{
       const a=asset(item.thumbnail);const src=a?ROOT+a.file:'';
       const selected=draft[category]===item.id;
       return '<button type="button" class="icc-wardrobe-item'+(selected?' is-selected':'')+'" data-item-id="'+esc(item.id)+'" aria-pressed="'+selected+'"><img loading="lazy" src="'+esc(src)+'" alt=""><span>'+esc(item.name)+'</span></button>';
@@ -103,6 +177,7 @@
   }
   function apply(){
     if(typeof state==='undefined')return;
+    if(!['head','body','background'].every(type=>isItemOwned(type,draft[type]))){window.showToast?.('Unlock that wardrobe set before equipping it.');return;}
     state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background};
     if(typeof window.save==='function')window.save();
     renderHomePreview();
@@ -117,17 +192,26 @@
   async function init(){
     ensureStylesheet('css/wardrobe.css');
     ensureStylesheet('css/home-wardrobe-frame.css');
+    ensureStylesheet('css/wardrobe-shop.css');
     ensureHomePreview();
     try{
       const response=await fetch(ROOT+'wardrobe-manifest.json');
       if(!response.ok)throw new Error('Manifest request failed');
       manifest=await response.json();
+      reconcileOwnership();
       renderHomePreview();
+      window.dispatchEvent(new CustomEvent('icc-wardrobe-ready'));
     }catch(error){
       console.error('IELTS Card Collector wardrobe:',error);
     }
   }
 
   window.IccWardrobe={open:openWardrobe,close:closeWardrobe};
+  window.IccWardrobeShop={
+    getSets:()=>SHOP_SETS.map(set=>({...set,previews:[previewFor('head',set.head),previewFor('body',set.body),previewFor('background',set.background)]})),
+    isOwned:id=>ownedSetIds().includes(id),
+    purchase:purchaseSet
+  };
+  window.purchaseWardrobeSet=function(id){if(purchaseSet(id))window.renderShop?.();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
