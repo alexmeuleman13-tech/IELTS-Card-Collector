@@ -36,29 +36,31 @@
   function modalOpen(){
     return !!document.querySelector('.detail-modal.show, .avatar-picker-overlay.show, #avatarPickerModal.show');
   }
-  function nextAction(){
+  function nextState(){
     const route=currentRoute();
     if(route==='round' && typeof round!=='undefined' && round){
-      if(round.game==='matching'||round.game==='wordsearch')return null; // These modes advance automatically.
-      if(round.answer===null||round.answer===undefined)return null;
-      return {label:round.index>=round.questions.length-1?'Finish round':'Next question',run:()=>window.nextQuestion()};
+      if(round.game==='matching'||round.game==='wordsearch')return {visible:false,enabled:false,label:'Next'};
+      const ready=round.answer!==null&&round.answer!==undefined;
+      return {visible:true,enabled:ready,label:round.index>=round.questions.length-1?'Finish round':'Next question',run:()=>window.nextQuestion()};
     }
     if(route==='lessons:workspace' && typeof lessonSession!=='undefined' && lessonSession){
       const pending=lessonSession.pending;
-      if(pending&&(pending.ok||pending.revealed))return {label:lessonSession.step===0?'Next exercise':lessonSession.step===1?'Complete word':'Next word',run:()=>window.advanceLessonStep()};
-      if(lessonSession.step===2)return {label:'Next word',run:()=>window.nextLessonWord()};
+      const ready=!!(pending&&(pending.ok||pending.revealed))||lessonSession.step===2;
+      const label=lessonSession.step===0?'Next exercise':lessonSession.step===1?'Complete word':'Next word';
+      const run=lessonSession.step===2?()=>window.nextLessonWord():()=>window.advanceLessonStep();
+      return {visible:true,enabled:ready,label,run};
     }
-    return null;
+    return {visible:false,enabled:false,label:'Next'};
   }
   function syncNext(){
-    const route=currentRoute(),action=nextAction(),visible=!!action&&!modalOpen();
+    const state=nextState(),visible=state.visible&&!modalOpen();
     nextButton.classList.toggle('is-visible',visible);
-    nextButton.classList.toggle('is-disabled',!visible);
+    nextButton.classList.toggle('is-disabled',!state.enabled);
     nextButton.setAttribute('aria-hidden',visible?'false':'true');
-    nextButton.setAttribute('aria-label',action?.label||'Next');
-    nextButton.title=action?.label||'Next';
-    nextButton.disabled=!visible;
-    nextButton.tabIndex=visible?0:-1;
+    nextButton.setAttribute('aria-label',state.label);
+    nextButton.title=state.label;
+    nextButton.disabled=!visible||!state.enabled;
+    nextButton.tabIndex=visible&&state.enabled?0:-1;
   }
   function sync(){
     const route = currentRoute();
@@ -160,9 +162,9 @@
   }
   button.addEventListener('click',back);
   nextButton.addEventListener('click',()=>{
-    const action=nextAction();
-    if(!action||nextButton.disabled)return;
-    action.run();
+    const state=nextState();
+    if(!state.visible||!state.enabled||nextButton.disabled)return;
+    state.run();
     sync();
   });
   document.addEventListener('keydown',event=>{
