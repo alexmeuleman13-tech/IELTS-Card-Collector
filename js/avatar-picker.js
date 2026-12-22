@@ -1,5 +1,7 @@
 
 (function(){
+  const profileFrame=document.getElementById('profileFrameAsset');
+  if(profileFrame)profileFrame.src='assets/title%20cards/teacher_alex_profile_frame_blank.png?v=1';
   const modal=document.getElementById('avatarPickerModal');
   const player=document.getElementById('playerAvatar');
   const defaultSrc=player ? player.getAttribute('src') : '';
