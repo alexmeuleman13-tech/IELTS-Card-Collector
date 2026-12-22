@@ -56,6 +56,8 @@ function placeTopicPickerNavigation(){
  const back=document.getElementById('topicPickerBackButton');
  const next=document.getElementById('continueFromTopicButton');
  if(!heading||!back||!next)return;
+ next.textContent='';
+ next.setAttribute('aria-label','Next: continue to game settings');
  let nav=heading.querySelector('.topic-picker-nav');
  if(!nav){
   nav=document.createElement('div');
