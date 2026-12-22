@@ -3548,8 +3548,8 @@ body:has(#page-home.active) #appHeader .h213-home{
 
 /* Jade balance counter: use the dedicated jade icon, not the paw/coin artwork. */
 #appHeader .h213-jade{
-  cursor:default!important;
-  pointer-events:none!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
   background:url("../assets/ui/pts-wallet-frame.png") center/100% 100% no-repeat!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;
   overflow:visible!important;
