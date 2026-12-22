@@ -1,0 +1,36 @@
+/* Student name prompt and editable banner name. */
+#studentNameModal{
+  position:fixed;inset:0;z-index:10050;display:none;place-items:center;
+  padding:20px;background:rgba(23,18,29,.78);backdrop-filter:blur(5px);
+}
+#studentNameModal.show{display:grid}
+#studentNameModal .student-name-card{
+  width:min(100%,420px);padding:26px;border:2px solid #d6ad61;border-radius:22px;
+  background:linear-gradient(145deg,#fff9e9,#f5e7cc);color:#49321e;
+  box-shadow:0 22px 70px #0008;text-align:center;
+}
+#studentNameModal .student-name-kicker{
+  display:block;margin-bottom:8px;color:#9a713c;font-size:10px;font-weight:900;
+  letter-spacing:1.8px;text-transform:uppercase;
+}
+#studentNameModal h2{margin:0 0 9px;font-family:Georgia,'Times New Roman',serif;font-size:25px;color:#573719}
+#studentNameModal p{margin:0 0 18px;color:#745a3d;font-size:13px;line-height:1.55}
+#studentNameModal input{
+  display:block;width:100%;min-height:48px;padding:12px 14px;border:2px solid #d8bd8b;
+  border-radius:12px;background:#fff;color:#3e3024;font:700 16px inherit;text-align:center;
+  outline:none;box-sizing:border-box;
+}
+#studentNameModal input:focus{border-color:#9a6b2e;box-shadow:0 0 0 3px #d8bd8b66}
+#studentNameModal .student-name-error{min-height:18px;margin:7px 0 0;color:#a33e36;font-size:12px;font-weight:700}
+#studentNameModal .student-name-actions{display:flex;justify-content:center;gap:9px;margin-top:13px}
+#studentNameModal button{
+  min-height:44px;padding:10px 22px;border:1px solid #7d5125;border-radius:12px;
+  background:linear-gradient(#91632e,#67401e);color:#fff4d8;font-weight:900;cursor:pointer;
+}
+#studentNameModal button.secondary{background:#fff9ed;color:#6a4c2b;border-color:#d5bd91}
+#playerDisplayName{cursor:pointer;pointer-events:auto}
+#playerDisplayName:focus-visible{outline:2px solid #f5d98e;outline-offset:3px;border-radius:3px}
+@media(max-width:680px){
+  #studentNameModal .student-name-card{padding:22px 18px}
+  #studentNameModal h2{font-size:23px}
+}
