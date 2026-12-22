@@ -1,7 +1,7 @@
 /* IELTS Card Collector — mobile-only home redesign.
    Desktop/laptop styling is intentionally untouched. */
 @media (max-width: 680px) {
-  /* Compact brand header: retain the profile plaque and keep Settings as the only header control. */
+  /* Compact brand header: keep the profile plaque; hide Settings temporarily. */
   #appHeader.h213-header {
     position: relative !important;
     display: flex !important;
@@ -12,7 +12,7 @@
     min-height: 0 !important;
     height: auto !important;
     margin: 0 0 30px !important;
-    padding: 3px 52px 3px 2px !important;
+    padding: 3px 2px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -43,17 +43,7 @@
   #appHeader .h213-saved {
     display: none !important;
   }
-  #appHeader .h213-settings {
-    display: block !important;
-    flex: 0 0 42px !important;
-    width: 42px !important;
-    min-width: 42px !important;
-    max-width: 42px !important;
-    height: 42px !important;
-    min-height: 42px !important;
-    max-height: 42px !important;
-    margin: 0 !important;
-  }
+  #appHeader .h213-settings { display: none !important; }
 
   /* The wardrobe preview and resource counters form one compact dashboard row. */
   #page-home .home-welcome-stage {
@@ -61,7 +51,7 @@
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     grid-template-rows: auto auto !important;
-    grid-template-areas: "portrait settings" "wardrobe counters" !important;
+    grid-template-areas: "portrait counters" "wardrobe counters" !important;
     align-items: center !important;
     column-gap: 9px !important;
     row-gap: 12px !important;
@@ -120,53 +110,7 @@
     min-width: 0 !important;
     margin: 0 !important;
   }
-  /* Settings has its own grid cell and is no longer part of the counter stack. */
-  #page-home .mobile-home-settings {
-    grid-area: settings !important;
-    display: flex !important;
-    align-items: flex-start !important;
-    justify-content: center !important;
-    align-self: start !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    min-height: 52px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    position: relative !important;
-    z-index: 5 !important;
-  }
-  #page-home .mobile-home-settings > button.h213-settings {
-    display: block !important;
-    position: relative !important;
-    flex: 0 0 46px !important;
-    width: 46px !important;
-    min-width: 46px !important;
-    max-width: 46px !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    max-height: 46px !important;
-    box-sizing: border-box !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    aspect-ratio: 1 / 1 !important;
-  }
-  #page-home .mobile-home-settings > button.h213-settings img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-  }
-  #page-home .mobile-home-settings > button.h213-settings::before {
-    content: none !important;
-    display: none !important;
-  }
+  /* Settings is temporarily hidden; counters occupy the right dashboard column. */
   #page-home .mobile-home-counters .h213-library {
     -webkit-appearance: none !important;
     appearance: none !important;
@@ -384,26 +328,5 @@
   #page-home .mobile-home-counters .h213-count {
     left: 34% !important;
     right: 8% !important;
-  }
-  #page-home .mobile-home-settings {
-    grid-area: settings !important;
-    align-self: center !important;
-    justify-content: center !important;
-    min-height: 52px !important;
-    position: relative !important;
-    z-index: 6 !important;
-  }
-  #page-home .mobile-home-settings > button.h213-settings {
-    width: 46px !important;
-    min-width: 46px !important;
-    max-width: 46px !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    max-height: 46px !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
   }
 }
