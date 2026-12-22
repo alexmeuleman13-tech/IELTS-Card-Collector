@@ -168,7 +168,11 @@
     }else{
       if(homeCounterTray.parentElement)homeCounterTray.remove();
       const settings=controls.querySelector('.h213-settings');
-      [library,coins,jade].filter(Boolean).forEach(node=>{if(node.parentElement!==controls||node.nextElementSibling!==settings)controls.insertBefore(node,settings||null);});
+      let before=settings||null;
+      [jade,coins,library].filter(Boolean).forEach(node=>{
+        if(node.parentElement!==controls||node.nextElementSibling!==before)controls.insertBefore(node,before);
+        before=node;
+      });
     }
   }
   function renderHomePreview(){
