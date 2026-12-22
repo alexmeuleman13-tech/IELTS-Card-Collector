@@ -1,5 +1,24 @@
 
 (function(){
+  // Load the wardrobe preview and redesigned home skin only on phone-sized screens.
+  const mobileHomeMode=window.matchMedia&&window.matchMedia('(max-width:680px)').matches;
+  if(mobileHomeMode){
+    if(!document.querySelector('link[data-mobile-home-redesign]')){
+      const style=document.createElement('link');
+      style.rel='stylesheet';
+      style.href='css/mobile-home-redesign.css?v=1';
+      style.dataset.mobileHomeRedesign='true';
+      document.head.appendChild(style);
+    }
+    if(!document.querySelector('script[data-mobile-wardrobe-home]')){
+      const wardrobeScript=document.createElement('script');
+      wardrobeScript.src='js/wardrobe/wardrobe.js';
+      wardrobeScript.dataset.mobileWardrobeHome='true';
+      wardrobeScript.async=false;
+      document.body.appendChild(wardrobeScript);
+    }
+  }
+
   const nav = document.getElementById('mobileBottomNav');
   if (!nav) return;
   nav.querySelectorAll('.mobile-tab').forEach(btn => {
