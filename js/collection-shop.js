@@ -90,7 +90,7 @@ function renderWardrobeShop(){
  const sets=api.getSets();
  const groups=[
   {key:'coins',title:'Coin wardrobe sets',description:'Unlock a complete theme.',icon:'assets/currency/coin_icon.png'},
-  {key:'jade',title:'Jade wardrobe sets',description:'Unlock a premium theme for 5 Jade.',icon:'assets/currency/jade_icon.png'}
+  {key:'jade',title:'Jade wardrobe sets',description:'Unlock a premium theme.',icon:'assets/currency/jade_icon.png'}
  ];
  host.innerHTML=groups.map(group=>{
   const items=sets.filter(set=>set.currency===group.key);
