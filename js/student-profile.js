@@ -43,7 +43,7 @@
   function openEditor(isFirstRun){
     editing=!isFirstRun;
     previousFocus=document.activeElement;
-    modal.querySelector('#studentNameTitle').textContent=isFirstRun?'What's your name?':'Change your name';
+    modal.querySelector('#studentNameTitle').textContent=isFirstRun?"What's your name?":"Change your name";
     modal.querySelector('#studentNameDescription').textContent=isFirstRun
       ?'Enter your name to personalise your game. It will be remembered on this device and browser.'
       :'Enter a new name. Your game progress will stay exactly as it is.';
