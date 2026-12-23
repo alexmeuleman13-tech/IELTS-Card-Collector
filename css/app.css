@@ -4000,3 +4000,18 @@ body:has(#page-home.active) #appHeader .h213-home{
   }
 }
 @media(max-width:380px){.persistent-next-button{right:8px!important;width:min(180px,calc((100vw - 56px)/2))!important;}}
+
+
+/* V3.2.15 — simplified game setup: static topic summary and adaptive difficulty. */
+.topic-picker-summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:52px;padding:10px 14px;border:2px solid #b5c98e;border-radius:13px;
+  background:linear-gradient(180deg,#f5f8e5,#e5edc9);color:#4e3825;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);cursor:default;
+}
+.topic-picker-summary .topic-picker-launch-copy{display:grid;gap:3px;min-width:0;}
+.topic-picker-summary strong{font-size:15px;line-height:1.25;color:#4e3825;overflow-wrap:anywhere;}
+.topic-picker-summary small{font-size:11px;color:#667c48;line-height:1.3;}
+#gameSetupPanel .game-setup-footer{justify-content:flex-start;}
+#gameSetupPanel .game-setup-footer #selectedGameReward{display:block;}
+#gameSetupPanel .field[hidden]{display:none!important;}
