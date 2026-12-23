@@ -38,7 +38,7 @@
     return set?set.id:null;
   }
   function isItemOwned(type,id){
-    if(type==='pet')return id==='foxPet';
+    if(type==='pet')return id==='none'||id==='foxPet';
     const owner=itemSet(type,id);
     return !!owner&&ownedSetIds().includes(owner);
   }
@@ -46,6 +46,7 @@
     const v=(typeof state!=='undefined'&&state.equippedWardrobe)||{};
     const chosen={};
     Object.keys(fallback).forEach(type=>{
+      if(type==='pet'&&v[type]==='none'){chosen[type]='none';return;}
       const item=getItem(type,v[type]);
       chosen[type]=item&&isItemOwned(type,item.id)?item.id:fallback[type];
     });
@@ -104,7 +105,7 @@
     bg.src=url(asset(b.asset)?.assetKey||b.asset);bg.alt=b.name;
     body.src=url(asset(o.asset)?.assetKey||o.asset);body.alt=o.name;
     head.src=url(asset(h.asset)?.assetKey||h.asset);head.alt=h.name;
-    const p=getItem('pet',draft.pet);pet.src=url(asset(p.asset)?.assetKey||p.asset);pet.alt=p.name;
+    const p=getItem('pet',draft.pet);pet.src=p?url(asset(p.asset)?.assetKey||p.asset):'';pet.alt=p?.name||'';pet.hidden=!p;
   }
 
   function ensureStylesheet(path){
@@ -188,15 +189,17 @@
     };
     Object.entries(entries).forEach(([selector,item])=>{
       const image=preview.querySelector(selector);
-      if(!image||!item)return;
-      image.src=url(asset(item.asset)?.assetKey||item.asset);
-      image.alt=item.name;
+      if(!image)return;
+      image.hidden=!item;
+      image.src=item?url(asset(item.asset)?.assetKey||item.asset):'';
+      image.alt=item?.name||'';
     });
   }
   function renderItems(){
     const list=modal.querySelector('.icc-wardrobe-items');
     modal.querySelectorAll('[data-category]').forEach(b=>{const active=b.dataset.category===category;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
-    list.innerHTML=(manifest.categories[category]||[]).filter(item=>isItemOwned(category,item.id)).map(item=>{
+    const noPetOption=category==='pet'?'<button type="button" class="icc-wardrobe-item icc-wardrobe-no-pet'+(draft.pet==='none'?' is-selected':'')+'" data-item-id="none" aria-pressed="'+(draft.pet==='none')+'"><span class="icc-wardrobe-no-pet-icon" aria-hidden="true">×</span><span>No Pet</span></button>':'';
+    list.innerHTML=noPetOption+(manifest.categories[category]||[]).filter(item=>isItemOwned(category,item.id)).map(item=>{
       const a=asset(item.thumbnail);const src=a?ROOT+a.file:'';
       const selected=draft[category]===item.id;
       return '<button type="button" class="icc-wardrobe-item'+(selected?' is-selected':'')+'" data-item-id="'+esc(item.id)+'" aria-pressed="'+selected+'"><img loading="lazy" src="'+esc(src)+'" alt=""><span>'+esc(item.name)+'</span></button>';
