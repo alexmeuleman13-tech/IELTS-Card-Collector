@@ -38,7 +38,7 @@
     return set?set.id:null;
   }
   function isItemOwned(type,id){
-    if(type==='pet')return id==='none'||id==='foxPet';
+    if(type==='pet')return id==='none'||!!getItem('pet',id);
     const owner=itemSet(type,id);
     return !!owner&&ownedSetIds().includes(owner);
   }
