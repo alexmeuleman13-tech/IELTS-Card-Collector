@@ -120,7 +120,7 @@ function buyCards(n,cost){
  const pullCount=Math.max(1,Math.min(5,Math.floor(Number(n)||1)));
  const won=Array.from({length:pullCount},()=>drawRandomCard());
  if(!won.length){showToast('No cards are available right now.');return;}
- state.points=clampGold(state.points-cost);won.forEach(grantCard);
+ state.points=clampGold(state.points-cost);state.levelShopPurchases=(Number(state.levelShopPurchases)||0)+1;won.forEach(grantCard);
  ensureQuestData();if(pullCount===5)state.questStats.packPurchases++;if(pullCount===1)state.questStats.singleCardPurchases++;
  save();checkAchievements();renderShop();showToast(`You pulled ${won.length} card${won.length===1?'':'s'}!`);
  const html=`<div class="modal-content"><div style="text-align:right"><button class="btn soft small" onclick="closeCard()">✕ Close</button></div><div style="text-align:center;font-size:44px">🎉</div><h2 style="text-align:center">Your card pull!</h2><p style="text-align:center">${won.length} random card${won.length===1?'':'s'} pulled. Duplicate cards are added to your copy count.</p><div class="card-grid" style="grid-template-columns:repeat(${won.length===1?1:Math.min(won.length,3)},1fr)">${won.map(c=>cardTile(c)).join('')}</div><button class="btn primary" style="width:100%;margin-top:17px" onclick="closeCard();showPage('collection')">View my collection</button></div>`;
