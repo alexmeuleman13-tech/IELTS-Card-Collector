@@ -75,8 +75,9 @@
       window.showToast?.(set.currency==='jade'?'You need 5 Jade to unlock this set.':'You need 300 Coins to unlock this set.');
       return false;
     }
-    if(set.currency==='jade')state.jade=balance-set.price;
+    if(set.currency==='jade'){state.jade=balance-set.price;state.jadeSpent=(Number(state.jadeSpent)||0)+set.price;}
     else state.points=balance-set.price;
+    state.levelShopPurchases=(Number(state.levelShopPurchases)||0)+1;
     state.wardrobeOwned.push(set.id);
     if(typeof window.save==='function')window.save();
     window.showToast?.(set.name+' set unlocked!');
