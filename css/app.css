@@ -4017,5 +4017,5 @@ body:has(#page-home.active) #appHeader .h213-home{
 #gameSetupPanel .field[hidden]{display:none!important;}
 
 
-/* V3.2.17 — raise the player name a little further within the profile frame title panel. */
-#appHeader .h213-profile-name{transform:translateY(-6px)!important;}
+/* V3.2.18 — raise the player name another 3px within the profile frame title panel. */
+#appHeader .h213-profile-name{transform:translateY(-9px)!important;}
