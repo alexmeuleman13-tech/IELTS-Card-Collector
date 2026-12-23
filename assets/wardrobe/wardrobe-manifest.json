@@ -383,6 +383,20 @@
         "description": "A cheerful fox companion wearing a burgundy-and-gold scarf.",
         "asset": "foxPet",
         "thumbnail": "foxPet"
+      },
+      {
+        "id": "babyGoatPet",
+        "name": "Baby Goat",
+        "description": "A cheerful little green-accented baby goat companion.",
+        "asset": "babyGoatPet",
+        "thumbnail": "babyGoatPet"
+      },
+      {
+        "id": "owlWizardPet",
+        "name": "Wizard Owl",
+        "description": "A wise little owl companion dressed as a wizard.",
+        "asset": "owlWizardPet",
+        "thumbnail": "owlWizardPet"
       }
     ]
   },
@@ -1457,6 +1471,26 @@
       "mode": "RGBA",
       "hasAlpha": true,
       "bytes": 69986
+    },
+    "babyGoatPet": {
+      "file": "../pets/baby_goat_pet_green.png",
+      "assetKey": "babyGoatPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 71789
+    },
+    "owlWizardPet": {
+      "file": "../pets/owl_wizard_pet.png",
+      "assetKey": "owlWizardPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 75736
     }
   }
 }
