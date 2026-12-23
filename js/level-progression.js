@@ -10,15 +10,16 @@ const pick=a=>a.length?a[Math.floor(Math.random()*a.length)]:null;
 const lessons=()=>new Set([...(state.questStats?.lessonCategories||[]),...Object.entries(state.lessonProgress||{}).filter(([,p])=>p?.completed).map(([k])=>k)]).size;
 function seed(){
  state.level=Math.max(1,Math.min(8,Math.floor(+state.level||1)));
- if(!Array.isArray(state.levelUnlockedAvatars))state.levelUnlockedAvatars=['teacher',...(avatars.includes(state.avatarId)?[state.avatarId]:[])];
- if(!Array.isArray(state.levelUnlockedFrames))state.levelUnlockedFrames=['teacher',...(state.profileFrameId&&state.profileFrameId!=='teacher'?[state.profileFrameId]:[])];
- if(!state.levelUnlockedAvatars.includes('teacher'))state.levelUnlockedAvatars.unshift('teacher');
- if(!state.levelUnlockedFrames.includes('teacher'))state.levelUnlockedFrames.unshift('teacher');
- if(!Array.isArray(state.levelRewardsClaimed))state.levelRewardsClaimed=[];
+ const validAvatars=new Set(['teacher',...avatars]);
+ const validFrames=new Set(['teacher','dragon','ocean','scifi','steampunk','magic','pirate','flowerGarden','streetlife','edoJapan']);
+ state.levelUnlockedAvatars=[...new Set(['teacher',...(Array.isArray(state.levelUnlockedAvatars)?state.levelUnlockedAvatars:[]).filter(id=>validAvatars.has(id)),...(validAvatars.has(state.avatarId)?[state.avatarId]:[])])];
+ state.levelUnlockedFrames=[...new Set(['teacher',...(Array.isArray(state.levelUnlockedFrames)?state.levelUnlockedFrames:[]).filter(id=>validFrames.has(id)),...(validFrames.has(state.profileFrameId)?[state.profileFrameId]:[])])];
+ state.levelRewardsClaimed=[...new Set((Array.isArray(state.levelRewardsClaimed)?state.levelRewardsClaimed:[]).map(Number).filter(level=>Number.isInteger(level)&&level>=2&&level<=8))];
  const owned=(state.wardrobeOwned||[]).filter(x=>x!=='classic');
- state.levelShopPurchases=Math.max(+state.levelShopPurchases||0,owned.length+(+state.questStats?.packPurchases||0)+(+state.questStats?.singleCardPurchases||0));
- if(!Number.isFinite(+state.levelShopStart))state.levelShopStart=0;
- state.jadeSpent=Math.max(+state.jadeSpent||0,owned.filter(x=>jadeSets.includes(x)).length*5);
+ const historicalShopPurchases=owned.length+Math.max(0,Math.floor(+state.questStats?.packPurchases||0))+Math.max(0,Math.floor(+state.questStats?.singleCardPurchases||0));
+ state.levelShopPurchases=Math.max(0,Math.floor(+state.levelShopPurchases||0),historicalShopPurchases);
+ state.levelShopStart=Math.min(state.levelShopPurchases,Math.max(0,Math.floor(+state.levelShopStart||0)));
+ state.jadeSpent=Math.max(0,Math.floor(+state.jadeSpent||0),owned.filter(x=>jadeSets.includes(x)).length*5);
 }
 function req(level){
  const n=level-1,shop=Math.max(0,state.levelShopPurchases-state.levelShopStart),c=state.owned.length,a=state.achievements.length;
