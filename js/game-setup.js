@@ -31,6 +31,7 @@ function updateTopicPickerContinue(){
   else summary.textContent=`Word pool: ${names.join(' · ')}`;
  }
  if(button){button.disabled=!valid;button.textContent='Next →';button.setAttribute('aria-label',valid?'Next: continue to game settings':'Select at least one topic to continue');}
+ window.dispatchEvent(new Event('icc-navigation-refresh'));
 }
 function renderGameSetup(){
  const catalog=document.getElementById('gameCatalogPanel'),setup=document.getElementById('gameSetupPanel'),custom=document.getElementById('customSetupPanel'),picker=document.getElementById('topicPickerPanel');
@@ -38,18 +39,50 @@ function renderGameSetup(){
  const g=games.find(x=>x.id===selectedGame)||games[0];
  document.getElementById('selectedGameTitle').textContent=g.name;
  const gameArt=document.getElementById('selectedGameArtwork');if(gameArt){gameArt.src=GAME_ICON_ASSETS[g.id]||'';gameArt.alt=g.name+' illustration';}
- document.getElementById('selectedGameDescription').textContent='Your topics are set. Now choose the difficulty for your round.';
- syncGameTopicButton();updateSelectedGameReward();window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('selectedGameDescription').textContent='Your word pool is ready. Press Next when you are ready to begin.';
+ syncGameTopicButton();updateSelectedGameReward();syncGameSetupControls();window.scrollTo({top:0,behavior:'smooth'});
 }
-function updateSelectedGameReward(){const difficulty=document.getElementById('difficulty')?.value||'Mixed';const reward=document.getElementById('selectedGameReward');if(reward)reward.innerHTML=`${coinAmount(pointsForQuestion(selectedGame,difficulty))} per correct answer`;}
+function shouldShowGameDifficulty(){
+ const names=getSelectedTopicNames();
+ return topicSelectionMode==='all'||(topicSelectionMode==='custom'&&names.length>1);
+}
+function selectedGameDifficulty(){return shouldShowGameDifficulty()?(document.getElementById('difficulty')?.value||'Mixed'):'Mixed';}
+function canStartSelectedGameRound(){
+ let topics=[];
+ if(topicSelectionMode==='all')topics=categories.map(c=>c.name);
+ else if(topicSelectionMode==='random')topics=categories.map(c=>c.name);
+ else topics=getSelectedTopicNames();
+ if(!topics.length)return false;
+ const difficulty=selectedGameDifficulty();
+ const pool=getAvailableForTopics(topics,difficulty);
+ const eligible=selectedGame==='wordsearch'?pool.filter(c=>wordSearchLetters(c.word).length>=3&&wordSearchLetters(c.word).length<=18):pool;
+ return eligible.length>=10;
+}
+function syncGameSetupControls(){
+ const difficultyField=document.getElementById('difficulty')?.closest('.field');
+ if(difficultyField)difficultyField.hidden=!shouldShowGameDifficulty();
+ const start=document.querySelector('#gameSetupPanel .game-setup-footer button[onclick="startRound()"]');
+ if(start)start.remove();
+ window.dispatchEvent(new Event('icc-navigation-refresh'));
+}
+function updateSelectedGameReward(){const difficulty=selectedGameDifficulty();const reward=document.getElementById('selectedGameReward');if(reward)reward.innerHTML=`${coinAmount(pointsForQuestion(selectedGame,difficulty))} per correct answer`;window.dispatchEvent(new Event('icc-navigation-refresh'));}
 function syncGameTopicButton(){
- const label=document.getElementById('selectedTopicLabel');
- const button=document.getElementById('topicPickerLaunch');
- if(!label||!button)return;
- label.textContent=selectedTopicsLabel();
- const detail=topicSelectionMode==='all'?'Using all 11 vocabulary categories':topicSelectionMode==='random'?'One category will be chosen at random':`${getSelectedTopicNames().length} selected vocabulary ${getSelectedTopicNames().length===1?'category':'categories'}`;
- const small=button.querySelector('small');if(small)small.textContent=detail;
- button.setAttribute('aria-label',`Selected topics: ${label.textContent}. Change topics`);
+ let summary=document.getElementById('topicPickerLaunch');
+ if(summary&&summary.tagName==='BUTTON'){
+  const staticSummary=document.createElement('div');
+  staticSummary.id='topicPickerLaunch';
+  staticSummary.className='topic-picker-summary';
+  staticSummary.innerHTML=summary.innerHTML;
+  summary.replaceWith(staticSummary);
+  summary=staticSummary;
+ }
+ if(!summary)return;
+ const label=summary.querySelector('#selectedTopicLabel');
+ if(label)label.textContent=selectedTopicsLabel();
+ const detail=topicSelectionMode==='all'?'All 11 vocabulary categories':topicSelectionMode==='random'?'One category will be chosen at random':`${getSelectedTopicNames().length} selected vocabulary ${getSelectedTopicNames().length===1?'category':'categories'}`;
+ const small=summary.querySelector('small');if(small)small.textContent=detail;
+ summary.setAttribute('aria-label',`Selected topics: ${selectedTopicsLabel()}`);
+ syncGameSetupControls();
 }
 function placeTopicPickerNavigation(){
  const next=document.getElementById('continueFromTopicButton');
@@ -116,7 +149,7 @@ function toggleGameTopic(name){
 }
 function continueFromTopicPicker(){
  if(topicSelectionMode==='custom'&&!getSelectedTopicNames().length){showToast('Select at least one vocabulary topic to continue.');return;}
- topicPickerReturn='setup';renderGameSetup();
+ topicPickerReturn='setup';renderGameSetup();syncGameSetupControls();
 }
 function selectGame(id){
  if(!games.some(g=>g.id===id)){showToast('That game mode is no longer available. Please choose another game.');return;}
@@ -134,7 +167,7 @@ function selectGame(id){
  renderGameTopicButtons();syncGameTopicButton();window.scrollTo({top:0,behavior:'smooth'});
 }
 function backToGameCatalog(){renderGameCatalog();window.scrollTo({top:0,behavior:'smooth'});}
-function backToTopicPicker(){topicPickerReturn='setup';const picker=document.getElementById('topicPickerPanel'),setup=document.getElementById('gameSetupPanel');if(setup)setup.classList.add('hidden');if(picker)picker.classList.remove('hidden');renderGameTopicButtons();window.scrollTo({top:0,behavior:'smooth'});}
+function backToTopicPicker(){topicPickerReturn='catalog';const picker=document.getElementById('topicPickerPanel'),setup=document.getElementById('gameSetupPanel');if(setup)setup.classList.add('hidden');if(picker)picker.classList.remove('hidden');renderGameTopicButtons();window.scrollTo({top:0,behavior:'smooth'});}
 function quickGame(id){showPage('games');selectGame(id);}
 function openCustomPractice(){customSelectedIds=customSelectedIds.filter(id=>state.owned.includes(id));renderCustomPractice();}
 function renderCustomPractice(){
