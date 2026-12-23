@@ -411,6 +411,41 @@
         "description": "A cuddly koala companion.",
         "asset": "koalaPet",
         "thumbnail": "koalaPet"
+      },
+      {
+        "id": "catScholarPet",
+        "name": "Cat Scholar",
+        "description": "A studious cat companion with a scholar's look.",
+        "asset": "catScholarPet",
+        "thumbnail": "catScholarPet"
+      },
+      {
+        "id": "geckoCowboyPet",
+        "name": "Gecko Cowboy",
+        "description": "A gecko companion dressed in a cowboy style.",
+        "asset": "geckoCowboyPet",
+        "thumbnail": "geckoCowboyPet"
+      },
+      {
+        "id": "pigBakerPet",
+        "name": "Pig Baker",
+        "description": "A pig companion dressed as a baker.",
+        "asset": "pigBakerPet",
+        "thumbnail": "pigBakerPet"
+      },
+      {
+        "id": "puppyPet",
+        "name": "Puppy",
+        "description": "A friendly puppy companion.",
+        "asset": "puppyPet",
+        "thumbnail": "puppyPet"
+      },
+      {
+        "id": "turtlePet",
+        "name": "Turtle",
+        "description": "A friendly turtle companion.",
+        "asset": "turtlePet",
+        "thumbnail": "turtlePet"
       }
     ]
   },
@@ -1525,6 +1560,56 @@
       "mode": "RGBA",
       "hasAlpha": true,
       "bytes": 71142
+    },
+    "catScholarPet": {
+      "file": "../pets/cat_scholar_pet.png",
+      "assetKey": "catScholarPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 12547
+    },
+    "geckoCowboyPet": {
+      "file": "../pets/gecko_cowboy_pet.png",
+      "assetKey": "geckoCowboyPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 72515
+    },
+    "pigBakerPet": {
+      "file": "../pets/pig_baker_pet.png",
+      "assetKey": "pigBakerPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 68525
+    },
+    "puppyPet": {
+      "file": "../pets/puppy_pet.png",
+      "assetKey": "puppyPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 75775
+    },
+    "turtlePet": {
+      "file": "../pets/turtle_pet.png",
+      "assetKey": "turtlePet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 88940
     }
   }
 }
