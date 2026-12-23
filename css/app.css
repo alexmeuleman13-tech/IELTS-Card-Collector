@@ -4019,3 +4019,11 @@ body:has(#page-home.active) #appHeader .h213-home{
 
 /* V3.2.18 — raise the player name another 3px within the profile frame title panel. */
 #appHeader .h213-profile-name{transform:translateY(-9px)!important;}
+
+
+/* Counter alignment fix: centre Jade values in the same right-hand value zone as Coins. */
+#appHeader .h213-points.wallet.h213-jade .h213-jade-value{
+  left:45%!important;
+  right:8%!important;
+  text-align:center!important;
+}
