@@ -12,7 +12,9 @@
     scifi:{name:'Sci-Fi Theme',src:'assets/title%20cards/scifi_profile_frame.png?v=1'},
     steampunk:{name:'Steampunk Theme',src:'assets/title%20cards/Steampunk_Profile_Frame.png?v=1'},
     magic:{name:'Magic Theme',src:'assets/title%20cards/Magic_Profile_Frame.png?v=1'},
-    pirate:{name:'Pirate Theme',src:'assets/title%20cards/Pirate_Profile_Frame.png?v=1'}
+    pirate:{name:'Pirate Theme',src:'assets/title%20cards/Pirate_Profile_Frame.png?v=1'},
+    flowerGarden:{name:'Flower Garden',src:'assets/title%20cards/Flower_Garden_Profile_Frame.png?v=1'},
+    streetlife:{name:'Streetlife',src:'assets/title%20cards/Streetlife_Profile_Frame.png?v=1'}
   };
   let framePanel=null;
   const avatarPanel=modal ? modal.querySelector('.avatar-picker-options') : null;
