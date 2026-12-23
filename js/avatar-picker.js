@@ -90,7 +90,7 @@
   }
   window.applySelectedAvatar=apply;
   window.selectProfileFrame=function(id){
-    if(!frameOptions[id])return;
+    if(!frameOptions[id]||window.IccLevels&&!window.IccLevels.isFrameUnlocked(id))return;
     state.profileFrameId=applyFrame(id);
     save();
     showToast(frameOptions[id].name+' frame selected');
@@ -98,6 +98,7 @@
   window.openAvatarPicker=function(){
     if(!modal)return;
     lastFocus=document.activeElement;
+    window.IccLevels?.render?.();
     apply(state.avatarId||'teacher');
     applyFrame(state.profileFrameId||'teacher');
     modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('avatar-picker-open');
@@ -110,7 +111,7 @@
     if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
   };
   window.selectPlayerAvatar=function(id){
-    if(!options[id])return;
+    if(!options[id]||window.IccLevels&&!window.IccLevels.isAvatarUnlocked(id))return;
     state.avatarId=apply(id);
     save();
     window.closeAvatarPicker();
