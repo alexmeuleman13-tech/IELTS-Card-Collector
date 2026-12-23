@@ -23,10 +23,10 @@ function seed(){
 function req(level){
  const n=level-1,shop=Math.max(0,state.levelShopPurchases-state.levelShopStart),c=state.owned.length,a=state.achievements.length;
  const r=[['Complete different lessons',n,lessons()],['Complete game rounds',n*2,+state.rounds||0]];
- if(level===2)r.push(['Buy shop items (new purchases)',1,shop]);
- if(level===3)r.push(['Collect cards',10,c],['Buy shop items (new purchases)',2,shop]);
+ if(level===2)r.push(['Buy 1 new shop item',1,shop]);
+ if(level===3)r.push(['Collect cards',10,c],['Buy 2 new shop items',2,shop]);
  if(level===4)r.push(['Collect cards',25,c],['Spend Jade',10,+state.jadeSpent||0,'jade']);
- if(level===5)r.push(['Collect cards',50,c],['Buy shop items (new purchases)',4,shop]);
+ if(level===5)r.push(['Collect cards',50,c],['Buy 4 new shop items',4,shop]);
  if(level===6)r.push(['Collect cards',75,c],['Spend Jade',20,+state.jadeSpent||0,'jade']);
  if(level===7)r.push(['Collect cards',90,c],['Unlock achievements',5,a]);
  if(level===8)r.push(['Collect every card',cards.length,c],['Unlock all achievements',achievements.length,a]);
@@ -40,9 +40,12 @@ function award(level){
  if(r.avatar)state.levelUnlockedAvatars.push(r.avatar);
  let fs=level<=6?[pick(framePool.filter(x=>!state.levelUnlockedFrames.includes(x)))].filter(Boolean):level===7?['steampunk','streetlife']:['edoJapan','magic'];
  r.frames=fs.filter(x=>!state.levelUnlockedFrames.includes(x));state.levelUnlockedFrames.push(...r.frames);
- awardGold(r.gold);state.jade=(+state.jade||0)+r.jade;
+ r.gold=awardGold(r.gold);state.jade=(+state.jade||0)+r.jade;
  const card=pick(cards);if(card){grantCard(card);r.card=card.word||'Random card';}
- state.level=level;state.levelShopStart=state.levelShopPurchases;state.levelRewardsClaimed.push(level);return r;
+ state.level=level;
+ // Reset the fresh-purchase counter only at a level with a shop requirement.
+ if([2,3,5].includes(level))state.levelShopStart=state.levelShopPurchases;
+ state.levelRewardsClaimed.push(level);return r;
 }
 function title(){const e=document.querySelector('.h213-profile-subtitle');if(e)e.textContent=titles[state.level-1].toUpperCase();}
 function render(){
