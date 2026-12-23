@@ -404,6 +404,13 @@
         "description": "A friendly little dragon companion.",
         "asset": "dragonPet",
         "thumbnail": "dragonPet"
+      },
+      {
+        "id": "koalaPet",
+        "name": "Koala",
+        "description": "A cuddly koala companion.",
+        "asset": "koalaPet",
+        "thumbnail": "koalaPet"
       }
     ]
   },
@@ -1508,6 +1515,16 @@
       "mode": "RGBA",
       "hasAlpha": true,
       "bytes": 75895
+    },
+    "koalaPet": {
+      "file": "../pets/koala_pet.png",
+      "assetKey": "koalaPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 71142
     }
   }
 }
