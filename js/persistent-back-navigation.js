@@ -38,6 +38,10 @@
   }
   function nextState(){
     const route=currentRoute();
+    if(route==='games:setup'){
+      const ready=typeof window.canStartSelectedGameRound==='function'&&window.canStartSelectedGameRound();
+      return {visible:true,enabled:ready,label:'Start round',run:()=>window.startRound()};
+    }
     if(route==='round' && typeof round!=='undefined' && round){
       if(round.game==='matching'||round.game==='wordsearch')return {visible:false,enabled:false,label:'Next'};
       const ready=round.answer!==null&&round.answer!==undefined;
@@ -129,7 +133,13 @@
       finally { suppressHistory = false; sync(); }
       return;
     }
-    if (route === 'games:setup' || route === 'games:custom') {
+    if (route === 'games:setup') {
+      suppressHistory = true;
+      try { window.backToTopicPicker(); }
+      finally { suppressHistory = false; sync(); }
+      return;
+    }
+    if (route === 'games:custom') {
       suppressHistory = true;
       try { window.backToGameCatalog(); history.pop(); }
       finally { suppressHistory = false; sync(); }
@@ -175,6 +185,7 @@
       event.preventDefault(); back();
     }
   });
+  window.addEventListener('icc-navigation-refresh',sync);
   const observer = new MutationObserver(sync);
   document.querySelectorAll('.page, #gameCatalogPanel, #gameSetupPanel, #customSetupPanel, #topicPickerPanel, #lessonCatalog, #lessonWorkspace, #roundArea, #detailModal, #avatarPickerModal').forEach(el=>observer.observe(el,{attributes:true,childList:true,subtree:true,attributeFilter:['class','disabled']}));
   sync();
