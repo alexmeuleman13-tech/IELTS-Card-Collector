@@ -17,9 +17,10 @@
 #icc-wardrobe .icc-wardrobe-bg{inset:0;width:100%;height:100%;z-index:0}
 #icc-wardrobe .icc-wardrobe-body{width:83%;height:83%;left:8.5%;top:8%;z-index:1}
 #icc-wardrobe .icc-wardrobe-head{width:78.85%;height:78.85%;left:10.575%;top:9.45%;z-index:2}
+#icc-wardrobe .icc-wardrobe-pet{width:34%;height:27.2%;left:1%;bottom:2%;z-index:4;object-fit:contain}
 #icc-wardrobe .icc-wardrobe-preview-label{margin:9px 0 0;color:#80623c;font-size:10px;font-weight:800;letter-spacing:.14em}
 #icc-wardrobe .icc-wardrobe-picker{display:flex;flex-direction:column;min-width:0;min-height:300px}
-#icc-wardrobe .icc-wardrobe-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+#icc-wardrobe .icc-wardrobe-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
 #icc-wardrobe .icc-wardrobe-tabs button{min-height:42px;padding:8px 5px;border:1px solid #cbb58e;border-radius:10px;background:#eee2c9;color:#634a2b;font-weight:800;font-size:12px;cursor:pointer}
 #icc-wardrobe .icc-wardrobe-tabs button.is-active{border-color:#795329;background:#795329;color:#fff4dc}
 #icc-wardrobe .icc-wardrobe-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;align-content:start;padding:2px 3px 8px}
