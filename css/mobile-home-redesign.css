@@ -346,3 +346,11 @@
     height: auto !important;
   }
 }
+
+
+/* Keep the Jade value aligned with the Coins value in the mobile dashboard. */
+#page-home .mobile-home-counters > button.h213-points.wallet.h213-jade .h213-jade-value{
+  left:45%!important;
+  right:8%!important;
+  text-align:center!important;
+}
