@@ -1,6 +1,6 @@
 // General exercise generation and round startup. Word Search implementation is in word-search.js.
 function startRound(){
- const difficulty=document.getElementById('difficulty').value||'Mixed';
+ const difficulty=typeof selectedGameDifficulty==='function'?selectedGameDifficulty():(document.getElementById('difficulty')?.value||'Mixed');
  let actualTopics;
  if(topicSelectionMode==='all')actualTopics=categories.map(c=>c.name);
  else if(topicSelectionMode==='random')actualTopics=[categories[Math.floor(Math.random()*categories.length)].name];
