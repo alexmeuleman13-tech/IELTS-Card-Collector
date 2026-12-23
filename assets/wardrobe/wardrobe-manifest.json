@@ -397,6 +397,13 @@
         "description": "A wise little owl companion dressed as a wizard.",
         "asset": "owlWizardPet",
         "thumbnail": "owlWizardPet"
+      },
+      {
+        "id": "dragonPet",
+        "name": "Dragon",
+        "description": "A friendly little dragon companion.",
+        "asset": "dragonPet",
+        "thumbnail": "dragonPet"
       }
     ]
   },
@@ -1480,7 +1487,7 @@
       "height": 256,
       "mode": "RGBA",
       "hasAlpha": true,
-      "bytes": 71789
+      "bytes": 70166
     },
     "owlWizardPet": {
       "file": "../pets/owl_wizard_pet.png",
@@ -1490,7 +1497,17 @@
       "height": 256,
       "mode": "RGBA",
       "hasAlpha": true,
-      "bytes": 75736
+      "bytes": 64427
+    },
+    "dragonPet": {
+      "file": "../pets/dragon_pet.png",
+      "assetKey": "dragonPet",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "hasAlpha": true,
+      "bytes": 75895
     }
   }
 }
