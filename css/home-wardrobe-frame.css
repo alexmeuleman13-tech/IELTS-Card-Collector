@@ -46,9 +46,12 @@
 .home-welcome-stage .home-wardrobe-head{
   width:78.85%;height:78.85%;left:10.575%;top:9.45%;object-fit:fill;z-index:2;
 }
+.home-welcome-stage .home-wardrobe-pet{
+  width:34%;height:27.2%;left:1%;bottom:2%;object-fit:contain;z-index:3;
+}
 .home-welcome-stage .home-wardrobe-frame-overlay{
   left:-15%;top:-19%;width:130%;height:138%;
-  object-fit:fill;z-index:3;
+  object-fit:fill;z-index:4;
 }
 .home-welcome-stage .home-wardrobe-launch{
   position:absolute;
