@@ -2,7 +2,7 @@
   'use strict';
   const ROOT='assets/wardrobe/';
   let manifest=null, modal=null, draft=null, category='head', returnFocus=null, homeCounterTray=null, homeLayoutObserver=null;
-  const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground'};
+  const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground',pet:'foxPet'};
   const SHOP_SETS=[
     {id:'pirateAdventure',name:'Pirate Adventure',currency:'coins',price:300,head:'pirateHead',body:'pirateBody',background:'pirateCoveBackground',description:'Captain’s coat, pirate hat and a hidden treasure cove.'},
     {id:'mummy',name:'Mummy',currency:'coins',price:300,head:'mummyAngryHead',body:'mummyBody',background:'desertBackground',description:'Ancient bandages, a fierce expression and a desert oasis.'},
@@ -38,6 +38,7 @@
     return set?set.id:null;
   }
   function isItemOwned(type,id){
+    if(type==='pet')return id==='foxPet';
     const owner=itemSet(type,id);
     return !!owner&&ownedSetIds().includes(owner);
   }
@@ -85,7 +86,7 @@
   function ensureModal(){
     if(modal)return;
     modal=document.createElement('div');modal.id='iccWardrobeModal';modal.className='icc-wardrobe-modal';modal.setAttribute('aria-hidden','true');
-    modal.innerHTML='<div class="icc-wardrobe-scrim" data-close="true"></div><section id="icc-wardrobe" class="icc-wardrobe-panel" role="dialog" aria-modal="true" aria-labelledby="iccWardrobeTitle"><header class="icc-wardrobe-header"><div><p class="icc-wardrobe-kicker">YOUR CHARACTER</p><h2 id="iccWardrobeTitle">Panda Wardrobe</h2></div><button type="button" class="icc-wardrobe-close" data-close="true" aria-label="Close wardrobe">×</button></header><div class="icc-wardrobe-content"><div class="icc-wardrobe-preview"><div class="icc-wardrobe-stage"><img class="icc-wardrobe-bg" alt=""><img class="icc-wardrobe-body" alt=""><img class="icc-wardrobe-head" alt=""></div><p class="icc-wardrobe-preview-label">CHARACTER PREVIEW</p></div><div class="icc-wardrobe-picker"><nav class="icc-wardrobe-tabs" aria-label="Wardrobe categories"><button type="button" data-category="head">Heads</button><button type="button" data-category="body">Outfits</button><button type="button" data-category="background">Backgrounds</button></nav><div class="icc-wardrobe-items" role="group" aria-label="Choose an item"></div></div></div><footer class="icc-wardrobe-footer"><span>Only unlocked wardrobe items are shown.</span><div><button type="button" class="icc-wardrobe-cancel" data-close="true">Cancel</button><button type="button" class="icc-wardrobe-apply">Apply changes</button></div></footer></section>';
+    modal.innerHTML='<div class="icc-wardrobe-scrim" data-close="true"></div><section id="icc-wardrobe" class="icc-wardrobe-panel" role="dialog" aria-modal="true" aria-labelledby="iccWardrobeTitle"><header class="icc-wardrobe-header"><div><p class="icc-wardrobe-kicker">YOUR CHARACTER</p><h2 id="iccWardrobeTitle">Panda Wardrobe</h2></div><button type="button" class="icc-wardrobe-close" data-close="true" aria-label="Close wardrobe">×</button></header><div class="icc-wardrobe-content"><div class="icc-wardrobe-preview"><div class="icc-wardrobe-stage"><img class="icc-wardrobe-bg" alt=""><img class="icc-wardrobe-body" alt=""><img class="icc-wardrobe-head" alt=""><img class="icc-wardrobe-pet" alt=""></div><p class="icc-wardrobe-preview-label">CHARACTER PREVIEW</p></div><div class="icc-wardrobe-picker"><nav class="icc-wardrobe-tabs" aria-label="Wardrobe categories"><button type="button" data-category="head">Heads</button><button type="button" data-category="body">Outfits</button><button type="button" data-category="background">Backgrounds</button><button type="button" data-category="pet">Pets</button></nav><div class="icc-wardrobe-items" role="group" aria-label="Choose an item"></div></div></div><footer class="icc-wardrobe-footer"><span>Only unlocked wardrobe items are shown.</span><div><button type="button" class="icc-wardrobe-cancel" data-close="true">Cancel</button><button type="button" class="icc-wardrobe-apply">Apply changes</button></div></footer></section>';
     document.body.appendChild(modal);
     modal.addEventListener('click',e=>{
       const close=e.target.closest('[data-close]');if(close){closeWardrobe();return;}
@@ -98,11 +99,12 @@
   function renderPreview(){
     const stage=modal.querySelector('.icc-wardrobe-stage');
     stage.dataset.headId=draft.head;
-    const bg=stage.querySelector('.icc-wardrobe-bg'),body=stage.querySelector('.icc-wardrobe-body'),head=stage.querySelector('.icc-wardrobe-head');
+    const bg=stage.querySelector('.icc-wardrobe-bg'),body=stage.querySelector('.icc-wardrobe-body'),head=stage.querySelector('.icc-wardrobe-head'),pet=stage.querySelector('.icc-wardrobe-pet');
     const b=getItem('background',draft.background),o=getItem('body',draft.body),h=getItem('head',draft.head);
     bg.src=url(asset(b.asset)?.assetKey||b.asset);bg.alt=b.name;
     body.src=url(asset(o.asset)?.assetKey||o.asset);body.alt=o.name;
     head.src=url(asset(h.asset)?.assetKey||h.asset);head.alt=h.name;
+    const p=getItem('pet',draft.pet);pet.src=url(asset(p.asset)?.assetKey||p.asset);pet.alt=p.name;
   }
 
   function ensureStylesheet(path){
@@ -126,7 +128,7 @@
       stage.className='home-wardrobe-frame';
       stage.setAttribute('role','img');
       stage.setAttribute('aria-label','Your equipped Teacher Alex panda');
-      stage.innerHTML='<img class="home-wardrobe-bg" alt=""><img class="home-wardrobe-body" alt=""><img class="home-wardrobe-head" alt=""><img class="home-wardrobe-frame-overlay" src="assets/ui/wardrobe_portrait_frame.png" alt="">';
+      stage.innerHTML='<img class="home-wardrobe-bg" alt=""><img class="home-wardrobe-body" alt=""><img class="home-wardrobe-head" alt=""><img class="home-wardrobe-pet" alt=""><img class="home-wardrobe-frame-overlay" src="assets/ui/wardrobe_portrait_frame.png" alt="">';
       if(mascot)mascot.replaceWith(stage);
     }
     if(stage.parentElement!==wrapper)wrapper.appendChild(stage);
@@ -181,7 +183,8 @@
     const entries={
       '.home-wardrobe-bg':getItem('background',equipped.background),
       '.home-wardrobe-body':getItem('body',equipped.body),
-      '.home-wardrobe-head':getItem('head',equipped.head)
+      '.home-wardrobe-head':getItem('head',equipped.head),
+      '.home-wardrobe-pet':getItem('pet',equipped.pet)
     };
     Object.entries(entries).forEach(([selector,item])=>{
       const image=preview.querySelector(selector);
@@ -212,7 +215,7 @@
   function apply(){
     if(typeof state==='undefined')return;
     if(!['head','body','background'].every(type=>isItemOwned(type,draft[type]))){window.showToast?.('Unlock that wardrobe set before equipping it.');return;}
-    state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background};
+    state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background,pet:draft.pet};
     if(typeof window.save==='function')window.save();
     renderHomePreview();
     closeWardrobe();window.showToast?.('Wardrobe saved');
