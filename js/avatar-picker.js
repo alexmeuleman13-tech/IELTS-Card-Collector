@@ -136,6 +136,9 @@
   applyFrame(state.profileFrameId||'teacher');
 })();
 
+/* Load level progression after the legacy profile picker. */
+(function(){const s=document.createElement('script');s.src='js/level-progression.js?v=1';document.body.appendChild(s);})();
+
 /* Load the wardrobe module after core state and the legacy profile avatar picker. */
 (function(){
   const script=document.createElement('script');
