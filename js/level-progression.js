@@ -43,8 +43,9 @@ function award(level){
  r.gold=awardGold(r.gold);state.jade=(+state.jade||0)+r.jade;
  const card=pick(cards);if(card){grantCard(card);r.card=card.word||'Random card';}
  state.level=level;
- // Reset the fresh-purchase counter only at a level with a shop requirement.
- if([2,3,5].includes(level))state.levelShopStart=state.levelShopPurchases;
+ // Consume only the purchases needed for this milestone. Any extra purchases carry forward once, never twice.
+ const shopCost=({2:1,3:2,5:4})[level]||0;
+ if(shopCost)state.levelShopStart=Math.min(state.levelShopPurchases,(Number(state.levelShopStart)||0)+shopCost);
  state.levelRewardsClaimed.push(level);return r;
 }
 function title(){const e=document.querySelector('.h213-profile-subtitle');if(e)e.textContent=titles[state.level-1].toUpperCase();}
