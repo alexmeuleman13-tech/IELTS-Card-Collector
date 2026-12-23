@@ -90,7 +90,8 @@
   }
   window.applySelectedAvatar=apply;
   window.selectProfileFrame=function(id){
-    if(!frameOptions[id]||window.IccLevels&&!window.IccLevels.isFrameUnlocked(id))return;
+    if(!frameOptions[id])return;
+    if(window.IccLevels&&!window.IccLevels.isFrameUnlocked(id)){showToast('This profile frame unlocks through level progression.');return;}
     state.profileFrameId=applyFrame(id);
     save();
     showToast(frameOptions[id].name+' frame selected');
@@ -111,7 +112,8 @@
     if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
   };
   window.selectPlayerAvatar=function(id){
-    if(!options[id]||window.IccLevels&&!window.IccLevels.isAvatarUnlocked(id))return;
+    if(!options[id])return;
+    if(window.IccLevels&&!window.IccLevels.isAvatarUnlocked(id)){showToast('This avatar unlocks through level progression.');return;}
     state.avatarId=apply(id);
     save();
     window.closeAvatarPicker();
@@ -137,7 +139,7 @@
 })();
 
 /* Load level progression after the legacy profile picker. */
-(function(){const s=document.createElement('script');s.src='js/level-progression.js?v=1';document.body.appendChild(s);})();
+(function(){const s=document.createElement('script');s.src='js/level-progression.js?v=2';document.body.appendChild(s);})();
 
 /* Load the wardrobe module after core state and the legacy profile avatar picker. */
 (function(){
