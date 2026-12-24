@@ -99,7 +99,7 @@ function renderWardrobeShop(){
    <div class="wardrobe-shop-grid">${items.map(set=>{
     const owned=api.isOwned(set.id);
     return `<article class="wardrobe-shop-card ${owned?'is-owned':''}">
-     <div class="wardrobe-shop-composite" role="img" aria-label="${set.name} character and background preview">
+     <div class="wardrobe-shop-composite" data-head-id="${set.head}" role="img" aria-label="${set.name} character and background preview">
       <img class="wardrobe-shop-composite-bg" loading="lazy" src="${set.preview.background}" alt="">
       <img class="wardrobe-shop-composite-body" loading="lazy" src="${set.preview.body}" alt="">
       <img class="wardrobe-shop-composite-head" loading="lazy" src="${set.preview.head}" alt="">
