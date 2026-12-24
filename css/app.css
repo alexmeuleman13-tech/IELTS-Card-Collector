@@ -4027,3 +4027,13 @@ body:has(#page-home.active) #appHeader .h213-home{
   right:8%!important;
   text-align:center!important;
 }
+
+/* V3.2.19 — align all three resource values to one shared horizontal anchor. */
+#appHeader .h213-library .h213-count,
+#appHeader .h213-points.wallet:not(.h213-jade) .h213-points-value,
+#appHeader .h213-points.wallet.h213-jade .h213-jade-value{
+  left:55%!important;
+  right:10%!important;
+  width:auto!important;
+  text-align:center!important;
+}
