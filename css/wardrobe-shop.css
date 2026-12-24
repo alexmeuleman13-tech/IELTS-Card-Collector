@@ -37,3 +37,6 @@
  .wardrobe-shop-buy{font-size:12px;padding:8px 6px}
  .wardrobe-shop-heading-icon{width:43px;height:43px;flex-basis:43px}
 }
+
+/* Bunny Garden shop card: match the reduced head scale and lowered alignment used in the wardrobe preview. */
+.wardrobe-shop-composite[data-head-id="bunnyGardenHead"] .wardrobe-shop-composite-head{width:68%;height:68%;left:16%;top:12.2%;}
