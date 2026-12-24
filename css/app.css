@@ -3595,9 +3595,11 @@ body:has(#page-home.active) #appHeader .h213-home{
   top:33%!important;
   transform:none!important;
   height:34%!important;
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:34%!important;
   margin:0!important;
   color:#fff0c9!important;
   font-family:Georgia,"Times New Roman",serif!important;
