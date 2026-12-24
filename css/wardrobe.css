@@ -47,7 +47,7 @@ body.icc-wardrobe-open{overflow:hidden}
  #icc-wardrobe .icc-wardrobe-footer>div{width:100%}
  #icc-wardrobe .icc-wardrobe-footer button{flex:1}
 }
-#icc-wardrobe .icc-wardrobe-stage[data-head-id="bunnyGardenHead"] .icc-wardrobe-head{top:-0.3%;}
+#icc-wardrobe .icc-wardrobe-stage[data-head-id="bunnyGardenHead"] .icc-wardrobe-head{width:72%;height:72%;left:14%;top:10.2%;}
 
 /* The profile-copy container is intentionally non-interactive; re-enable the wardrobe control itself. */
 #appHeader .h213-profile-copy .icc-wardrobe-open{position:relative!important;z-index:5!important;pointer-events:auto!important;cursor:pointer!important;}
