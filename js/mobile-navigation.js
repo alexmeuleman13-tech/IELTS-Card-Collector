@@ -1,5 +1,6 @@
 
 (function(){
+  const settingsImageTemplate = document.querySelector('#appHeader .h213-controls .h213-settings img')?.cloneNode(true);
   // Load the wardrobe preview and redesigned home skin only on phone-sized screens.
   const mobileHomeMode=window.matchMedia&&window.matchMedia('(max-width:680px)').matches;
   if(mobileHomeMode){
@@ -33,6 +34,22 @@
 
   const nav = document.getElementById('mobileBottomNav');
   if (!nav) return;
+  // Keep only Home in the bottom bar, then add Settings beside it.
+  nav.querySelectorAll('.mobile-tab').forEach(btn => {
+    if (btn.dataset.page !== 'home') btn.remove();
+  });
+  if (settingsImageTemplate && !nav.querySelector('[data-page="settings"]')) {
+    const settingsTab = document.createElement('button');
+    settingsTab.type = 'button';
+    settingsTab.className = 'mobile-tab';
+    settingsTab.dataset.page = 'settings';
+    settingsTab.setAttribute('aria-label', 'Settings');
+    settingsImageTemplate.className = 'mobile-tab-image';
+    settingsImageTemplate.alt = '';
+    settingsImageTemplate.setAttribute('aria-hidden', 'true');
+    settingsTab.appendChild(settingsImageTemplate);
+    nav.appendChild(settingsTab);
+  }
   nav.querySelectorAll('.mobile-tab').forEach(btn => {
     const img = btn.querySelector('img');
     if (img) { img.loading = 'eager'; img.decoding = 'async'; }
