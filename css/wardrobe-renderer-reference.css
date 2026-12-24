@@ -3,5 +3,5 @@
 #icc-wardrobe .wardrobe-body-layer { position:absolute; inset:auto; width:83%; height:83%; left:8.5%; top:8%; object-fit:fill; object-position:center; }
 #icc-wardrobe .wardrobe-head-layer { position:absolute; inset:auto; width:78.85%; height:78.85%; left:10.575%; top:9.45%; object-fit:fill; object-position:center; }
 #icc-wardrobe .wardrobe-background-layer { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
-/* V1.46 documented head-specific exception: Bunny Garden head top = -0.3%. */
-#icc-wardrobe .wardrobe-avatar-stage[data-head-id="bunnyGardenHead"] .wardrobe-head-layer { top:-0.3%; }
+/* Bunny Garden: reduce the oversized rabbit hood and lower it to align the face with the body neck attachment. */
+#icc-wardrobe .wardrobe-avatar-stage[data-head-id="bunnyGardenHead"] .wardrobe-head-layer { width:72%; height:72%; left:14%; top:10.2%; }
