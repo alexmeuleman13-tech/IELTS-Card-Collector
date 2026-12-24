@@ -239,7 +239,7 @@
   }
   function apply(){
     if(typeof state==='undefined')return;
-    if(!['head','body','background'].every(type=>isItemOwned(type,draft[type]))){window.showToast?.('Unlock that wardrobe set before equipping it.');return;}
+    if(!['head','body','background','pet'].every(type=>isItemOwned(type,draft[type]))){window.showToast?.('Unlock that wardrobe item before equipping it.');return;}
     state.equippedWardrobe={head:draft.head,body:draft.body,background:draft.background,pet:draft.pet};
     if(typeof window.save==='function')window.save();
     renderHomePreview();
