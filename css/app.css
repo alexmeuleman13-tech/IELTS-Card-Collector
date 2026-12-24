@@ -2841,8 +2841,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   letter-spacing:-.22px!important;text-shadow:0 1px 2px rgba(30,13,5,.96),0 0 2px rgba(30,13,5,.65)!important;
   pointer-events:none!important;
 }
-#appHeader .h213-count{left:61%!important;width:33%!important;font-size:clamp(10px,1.02vw,15px)!important;}
-#appHeader .h213-points-value{left:45%!important;width:51%!important;font-size:clamp(10px,.95vw,14px)!important;letter-spacing:-.32px!important;}
+#appHeader .h213-count{left:0!important;width:100%!important;font-size:clamp(10px,1.02vw,15px)!important;}
+#appHeader .h213-points-value{left:0!important;width:100%!important;font-size:clamp(10px,.95vw,14px)!important;letter-spacing:-.32px!important;}
 #appHeader .h213-save-value{left:34%!important;width:61%!important;font-size:clamp(9px,.82vw,12px)!important;letter-spacing:-.2px!important;}
 #appHeader .h213-save-value.error{font-size:clamp(7px,.68vw,10px)!important;color:#ffe0d2!important;letter-spacing:-.3px!important;}
 #appHeader #nav{display:none!important;}
@@ -2916,8 +2916,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   #appHeader .h213-library{--h213-width:calc(var(--h213-u)*1.72);--h213-height:var(--h213-u);}
   #appHeader .h213-points{--h213-width:calc(var(--h213-u)*2.5);--h213-height:var(--h213-u);}
   #appHeader .h213-saved{--h213-width:calc(var(--h213-u)*1.68);--h213-height:var(--h213-u);}
-  #appHeader .h213-count{font-size:clamp(9px,2.55vw,11px)!important;left:61%!important;width:33%!important;}
-  #appHeader .h213-points-value{font-size:clamp(9px,2.75vw,11px)!important;left:44%!important;width:53%!important;letter-spacing:-.35px!important;}
+  #appHeader .h213-count{font-size:clamp(9px,2.55vw,11px)!important;left:0!important;width:100%!important;}
+  #appHeader .h213-points-value{font-size:clamp(9px,2.75vw,11px)!important;left:0!important;width:100%!important;letter-spacing:-.35px!important;}
   #appHeader .h213-save-value{font-size:clamp(8px,2.15vw,10px)!important;left:34%!important;width:61%!important;}
   #appHeader .h213-save-value.error{font-size:clamp(6px,1.72vw,8px)!important;}
   #page-games #gameSelect.game-select{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;}
@@ -3028,13 +3028,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 #appHeader .h213-points.wallet img{display:none!important;}
 #appHeader .h213-points.wallet .h213-points-value{
-  position:relative!important;
-  inset:auto!important;
-  left:auto!important;
-  top:auto!important;
-  width:auto!important;
-  height:auto!important;
-  flex:1 1 auto!important;
+  position:absolute!important;
+  inset:33% 0 auto 0!important;
+  left:0!important;
+  right:0!important;
+  top:33%!important;
+  width:100%!important;
+  height:34%!important;
+  flex:none!important;
   display:block!important;
   min-width:0!important;
   max-width:100%!important;
@@ -3589,10 +3590,11 @@ body:has(#page-home.active) #appHeader .h213-home{
 }
 #appHeader .h213-points.wallet.h213-jade .h213-jade-value{
   position:absolute!important;
-  left:29%!important;
-  right:8%!important;
-  top:50%!important;
-  transform:translateY(-50%)!important;
+  left:0!important;
+  right:0!important;
+  top:33%!important;
+  transform:none!important;
+  height:34%!important;
   display:block!important;
   width:auto!important;
   height:auto!important;
@@ -4022,29 +4024,6 @@ body:has(#page-home.active) #appHeader .h213-home{
 
 
 /* Counter alignment fix: centre Jade values in the same right-hand value zone as Coins. */
-#appHeader .h213-points.wallet.h213-jade .h213-jade-value{
-  left:45%!important;
-  right:8%!important;
-  text-align:center!important;
-}
-
-/* V3.2.19 — align all three resource values to one shared horizontal anchor. */
-#appHeader .h213-library .h213-count,
-#appHeader .h213-points.wallet:not(.h213-jade) .h213-points-value,
-#appHeader .h213-points.wallet.h213-jade .h213-jade-value{
-  left:55%!important;
-  right:10%!important;
-  width:auto!important;
-  text-align:center!important;
-}
 
 
-/* V3.2.20 — use one shared value zone for the three resource plaques. Target the live value IDs directly so older class-specific offsets cannot diverge. */
-#appHeader #headerCardCount,
-#appHeader #walletPoints,
-#appHeader #jadeBalance{
-  left:55%!important;
-  right:10%!important;
-  width:auto!important;
-  text-align:center!important;
-}
+
