@@ -15,6 +15,8 @@
 .wardrobe-shop-composite-bg{inset:0;width:100%;height:100%;z-index:0}
 .wardrobe-shop-composite-body{width:83%;height:83%;left:8.5%;top:8%;z-index:1}
 .wardrobe-shop-composite-head{width:78.85%;height:78.85%;left:10.575%;top:9.45%;z-index:2}
+.wardrobe-pet-preview{display:flex;align-items:center;justify-content:center;width:min(100%,190px);aspect-ratio:1;margin:0 auto 12px;overflow:hidden;border:1px solid #d2bd96;border-radius:12px;background:radial-gradient(circle at 50% 38%,#fffdf4 0,#f1e5cc 72%,#e6d5b5 100%);box-shadow:inset 0 1px 5px rgba(58,38,17,.12)}
+.wardrobe-pet-preview img{display:block;width:92%;height:92%;object-fit:contain}
 .wardrobe-shop-card h4{margin:0 0 5px;color:#513719;font-size:16px}
 .wardrobe-shop-card p{flex:1;margin:0 0 10px;color:#776044;font-size:12px;line-height:1.4}
 /* Match the existing card-shop price row: 47px currency image and 25px text. */
