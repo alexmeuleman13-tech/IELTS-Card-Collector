@@ -111,6 +111,19 @@ function renderWardrobeShop(){
    }).join('')}</div>
   </section>`;
  }).join('');
+ const pets=api.getPets?.()||[];
+ host.insertAdjacentHTML('beforeend',`<section class="wardrobe-shop-section wardrobe-shop-jade wardrobe-pet-shop">
+  <div class="wardrobe-shop-heading"><div><span class="wardrobe-shop-kicker">PANDA COMPANIONS</span><h3>Pet Companions</h3><p>Adopt a companion for your wardrobe. Every pet costs 3 Jade.</p></div><img src="assets/currency/jade_icon.png" alt="" class="wardrobe-shop-heading-icon"></div>
+  <div class="wardrobe-shop-grid">${pets.map(pet=>{
+   const owned=api.isPetOwned?.(pet.id)||false;
+   return `<article class="wardrobe-shop-card wardrobe-pet-card ${owned?'is-owned':''}">
+    <div class="wardrobe-pet-preview"><img loading="lazy" src="${pet.preview}" alt="${pet.name}"></div>
+    <h4>${pet.name}</h4><p>${pet.description||'A friendly wardrobe companion.'}</p>
+    <div class="wardrobe-shop-price"><img src="assets/currency/jade_icon.png" alt=""> <strong>3</strong><span>Jade</span></div>
+    <button type="button" class="wardrobe-shop-buy" ${owned?'disabled':''} onclick="purchaseWardrobePet('${pet.id}')">${owned?'Unlocked':'Unlock for 3 Jade'}</button>
+   </article>`;
+  }).join('')}</div>
+ </section>`);
 }
 window.renderWardrobeShop=renderWardrobeShop;
 window.addEventListener('icc-wardrobe-ready',renderWardrobeShop);
