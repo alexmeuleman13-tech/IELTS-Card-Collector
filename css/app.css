@@ -4037,3 +4037,14 @@ body:has(#page-home.active) #appHeader .h213-home{
   width:auto!important;
   text-align:center!important;
 }
+
+
+/* V3.2.20 — use one shared value zone for the three resource plaques. Target the live value IDs directly so older class-specific offsets cannot diverge. */
+#appHeader #headerCardCount,
+#appHeader #walletPoints,
+#appHeader #jadeBalance{
+  left:55%!important;
+  right:10%!important;
+  width:auto!important;
+  text-align:center!important;
+}
