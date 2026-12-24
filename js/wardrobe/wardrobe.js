@@ -2,7 +2,7 @@
   'use strict';
   const ROOT='assets/wardrobe/';
   let manifest=null, modal=null, draft=null, category='head', returnFocus=null, homeCounterTray=null, homeLayoutObserver=null;
-  const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground',pet:'foxPet'};
+  const fallback={head:'originalHead',body:'originalBody',background:'bambooBackground',pet:'none'};
   const SHOP_SETS=[
     {id:'pirateAdventure',name:'Pirate Adventure',currency:'coins',price:300,head:'pirateHead',body:'pirateBody',background:'pirateCoveBackground',description:'Captain’s coat, pirate hat and a hidden treasure cove.'},
     {id:'mummy',name:'Mummy',currency:'coins',price:300,head:'mummyAngryHead',body:'mummyBody',background:'desertBackground',description:'Ancient bandages, a fierce expression and a desert oasis.'},
@@ -38,7 +38,7 @@
     return set?set.id:null;
   }
   function isItemOwned(type,id){
-    if(type==='pet')return id==='none'||!!getItem('pet',id);
+    if(type==='pet')return id==='none'||(Array.isArray(state?.petOwned)&&state.petOwned.includes(id));
     const owner=itemSet(type,id);
     return !!owner&&ownedSetIds().includes(owner);
   }
@@ -59,10 +59,13 @@
   function reconcileOwnership(){
     if(typeof state==='undefined')return;
     const valid=new Set(['classic',...SHOP_SETS.map(s=>s.id)]);
-    const previous=JSON.stringify({owned:state.wardrobeOwned,equipped:state.equippedWardrobe});
+    const previous=JSON.stringify({owned:state.wardrobeOwned,petOwned:state.petOwned,equipped:state.equippedWardrobe});
     state.wardrobeOwned=[...new Set(['classic',...(Array.isArray(state.wardrobeOwned)?state.wardrobeOwned:[]).filter(id=>valid.has(id))])];
+    if(!Array.isArray(state.petOwned))state.petOwned=[];
+    const validPets=new Set((manifest?.categories?.pet||[]).map(p=>p.id));
+    state.petOwned=[...new Set(state.petOwned.filter(id=>validPets.has(id)))];
     state.equippedWardrobe=current();
-    const next=JSON.stringify({owned:state.wardrobeOwned,equipped:state.equippedWardrobe});
+    const next=JSON.stringify({owned:state.wardrobeOwned,petOwned:state.petOwned,equipped:state.equippedWardrobe});
     if(previous!==next&&typeof window.save==='function')window.save();
   }
   function purchaseSet(id){
@@ -82,6 +85,24 @@
     if(typeof window.save==='function')window.save();
     window.showToast?.(set.name+' set unlocked!');
     if(modal&&modal.classList.contains('show'))renderItems();
+    renderHomePreview();
+    return true;
+  }
+
+  function purchasePet(id){
+    const pet=getItem('pet',id);
+    if(!pet||typeof state==='undefined')return false;
+    if(!Array.isArray(state.petOwned))state.petOwned=[];
+    if(state.petOwned.includes(id)){window.showToast?.('This pet is already unlocked.');return false;}
+    const balance=Math.max(0,Math.floor(Number(state.jade)||0));
+    if(balance<3){window.showToast?.('You need 3 Jade to unlock this pet.');return false;}
+    state.jade=balance-3;
+    state.jadeSpent=(Number(state.jadeSpent)||0)+3;
+    state.levelShopPurchases=(Number(state.levelShopPurchases)||0)+1;
+    state.petOwned.push(id);
+    if(typeof window.save==='function')window.save();
+    window.showToast?.(pet.name+' unlocked!');
+    if(modal&&modal.classList.contains('show')&&category==='pet')renderItems();
     renderHomePreview();
     return true;
   }
@@ -250,9 +271,13 @@
   window.IccWardrobe={open:openWardrobe,close:closeWardrobe};
   window.IccWardrobeShop={
     getSets:()=>SHOP_SETS.map(set=>({...set,preview:{head:previewFor('head',set.head),body:previewFor('body',set.body),background:previewFor('background',set.background)}})),
+    getPets:()=>((manifest?.categories?.pet)||[]).map(pet=>({...pet,preview:previewFor('pet',pet.id)})),
     isOwned:id=>ownedSetIds().includes(id),
-    purchase:purchaseSet
+    isPetOwned:id=>Array.isArray(state?.petOwned)&&state.petOwned.includes(id),
+    purchase:purchaseSet,
+    purchasePet:purchasePet
   };
   window.purchaseWardrobeSet=function(id){if(purchaseSet(id))window.renderShop?.();};
+  window.purchaseWardrobePet=function(id){if(purchasePet(id))window.renderShop?.();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
