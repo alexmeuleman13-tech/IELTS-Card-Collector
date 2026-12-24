@@ -19,7 +19,7 @@
     if(!document.querySelector('link[data-mobile-home-redesign]')){
       const style=document.createElement('link');
       style.rel='stylesheet';
-      style.href='css/mobile-home-redesign.css?v=20';
+      style.href='css/mobile-home-redesign.css?v=21';
       style.dataset.mobileHomeRedesign='true';
       document.head.appendChild(style);
     }
