@@ -4,4 +4,4 @@
 #icc-wardrobe .wardrobe-head-layer { position:absolute; inset:auto; width:78.85%; height:78.85%; left:10.575%; top:9.45%; object-fit:fill; object-position:center; }
 #icc-wardrobe .wardrobe-background-layer { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
 /* Bunny Garden: reduce the oversized rabbit hood and lower it to align the face with the body neck attachment. */
-#icc-wardrobe .wardrobe-avatar-stage[data-head-id="bunnyGardenHead"] .wardrobe-head-layer { width:68%; height:68%; left:16%; top:9.8%; }
+#icc-wardrobe .wardrobe-avatar-stage[data-head-id="bunnyGardenHead"] .wardrobe-head-layer { width:68%; height:68%; left:16%; top:9.2%; }
