@@ -4056,3 +4056,7 @@ body:has(#page-home.active) #appHeader .h213-home{
 /* Improve contrast for the selected-topic summary on the light green setup panel. */
 #gameSetupPanel .topic-picker-launch-copy strong{color:#3f4f2d!important;}
 #gameSetupPanel .topic-picker-launch-copy small{color:#53683b!important;}
+
+
+/* Keep the game setup instruction readable over the illustrated background. */
+#gameSetupPanel .footer-note{color:#000!important;}
